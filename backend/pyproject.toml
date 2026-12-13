@@ -1,0 +1,18 @@
+[project]
+name = "backend"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.20.0",
+    "fastapi>=0.168.0",
+    "httpx>=0.29.0",
+    "mujoco>=4.1.0",
+    "numpy>=2.5.5",
+    "openai>=3.68.0",
+    "pillow>=13.0.0",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.34",
+    "sse-starlette>=3.8.0",
+    "uvicorn[standard]>=0.56.0",
+]

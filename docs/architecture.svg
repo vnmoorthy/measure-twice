@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="1600" height="980" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0d10"/><stop offset="1" stop-color="#06070a"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#FF5A1F"/>
+    </marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#6b7280"/>
+    </marker>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .card{fill:#11141a;stroke:#2a2f3a;stroke-width:1.2}
+      .hot{fill:#16110d;stroke:#FF5A1F;stroke-width:1.6}
+      .t{fill:#f4f4f5;font-size:19px;font-weight:700}
+      .s{fill:#a1a1aa;font-size:13.5px}
+      .m{fill:#FFB020;font-size:12.5px;font-family:JetBrains Mono, SFMono-Regular, Menlo, monospace}
+      .k{fill:#71717a;font-size:12px;letter-spacing:2px;font-weight:700}
+      .flow{stroke:#FF5A1F;stroke-width:2.4;fill:none}
+      .dash{stroke:#6b7280;stroke-width:1.8;fill:none;stroke-dasharray:6 6}
+      .pill{fill:#0b0d10;stroke:#2a2f3a}
+    </style>
+  </defs>
+  <rect width="1600" height="980" fill="url(#bg)"/>
+  <rect width="1600" height="980" fill="url(#grid)"/>
+
+  <!-- title -->
+  <text x="60" y="70" fill="#f4f4f5" font-size="34" font-weight="800">Measure Twice <tspan fill="#FF5A1F">·</tspan> architecture</text>
+  <text x="60" y="102" class="s" font-size="16">Simulate twice, act once. PAN 2 imagines every candidate action; predictions are hash-locked before anything moves; a physics referee grades every one.</text>
+
+  <!-- lane labels -->
+  <text x="60" y="160" class="k">IMAGINE  —  BEFORE ACTING</text>
+  <text x="60" y="580" class="k">ACT  &amp;  AUDIT  —  AFTER LOCKING</text>
+
+  <!-- Row 1 -->
+  <g>
+    <rect x="60" y="180" width="220" height="150" rx="16" class="card"/>
+    <text x="80" y="214" class="t">Scene</text>
+    <text x="80" y="240" class="s">Blender digital twin render</text>
+    <text x="80" y="260" class="s">or webcam still (16:9)</text>
+    <text x="80" y="290" class="m">layout.json → first_frame.png</text>
+    <text x="80" y="310" class="m">+ pre-push pose per plan</text>
+  </g>
+  <g>
+    <rect x="330" y="180" width="250" height="150" rx="16" class="card"/>
+    <text x="350" y="214" class="t">Conceptual reasoner</text>
+    <text x="350" y="240" class="s">Claude Opus 5.5 (vision)</text>
+    <text x="350" y="262" class="m">• frozen scene block</text>
+    <text x="350" y="282" class="m">• 4 diverse ActionSpecs</text>
+    <text x="350" y="302" class="m">• rule → predicate DSL</text>
+  </g>
+  <g>
+    <rect x="630" y="180" width="250" height="150" rx="16" class="card"/>
+    <text x="650" y="214" class="t">Caption compiler</text>
+    <text x="650" y="240" class="s">ActionSpec → PAN 2 JSON caption</text>
+    <text x="650" y="262" class="m">• timed events, static cam</text>
+    <text x="650" y="282" class="m">• outcome-leak linter ✓</text>
+    <text x="650" y="302" class="m">• schema validator ✓</text>
+  </g>
+  <g filter="url(#glow)">
+    <rect x="930" y="170" width="290" height="170" rx="18" class="hot"/>
+  </g>
+  <text x="952" y="206" class="t" font-size="21">FastPAN2 <tspan fill="#FF5A1F">×8</tspan></text>
+  <text x="952" y="232" class="s">IFM PAN 2 world model via Reactor API</text>
+  <text x="952" y="256" class="m">4 plans × 2 seeds · 5 s · 1248×704</text>
+  <text x="952" y="276" class="m">raw prompt_mode, first-frame cond.</text>
+  <text x="952" y="296" class="m">token bucket (cap 3, 6.5 s refill)</text>
+  <text x="952" y="316" class="m">content-addressed cache</text>
+  <g>
+    <rect x="1270" y="180" width="270" height="150" rx="16" class="card"/>
+    <text x="1290" y="214" class="t">Blind judge</text>
+    <text x="1290" y="240" class="s">GPT-6.3-astra · 8 sampled frames</text>
+    <text x="1290" y="262" class="m">moved / toppled / off_table</text>
+    <text x="1290" y="282" class="m">action_fidelity · physics_break</text>
+    <text x="1290" y="302" class="m">never sees caption or goal</text>
+  </g>
+  <path d="M280 255 H322" class="flow" marker-end="url(#arr)"/>
+  <path d="M580 255 H622" class="flow" marker-end="url(#arr)"/>
+  <path d="M880 255 H922" class="flow" marker-end="url(#arr)"/>
+  <path d="M1220 255 H1262" class="flow" marker-end="url(#arr)"/>
+
+  <!-- baseline branch -->
+  <path d="M170 330 V400 H1405 V338" class="dash" marker-end="url(#arrg)"/>
+  <rect x="560" y="384" width="480" height="32" rx="16" class="pill"/>
+  <text x="580" y="405" class="s">ablation: photo-only VLM predicts from the still — no world model</text>
+
+  <!-- Gate -->
+  <g>
+    <rect x="1270" y="440" width="270" height="110" rx="16" class="card"/>
+    <text x="1290" y="474" class="t">Gate</text>
+    <text x="1290" y="500" class="m"><tspan fill="#22C55E">GO</tspan>   seeds agree, rule holds</text>
+    <text x="1290" y="520" class="m"><tspan fill="#EF4444">BLOCK</tspan> seeds agree, rule fails</text>
+    <text x="1290" y="540" class="m"><tspan fill="#F59E0B">ASK</tspan>  disagree / invalid future</text>
+  </g>
+  <path d="M1405 330 V432" class="flow" marker-end="url(#arr)"/>
+
+  <!-- Row 2 (right to left) -->
+  <g filter="url(#glow)">
+    <rect x="1270" y="610" width="270" height="150" rx="18" class="hot"/>
+  </g>
+  <text x="1290" y="646" class="t" font-size="21">LOCK</text>
+  <text x="1290" y="672" class="s">predictions written before acting</text>
+  <text x="1290" y="696" class="m">sha256(prev ‖ canonical JSON)</text>
+  <text x="1290" y="716" class="m">hash chain · /act refused (409)</text>
+  <text x="1290" y="736" class="m">until locked</text>
+  <path d="M1405 550 V602" class="flow" marker-end="url(#arr)"/>
+
+  <g>
+    <rect x="930" y="610" width="290" height="150" rx="16" class="card"/>
+    <text x="950" y="646" class="t">Physics referee</text>
+    <text x="950" y="672" class="s">MuJoCo · executes ALL plans</text>
+    <text x="950" y="696" class="m">exact final states in &lt;0.2 s</text>
+    <text x="950" y="716" class="m">counterfactual grading</text>
+    <text x="950" y="736" class="m">±5% reality distribution</text>
+  </g>
+  <g>
+    <rect x="630" y="610" width="250" height="150" rx="16" class="card"/>
+    <text x="650" y="646" class="t">Renderer</text>
+    <text x="650" y="672" class="s">Blender 5.2 headless</text>
+    <text x="650" y="696" class="m">replays referee poses</text>
+    <text x="650" y="716" class="m">dream ⟷ reality side by side</text>
+    <text x="650" y="736" class="m">judge validity on real clips</text>
+  </g>
+  <g>
+    <rect x="330" y="610" width="250" height="150" rx="16" class="card"/>
+    <text x="350" y="646" class="t">Ledger</text>
+    <text x="350" y="672" class="s">SQLite · append-only</text>
+    <text x="350" y="696" class="m">accuracy + Wilson CI</text>
+    <text x="350" y="716" class="m">vs photo-only / majority / random</text>
+    <text x="350" y="736" class="m">consensus · confidently-wrong</text>
+  </g>
+  <g>
+    <rect x="60" y="610" width="220" height="150" rx="16" class="card"/>
+    <text x="80" y="646" class="t">Break report</text>
+    <text x="80" y="672" class="s">where PAN 2 is wrong</text>
+    <text x="80" y="696" class="m">physics_break</text>
+    <text x="80" y="716" class="m">skipped_action</text>
+    <text x="80" y="736" class="m">confidently_wrong</text>
+  </g>
+  <path d="M1270 685 H1228" class="flow" marker-end="url(#arr)"/>
+  <path d="M930 685 H888" class="flow" marker-end="url(#arr)"/>
+  <path d="M630 685 H588" class="flow" marker-end="url(#arr)"/>
+  <path d="M330 685 H288" class="flow" marker-end="url(#arr)"/>
+
+  <!-- key idea -->
+  <rect x="60" y="810" width="1480" height="120" rx="18" fill="#0e1014" stroke="#2a2f3a"/>
+  <text x="90" y="850" fill="#FF5A1F" font-size="15" font-weight="800" letter-spacing="2">ONE ACTIONSPEC, TWO RENDERINGS</text>
+  <text x="90" y="880" class="s" font-size="16">{target, approach, distance, speed} compiles deterministically into BOTH the PAN 2 caption the model dreams and the trajectory the robot executes.</text>
+  <text x="90" y="906" class="s" font-size="16">The dream is of the exact action that runs — so every prediction is falsifiable, and every miss is a data point IFM can use.</text>
+  <text x="1310" y="890" class="m" font-size="14">FastAPI · SSE · React</text>
+</svg>
