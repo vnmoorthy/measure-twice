@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1600px;height:820px;background:#07080a;font-family:-apple-system,"SF Pro Display",Inter,Helvetica,Arial,sans-serif;color:#f4f4f5;overflow:hidden}
+  body{background:
+    radial-gradient(900px 500px at 78% 30%,rgba(255,90,31,.16),transparent 60%),
+    radial-gradient(700px 420px at 10% 90%,rgba(255,176,32,.07),transparent 60%),
+    linear-gradient(#07080a,#07080a)}
+  .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(1200px 700px at 50% 40%,#000 40%,transparent 85%)}
+  .wrap{position:absolute;inset:0;padding:64px 72px}
+  .brand{display:flex;align-items:center;gap:16px}
+  .mark{width:54px;height:54px}
+  .word{font-size:44px;font-weight:800;letter-spacing:-1px}
+  .tag{margin-top:18px;font-size:58px;font-weight:800;letter-spacing:-2px;line-height:1.02}
+  .tag em{font-style:normal;color:#FF5A1F}
+  .sub{margin-top:18px;font-size:21px;color:#a1a1aa;max-width:640px;line-height:1.45}
+  .pills{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap;max-width:660px}
+  .pill{font:600 14px "SF Mono",Menlo,monospace;color:#d4d4d8;border:1px solid #2a2f3a;background:#0f1216;padding:8px 12px;border-radius:999px}
+  .pill b{color:#FF5A1F;font-weight:700}
+  .board{position:absolute;right:64px;top:118px;width:820px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  .card{position:relative;border-radius:16px;overflow:hidden;border:1px solid #262b35;background:#0f1216;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+  .card img{display:block;width:100%;height:auto}
+  .hdr{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,0))}
+  .lbl{font:700 13px "SF Mono",Menlo,monospace;letter-spacing:1px;color:#e4e4e7}
+  .lbl .o{color:#FF5A1F}
+  .chip{font:800 13px "SF Mono",Menlo,monospace;padding:5px 10px;border-radius:8px;letter-spacing:1px}
+  .go{background:rgba(34,197,94,.16);color:#4ade80;border:1px solid rgba(34,197,94,.5)}
+  .block{background:rgba(239,68,68,.16);color:#f87171;border:1px solid rgba(239,68,68,.5)}
+  .ask{background:rgba(245,158,11,.16);color:#fbbf24;border:1px solid rgba(245,158,11,.5)}
+  .ok{background:rgba(34,197,94,.9);color:#04140a}
+  .bad{background:rgba(239,68,68,.92);color:#1a0505}
+  .stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-9deg);border:5px solid #FF5A1F;color:#FF5A1F;font:900 34px "SF Mono",Menlo,monospace;letter-spacing:4px;padding:10px 22px;border-radius:12px;background:rgba(7,8,10,.78);white-space:nowrap;box-shadow:0 0 40px rgba(255,90,31,.35)}
+  .stamp small{display:block;font:700 13px "SF Mono",Menlo,monospace;letter-spacing:2px;color:#ffb38f;margin-top:4px;text-align:center}
+  .foot{position:absolute;left:72px;bottom:56px;display:flex;gap:44px}
+  .stat b{display:block;font:800 40px "SF Mono",Menlo,monospace;color:#f4f4f5}
+  .stat span{font-size:14px;color:#8b8b95;letter-spacing:.5px}
+  .caption{position:absolute;right:64px;bottom:40px;font:600 13px "SF Mono",Menlo,monospace;color:#6b6b75}
+</style></head>
+<body><div class="grid"></div>
+<div class="wrap">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 64 64"><rect x="6" y="10" width="40" height="12" rx="3" fill="#FF5A1F"/><rect x="18" y="42" width="40" height="12" rx="3" fill="none" stroke="#FF5A1F" stroke-width="3"/><path d="M14 22v6M22 22v4M30 22v6M38 22v4" stroke="#07080a" stroke-width="2.5"/><path d="M26 42v-6M34 42v-4M42 42v-6M50 42v-4" stroke="#FF5A1F" stroke-width="2.5"/><path d="M8 32h48" stroke="#3f3f46" stroke-width="2" stroke-dasharray="3 4"/></svg>
+    <div class="word">Measure Twice</div>
+  </div>
+  <div class="tag">Simulate twice.<br><em>Act once.</em></div>
+  <div class="sub">A robot that rehearses every move in IFM's PAN 2 world model, hash-locks its predictions, then lets physics grade its imagination — misses included.</div>
+  <div class="pills">
+    <div class="pill"><b>FastPAN2</b> × 8 futures</div>
+    <div class="pill"><b>Claude</b> conceptual reasoner</div>
+    <div class="pill"><b>GPT-6.3</b> blind judge</div>
+    <div class="pill"><b>sha256</b> prediction ledger</div>
+    <div class="pill"><b>MuJoCo</b> referee</div>
+    <div class="pill"><b>Blender</b> twin</div>
+  </div>
+</div>
+<div class="board">
+  <div class="row">
+    <div class="card"><img src="dream_A.jpg"><div class="hdr"><span class="lbl"><span class="o">DREAM</span> · PLAN A</span><span class="chip go">GO</span></div></div>
+    <div class="card"><img src="dream_D.jpg"><div class="hdr"><span class="lbl"><span class="o">DREAM</span> · PLAN D</span><span class="chip ask">ASK</span></div></div>
+  </div>
+  <div class="row" style="position:relative">
+    <div class="card"><img src="real_A.jpg"><div class="hdr"><span class="lbl">REALITY · PLAN A</span><span class="chip ok">✓ PREDICTED</span></div></div>
+    <div class="card"><img src="real_D.jpg"><div class="hdr"><span class="lbl">REALITY · PLAN D</span><span class="chip bad">✗ BALL OFF TABLE</span></div></div>
+    <div class="stamp">PREDICTIONS LOCKED<small>sha256 22241d9da385…  ·  before any motor moved</small></div>
+  </div>
+</div>
+<div class="foot">
+  <div class="stat"><b>8</b><span>imagined futures / decision</span></div>
+  <div class="stat"><b>&lt;0.2s</b><span>physics verdict per plan</span></div>
+  <div class="stat"><b>100%</b><span>predictions hash-locked first</span></div>
+</div>
+<div class="caption">real frames · PAN 2 (Reactor FastPAN2) vs MuJoCo referee</div>
+</body></html>
