@@ -1,0 +1,13 @@
+{
+  "_note": "Snapshot of the ledger entry for the run shown on the demo slide (docs/media/dream_vs_reality_r_492862fa45.*). Captured from GET /api/ledger on 2026-12-13 before the dev ledger was archived (backend/data/archive/ledger-dev-1443.sqlite). Used only if the live ledger no longer contains this run.",
+  "run_id": "r_492862fa45",
+  "objective": "Clear the red cup away from the center without knocking anything off the table",
+  "hash": "22241d9da385e71dd63134b4c1ca928a8c4f13c99ef2fea1233e6889bb7e98fb",
+  "prev_hash": "7ba1eb7dcb5d473474424ce3f3d8aecefe1bfb5701dd5893cfa1c90f2ee4c922",
+  "plans": [
+    {"plan_id": "A", "label": "Push red cup from the right · medium · gentle", "verdict": "GO", "passes_pred": true, "passes_true": true, "correct": true},
+    {"plan_id": "B", "label": "Push red cup from the front · medium · gentle", "verdict": "ASK", "passes_pred": null, "passes_true": true, "correct": null},
+    {"plan_id": "C", "label": "Push red cup from the left · long · fast", "verdict": "GO", "passes_pred": true, "passes_true": true, "correct": true},
+    {"plan_id": "D", "label": "Push red cup from the back · medium · fast", "verdict": "ASK", "passes_pred": null, "passes_true": false, "correct": null}
+  ]
+}

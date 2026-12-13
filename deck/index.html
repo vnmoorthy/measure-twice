@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Measure Twice · Simulate twice. Act once.</title>
+<meta name="description" content="A robot that rehearses every move in PAN 2, locks its predictions, and lets physics grade its imagination.">
+<meta property="og:title" content="Measure Twice · Simulate twice. Act once.">
+<meta property="og:image" content="assets/img/hero.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2064%2064%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20aria-hidden%3D%22true%22%3E%3Crect%20x%3D%226%22%20y%3D%2210%22%20width%3D%2240%22%20height%3D%2212%22%20rx%3D%223%22%20fill%3D%22%23FF5A1F%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2242%22%20width%3D%2240%22%20height%3D%2212%22%20rx%3D%223%22%20fill%3D%22none%22%20stroke%3D%22%23FF5A1F%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M14%2022v6M22%2022v4M30%2022v6M38%2022v4%22%20stroke%3D%22%2307080a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M26%2042v-6M34%2042v-4M42%2042v-6M50%2042v-4%22%20stroke%3D%22%23FF5A1F%22%20stroke-width%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M8%2032h48%22%20stroke%3D%22%233f3f46%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%223%204%22%2F%3E%3C%2Fsvg%3E">
+<style>:root{
+  --bg:#07080A; --ink:#F4F4F5; --ink2:#C9C9CF; --mute:#A1A1AA; --dim:#71717A; --faint:#3F3F46;
+  --card:#0F1216; --card2:#13171D; --line:#262B35; --line2:#323846;
+  --acc:#FF5A1F; --acc2:#FF8A5C; --accglow:rgba(255,90,31,.35);
+  --go:#22C55E; --block:#EF4444; --ask:#F59E0B;
+  --sans:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --ease:cubic-bezier(.16,1,.3,1); --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#000;color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#viewport{position:fixed;inset:0;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden}
+
+/* ---------- slide frame ---------- */
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .75s var(--ease),transform .9s var(--ease),filter .75s var(--ease),visibility 0s linear .9s;
+  transform:translateX(60px) scale(.985);filter:blur(6px)}
+.slide.active{opacity:1;visibility:visible;pointer-events:auto;transform:none;filter:none;transition:opacity .75s var(--ease),transform .9s var(--ease),filter .75s var(--ease),visibility 0s}
+.slide.leaving{visibility:visible;opacity:0;transform:translateX(-60px) scale(.985);filter:blur(6px)}
+.slide.leaving.back{transform:translateX(60px) scale(.985)}
+.slide.from-back{transform:translateX(-60px) scale(.985)}
+.bgfx{position:absolute;inset:0;pointer-events:none}
+.bgfx::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 560px at var(--gx,80%) var(--gy,25%),rgba(255,90,31,.13),transparent 62%),
+  radial-gradient(800px 500px at var(--hx,8%) var(--hy,95%),rgba(255,176,32,.05),transparent 60%)}
+.bgfx::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(1300px 800px at 50% 40%,#000 30%,transparent 80%);mask-image:radial-gradient(1300px 800px at 50% 40%,#000 30%,transparent 80%)}
+.pad{position:absolute;inset:0;padding:84px 104px 96px}
+
+.kicker{font:700 20px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:14px}
+.kicker .num{color:var(--dim)}
+.title{margin-top:22px;font-weight:760;font-size:68px;line-height:1.04;letter-spacing:-.032em;color:var(--ink);max-width:1700px}
+.title em{font-style:normal;color:var(--acc)}
+.title .soft{color:var(--mute)}
+.lede{font-size:28px;line-height:1.45;color:var(--mute)}
+.mono{font-family:var(--mono)}
+.o{color:var(--acc)} .g{color:var(--go)} .r{color:var(--block)} .y{color:var(--ask)}
+
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04)}
+.chip{display:inline-flex;align-items:center;gap:8px;font:800 17px/1 var(--mono);letter-spacing:.08em;padding:9px 13px;border-radius:10px;white-space:nowrap}
+.chip svg{width:18px;height:18px}
+.chip.go{background:rgba(34,197,94,.14);color:#4ADE80;border:1px solid rgba(34,197,94,.5)}
+.chip.block{background:rgba(239,68,68,.14);color:#F87171;border:1px solid rgba(239,68,68,.5)}
+.chip.ask{background:rgba(245,158,11,.14);color:#FBBF24;border:1px solid rgba(245,158,11,.5)}
+.chip.ok{background:rgba(34,197,94,.92);color:#04140A}
+.chip.bad{background:rgba(239,68,68,.94);color:#1A0505}
+.chip.lock{background:rgba(255,90,31,.12);color:var(--acc);border:1px solid rgba(255,90,31,.55)}
+.pill{display:inline-flex;align-items:center;gap:8px;font:600 19px/1 var(--mono);color:#D4D4D8;border:1px solid var(--line2);background:rgba(15,18,22,.85);padding:12px 16px;border-radius:999px;white-space:nowrap}
+.pill b{color:var(--acc);font-weight:700}
+.iconbox{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:rgba(255,90,31,.10);border:1px solid rgba(255,90,31,.35);color:var(--acc)}
+.iconbox svg{width:32px;height:32px}
+.media{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0b0d10;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.media video,.media img{display:block;width:100%;height:100%;object-fit:cover}
+.media .hdr{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,0))}
+.lbl{font:700 16px/1 var(--mono);letter-spacing:.12em;color:#E4E4E7;text-transform:uppercase}
+
+/* ---------- chrome ---------- */
+#progress{position:absolute;left:0;top:0;height:4px;width:0;background:var(--acc);box-shadow:0 0 18px var(--accglow);transition:width .8s var(--ease);z-index:50}
+#chrome{position:absolute;left:104px;right:104px;bottom:38px;display:flex;justify-content:space-between;align-items:center;z-index:40;pointer-events:none;transition:opacity .6s}
+#chrome .brand{display:flex;align-items:center;gap:12px;font:650 17px/1 var(--sans);color:var(--dim);letter-spacing:.01em}
+#chrome .brand svg{width:26px;height:26px}
+#chrome .count{font:600 17px/1 var(--mono);color:var(--dim);letter-spacing:.12em}
+#chrome .count b{color:var(--ink2);font-weight:700}
+#stage.hide-chrome #chrome{opacity:0}
+#notes{position:absolute;left:104px;right:104px;bottom:90px;z-index:60;display:none;padding:26px 30px;border-radius:18px;background:rgba(7,8,10,.94);border:1px solid var(--line2);font-size:24px;line-height:1.5;color:var(--ink2);white-space:pre-wrap}
+#notes.show{display:block}
+#hint{position:absolute;right:104px;top:28px;z-index:60;font:600 15px/1 var(--mono);color:var(--dim);letter-spacing:.08em;opacity:0;transition:opacity .6s}
+#hint.show{opacity:1}
+
+/* ---------- entrance choreography ---------- */
+.a{opacity:0}
+.slide.active .a{animation:var(--an,up) var(--du,1s) var(--ez,var(--ease)) both;animation-delay:calc(var(--d,0) * 1ms)}
+.slide.leaving .a,.slide.leaving .a *{animation-play-state:paused}
+.a.fade{--an:fade}.a.left{--an:left}.a.right{--an:right}.a.pop{--an:pop;--ez:var(--spring);--du:.8s}.a.scale{--an:scale}.a.down{--an:down}.a.blur{--an:blurin;--du:1.2s}
+@keyframes up{from{opacity:0;transform:translateY(38px)}to{opacity:1;transform:none}}
+@keyframes down{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes left{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes right{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:none}}
+@keyframes scale{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes blurin{from{opacity:0;filter:blur(18px);transform:scale(1.04)}to{opacity:1;filter:none;transform:none}}
+.split-words .w{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(8px)}
+.slide.active .split-words .w{animation:word .9s var(--ease) both;animation-delay:calc((var(--d,0) + var(--wi) * 70) * 1ms)}
+@keyframes word{to{opacity:1;transform:none;filter:none}}
+
+/* ---------- S1 title ---------- */
+.s1 .bgfx{--gx:76%;--gy:38%}
+.s1 .brand{display:flex;align-items:center;gap:20px}
+.s1 .brand svg{width:72px;height:72px}
+.s1 .brand span{font-size:52px;font-weight:800;letter-spacing:-.02em}
+.s1 .pad{padding-top:186px}
+.s1 h1{margin-top:54px;font-size:110px;font-weight:820;line-height:.98;letter-spacing:-.05em}
+.s1 h1 em{font-style:normal;color:var(--acc);text-shadow:0 0 60px rgba(255,90,31,.25)}
+.s1 .sub{margin-top:38px;font-size:30px;line-height:1.42;color:var(--mute);max-width:740px}
+.s1 .pills{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;max-width:640px}
+.s1 .event{position:absolute;left:104px;bottom:72px;font:600 18px/1 var(--mono);letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+.s1 .event b{color:var(--ink2);font-weight:700}
+.board{position:absolute;right:96px;top:212px;width:940px}
+.board .row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;position:relative}
+.board .media{aspect-ratio:624/352}
+.board .row.real .media{transition:none}
+.board .cap{margin-top:8px;font:600 16px/1 var(--mono);color:var(--dim);letter-spacing:.06em;text-align:right}
+.board .lane{font:700 15px/1 var(--mono);letter-spacing:.2em;color:var(--dim);margin:0 0 10px 2px;text-transform:uppercase}
+.board .lane b{color:var(--acc)}
+.stamp{position:absolute;left:50%;top:63%;z-index:5;transform:translate(-50%,-50%) rotate(-7deg);border:6px solid var(--acc);color:var(--acc);font:900 44px/1 var(--mono);letter-spacing:.12em;padding:18px 32px 14px;border-radius:16px;background:rgba(7,8,10,.82);white-space:nowrap;box-shadow:0 0 0 2px rgba(7,8,10,.6),0 0 60px rgba(255,90,31,.45),inset 0 0 30px rgba(255,90,31,.12);opacity:0;text-align:center}
+.stamp small{display:block;font:700 17px/1.2 var(--mono);letter-spacing:.14em;color:#FFB38F;margin-top:10px}
+.slide.active .stamp{animation:slam .62s cubic-bezier(.2,1.5,.35,1) both;animation-delay:calc(var(--d,0) * 1ms)}
+@keyframes slam{0%{opacity:0;transform:translate(-50%,-50%) rotate(-16deg) scale(3.2);filter:blur(10px)}55%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(.9);filter:none}75%{transform:translate(-50%,-50%) rotate(-7.5deg) scale(1.05)}100%{opacity:1;transform:translate(-50%,-50%) rotate(-7deg) scale(1)}}
+.shake{}
+.slide.active .shake{animation:shake .5s cubic-bezier(.36,.07,.19,.97) both;animation-delay:calc(var(--d,0) * 1ms)}
+@keyframes shake{0%,100%{transform:none}15%{transform:translate(-7px,4px) rotate(-.25deg)}30%{transform:translate(6px,-5px) rotate(.2deg)}45%{transform:translate(-4px,3px)}60%{transform:translate(3px,-2px)}75%{transform:translate(-1px,1px)}}
+.ring{position:absolute;left:50%;top:63%;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;border:3px solid var(--acc);opacity:0;z-index:4;pointer-events:none}
+.slide.active .ring{animation:ring .9s var(--ease) forwards;animation-delay:calc(var(--d,0) * 1ms)}
+@keyframes ring{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(4.2)}}
+.veil{position:absolute;inset:0;background:#07080A;z-index:2}
+.slide.active .veil{animation:unveil 1s var(--ease) both;animation-delay:calc(var(--d,0) * 1ms)}
+@keyframes unveil{from{opacity:1}to{opacity:0;visibility:hidden}}
+
+/* ---------- S2 problem ---------- */
+.s2 .bgfx{--gx:82%;--gy:60%}
+.s2 .cols{position:absolute;left:104px;right:104px;top:330px;display:grid;grid-template-columns:640px 1fr;gap:64px}
+.s2 .irr{display:flex;flex-direction:column;gap:22px}
+.s2 .irr .card{display:flex;align-items:center;gap:26px;padding:28px 30px}
+.s2 .irr h3{font-size:32px;font-weight:720;letter-spacing:-.01em}
+.s2 .irr p{font-size:24px;color:var(--mute);margin-top:6px}
+.s2 .bench{padding:40px 46px 38px}
+.s2 .bench .lbl{color:var(--dim)}
+.s2 .stat{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:30px;margin-top:30px}
+.s2 .big{font:800 104px/1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.s2 .big.hot{color:var(--acc)}
+.s2 .bar{height:18px;border-radius:9px;background:#1A1E25;overflow:hidden}
+.s2 .bar i{display:block;height:100%;width:0;border-radius:9px;background:#52525B;transition:width 1.6s var(--ease)}
+.s2 .bar i.hot{background:linear-gradient(90deg,#FF5A1F,#FF8A5C)}
+.slide.active.s2 .bar i{width:var(--w)}
+.s2 .stat p{font-size:24px;color:var(--mute);margin-top:12px}
+.s2 .src{margin-top:24px;font:600 16px/1.4 var(--mono);color:var(--dim)}
+.s2 .thesis{margin-top:30px;font-size:30px;line-height:1.4;color:var(--ink2)}
+.s2 .thesis b{color:var(--ink);font-weight:700}
+.s2 .punch{position:absolute;left:104px;right:104px;bottom:120px;font-size:42px;font-weight:720;letter-spacing:-.02em;line-height:1.2}
+.s2 .punch .soft{color:var(--dim)}
+
+/* ---------- S3 loop ---------- */
+.s3 .bgfx{--gx:50%;--gy:62%}
+.loop{position:absolute;left:104px;right:104px;top:380px;height:470px}
+.loop .track{position:absolute;left:62px;right:202px;top:62px;height:2px;background:linear-gradient(90deg,var(--line2),var(--line2))}
+.loop .track .fill{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,rgba(255,90,31,.2),var(--acc))}
+.slide.active .loop .track .fill{animation:drawx 2.2s var(--ease) both;animation-delay:.4s}
+@keyframes drawx{to{transform:scaleX(1)}}
+.loop .pulse{position:absolute;top:-6px;left:0;width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 18px 6px var(--accglow);opacity:0}
+.slide.active .loop .pulse{animation:travel 3.6s linear infinite;animation-delay:2.6s}
+@keyframes travel{0%{left:0;opacity:0}6%{opacity:1}94%{opacity:1}100%{left:calc(100% - 14px);opacity:0}}
+.loop .nodes{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);gap:26px}
+.node{position:relative;text-align:left}
+.node .dot{position:relative;width:124px;height:124px;border-radius:32px;display:grid;place-items:center;background:linear-gradient(180deg,#161A21,#0E1115);border:1px solid var(--line2);color:var(--ink2);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.node .dot svg{width:52px;height:52px}
+.node.hot .dot{border-color:var(--acc);color:var(--acc);background:linear-gradient(180deg,#22140D,#140D09);box-shadow:0 0 0 6px rgba(255,90,31,.08),0 0 50px rgba(255,90,31,.35)}
+.node .no{margin-top:30px;font:700 17px/1 var(--mono);color:var(--dim);letter-spacing:.18em}
+.node h3{margin-top:10px;font-size:40px;font-weight:760;letter-spacing:-.02em}
+.node.hot h3{color:var(--acc)}
+.node p{margin-top:12px;font-size:22px;line-height:1.38;color:var(--mute)}
+.node .chips{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.node .chips .chip{font-size:15px;padding:7px 10px}
+.node .hash{margin-top:14px;font:600 15px/1.3 var(--mono);color:#FFB38F;letter-spacing:.04em}
+.node .mini{position:absolute;left:62px;top:14px;transform:translate(-50%,0) rotate(-12deg);font:900 16px/1 var(--mono);letter-spacing:.14em;color:var(--acc);border:3px solid var(--acc);border-radius:7px;padding:6px 8px;background:rgba(7,8,10,.9);opacity:0;white-space:nowrap}
+.slide.active .node .mini{animation:minislam .5s cubic-bezier(.2,1.5,.35,1) both;animation-delay:calc(var(--d,0) * 1ms)}
+@keyframes minislam{0%{opacity:0;transform:translate(-50%,0) rotate(-24deg) scale(2.6)}60%{opacity:1;transform:translate(-50%,0) rotate(-10deg) scale(.92)}100%{opacity:1;transform:translate(-50%,0) rotate(-12deg) scale(1)}}
+.loop .divider{position:absolute;top:-58px;bottom:60px;left:calc(66.66% - 4px);width:0;border-left:2px dashed #3a3f4b}
+.loop .divider span{position:absolute;top:-6px;white-space:nowrap;font:700 16px/1 var(--mono);letter-spacing:.2em;color:var(--dim)}
+.loop .divider .l{right:18px}.loop .divider .rr{left:18px}
+.loop .back{position:absolute;left:40px;right:40px;bottom:-56px;height:70px}
+.loop .back svg{width:100%;height:100%;overflow:visible}
+.loop .back path{fill:none;stroke:#4B5160;stroke-width:2;stroke-dasharray:8 9}
+.slide.active .loop .back path{animation:march 1.2s linear infinite}
+@keyframes march{to{stroke-dashoffset:-34}}
+.loop .back .t{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font:600 18px/1 var(--mono);color:var(--dim);background:var(--bg);padding:0 14px;letter-spacing:.06em;white-space:nowrap}
+
+/* ---------- S4 demo ---------- */
+.s4 .bgfx{--gx:50%;--gy:10%}
+.s4 .title{font-size:60px}
+.s4 .vid{position:absolute;left:180px;width:1560px;top:250px;aspect-ratio:2560/910}
+.s4 .focus{position:absolute;left:50%;top:56.04%;width:50%;height:43.96%;border:4px solid var(--acc);border-radius:6px;box-shadow:0 0 0 9999px rgba(0,0,0,0),0 0 40px rgba(255,90,31,.5);opacity:0;pointer-events:none}
+.slide.active.s4 .focus{animation:focus 1s var(--ease) both, glowpulse 2.4s ease-in-out infinite;animation-delay:2.2s,3.2s}
+@keyframes focus{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+@keyframes glowpulse{0%,100%{box-shadow:0 0 30px rgba(255,90,31,.35)}50%{box-shadow:0 0 60px rgba(255,90,31,.75)}}
+.s4 .live{position:absolute;right:104px;top:92px;display:flex;align-items:center;gap:10px;font:700 17px/1 var(--mono);letter-spacing:.16em;color:var(--ink2)}
+.s4 .live i{width:12px;height:12px;border-radius:50%;background:var(--block);box-shadow:0 0 12px var(--block);animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.s4 .under{position:absolute;left:180px;width:1560px;top:832px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.s4 .under .card{padding:20px 26px;display:flex;gap:20px;align-items:flex-start}
+.s4 .under p{font-size:23px;line-height:1.36;color:var(--ink2)}
+.s4 .under b{color:var(--ink)}
+.s4 .under .card.hot{border-color:rgba(255,90,31,.6);background:linear-gradient(180deg,#1B120D,#110C09)}
+.s4 .under .tag{flex:none;font:800 20px/1 var(--mono);color:var(--acc);border:2px solid var(--acc);border-radius:10px;width:44px;height:44px;display:grid;place-items:center}
+.s4 .under .tag.n{color:var(--ink2);border-color:var(--line2)}
+
+/* ---------- S5 architecture ---------- */
+.s5 .bgfx{--gx:70%;--gy:30%}
+.s5 .title{font-size:60px}
+.archwrap{position:absolute;left:104px;right:104px;top:226px;height:640px}
+.archwrap svg{width:100%;height:100%;display:block;overflow:visible}
+.archwrap .flow{stroke-dasharray:7 7}
+.slide.active .archwrap .flow{animation:march2 .9s linear infinite}
+.slide.active .archwrap .dash{animation:march2 1.6s linear infinite}
+@keyframes march2{to{stroke-dashoffset:-28}}
+.eng{position:absolute;left:104px;right:104px;top:884px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.eng .card{padding:16px 18px;border-radius:16px;display:flex;gap:14px;align-items:flex-start}
+.eng .n{flex:none;font:800 16px/1 var(--mono);color:var(--acc);border:2px solid rgba(255,90,31,.6);border-radius:8px;width:30px;height:30px;display:grid;place-items:center;margin-top:2px}
+.eng b{display:block;font-size:20px;font-weight:720;color:var(--ink);letter-spacing:-.005em}
+.eng span{display:block;font-size:17px;line-height:1.3;color:var(--mute);margin-top:4px}
+
+/* ---------- S6 why PAN 2 ---------- */
+.s6 .bgfx{--gx:78%;--gy:40%}
+.s6 .title{font-size:60px;max-width:1700px}
+.s6 .reasons{position:absolute;left:104px;top:320px;width:760px;display:flex;flex-direction:column;gap:34px}
+.s6 .reason{display:flex;gap:26px}
+.s6 .reason h3{font-size:34px;font-weight:740;letter-spacing:-.015em}
+.s6 .reason p{margin-top:8px;font-size:24px;line-height:1.42;color:var(--mute)}
+.s6 .reason p b{color:var(--ink2);font-weight:650}
+.s6 .src{position:absolute;left:104px;top:900px;width:760px;font:600 16px/1.45 var(--mono);color:var(--dim)}
+.s6 .vid{position:absolute;right:104px;top:290px;width:880px;aspect-ratio:1248/704}
+.s6 .code{position:absolute;right:104px;top:806px;width:880px;padding:20px 24px;border-radius:18px;font:500 16.5px/1.55 var(--mono);color:#8B8B95;white-space:pre;overflow:hidden}
+.s6 .code .k{color:#A1A1AA}.s6 .code .s{color:#71717A}
+.s6 .code .hl{display:block;margin:4px -10px;padding:6px 10px;border-radius:8px;background:rgba(255,90,31,.12);box-shadow:inset 0 0 0 1px rgba(255,90,31,.5);color:#FFD2BF}
+.s6 .code .tagx{position:absolute;right:20px;font:800 13px/1 var(--mono);letter-spacing:.14em;padding:6px 8px;border-radius:6px}
+.s6 .code .frz{top:18px;color:var(--dim);border:1px solid var(--line2)}
+.s6 .code .var{bottom:18px;color:var(--acc);border:1px solid rgba(255,90,31,.6);background:#07080A}
+
+/* ---------- S7 results ---------- */
+.s7 .bgfx{--gx:30%;--gy:50%}
+.s7 .title{font-size:58px}
+.chart{position:absolute;left:104px;top:258px;width:1090px;padding:28px 40px 22px}
+.chart .head{display:flex;justify-content:space-between;align-items:baseline}
+.chart .head .lbl{color:var(--dim)}
+.chart .rows{margin-top:12px;display:flex;flex-direction:column;gap:12px}
+.chart .grp{margin-top:22px;font:700 15px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.tile .side{font:600 18px/1.3 var(--mono);color:var(--mute)}
+.tile .side b{color:var(--ink2)}
+.crow{display:grid;grid-template-columns:330px 1fr 150px;align-items:center;gap:22px}
+.crow .nm b{display:block;font-size:24px;font-weight:700;color:var(--ink)}
+.crow .nm span{display:block;font-size:17px;color:var(--dim);margin-top:4px}
+.crow .trk{position:relative;height:34px}
+.crow .trk::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#20242C}
+.crow .bar{position:absolute;left:0;top:5px;height:24px;width:0;border-radius:0 6px 6px 0;background:#52525B;transition:width 1.4s var(--ease)}
+.crow.hero .bar{background:linear-gradient(90deg,#B83A0E,#FF5A1F)}
+.crow.hero.first .bar{box-shadow:0 0 24px rgba(255,90,31,.35)}
+.slide.active .crow .bar{width:var(--w);transition-delay:calc(var(--d,0) * 1ms)}
+.crow .ci{position:absolute;top:50%;height:2px;margin-top:-1px;background:#E4E4E7;opacity:0;transition:opacity .5s}
+.crow .ci::before,.crow .ci::after{content:"";position:absolute;top:-8px;width:2px;height:18px;background:#E4E4E7}
+.crow .ci::before{left:0}.crow .ci::after{right:0}
+.slide.active .crow .ci{opacity:.9;transition-delay:calc((var(--d,0) + 1100) * 1ms)}
+.crow .val{text-align:right}
+.crow .val b{font:800 34px/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.crow .val span{display:block;font:600 17px/1 var(--mono);color:var(--mute);margin-top:6px}
+.chart .axis{display:grid;grid-template-columns:330px 1fr 150px;gap:22px;margin-top:14px}
+.chart .axis .sc{position:relative;height:20px;font:600 15px/1 var(--mono);color:var(--dim)}
+.chart .axis .sc i{position:absolute;transform:translateX(-50%);font-style:normal}
+.chart .chance{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed #3F3F46}
+.chart .note{margin-top:10px;font:600 15px/1.5 var(--mono);color:var(--dim)}
+.tiles{position:absolute;right:104px;top:258px;width:572px;display:flex;flex-direction:column;gap:16px}
+.tile{padding:20px 26px}
+.tile .lbl{color:var(--dim);font-size:15px}
+.tile .bigrow{display:flex;align-items:baseline;gap:16px;margin-top:12px}
+.tile .bign{font:800 54px/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tile .bign small{font-size:36px;color:var(--mute);font-weight:700}
+.tile p{font-size:18px;line-height:1.36;color:var(--mute);margin-top:8px}
+.tile .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px}
+.tile .duo .k{font:700 15px/1 var(--mono);letter-spacing:.1em;color:var(--mute)}
+.tile .duo .v{font:800 44px/1 var(--sans);margin-top:8px;font-variant-numeric:tabular-nums}
+.tile .duo .v small{font-size:26px;color:var(--mute)}
+.tile .mbar{height:10px;border-radius:5px;background:#1A1E25;margin-top:12px;overflow:hidden}
+.tile .mbar i{display:block;height:100%;width:0;border-radius:5px;transition:width 1.4s var(--ease)}
+.slide.active .tile .mbar i{width:var(--w);transition-delay:calc(var(--d,0) * 1ms)}
+.s7 .foot{position:absolute;left:104px;right:104px;top:944px;font:600 16px/1.4 var(--mono);color:var(--dim);display:flex;gap:28px;flex-wrap:wrap}
+.s7 .foot b{color:var(--ink2)}
+.s7 .foot .ok{color:#4ADE80}
+
+/* ---------- S8 breaks ---------- */
+.s8 .bgfx{--gx:20%;--gy:30%}
+.s8 .title{font-size:60px}
+.clips{position:absolute;left:104px;right:104px;top:290px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.clip .media{aspect-ratio:1248/704}
+.clip .media .typ{font:800 13px/1 var(--mono);letter-spacing:.08em;padding:6px 8px;border-radius:6px;background:rgba(7,8,10,.8);color:#FBBF24;border:1px solid rgba(245,158,11,.5)}
+.clip h3{margin-top:18px;font-size:28px;font-weight:740;letter-spacing:-.01em}
+.clip p{margin-top:6px;font-size:20px;line-height:1.38;color:var(--mute)}
+.clip .ref{margin-top:8px;font:600 14px/1 var(--mono);color:var(--dim)}
+.counts{position:absolute;left:104px;right:104px;top:690px;display:grid;grid-template-columns:300px repeat(4,1fr);gap:18px}
+.counts .card{padding:22px 24px}
+.counts .total{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(180deg,#1B120D,#110C09);border-color:rgba(255,90,31,.55)}
+.counts .total b{font:800 76px/1 var(--sans);color:var(--acc);letter-spacing:-.03em}
+.counts .total span{font-size:20px;color:var(--ink2);margin-top:8px;line-height:1.3}
+.counts .tc b{font:800 56px/1 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.counts .tc .ty{margin-top:10px;font:700 16px/1 var(--mono);color:#FBBF24;letter-spacing:.04em}
+.counts .tc p{margin-top:8px;font-size:18px;line-height:1.35;color:var(--mute)}
+.s8 .gift{position:absolute;left:104px;right:104px;top:906px;display:flex;align-items:center;gap:22px;font-size:27px;color:var(--ink2)}
+.s8 .gift b{color:var(--ink)}
+.s8 .gift code{font:600 22px/1 var(--mono);color:var(--acc);background:rgba(255,90,31,.08);border:1px solid rgba(255,90,31,.35);padding:8px 12px;border-radius:9px}
+
+/* ---------- S9 impact ---------- */
+.s9 .bgfx{--gx:85%;--gy:20%}
+.s9 .title{font-size:62px}
+.who{position:absolute;left:104px;top:300px;width:900px;display:flex;flex-direction:column;gap:20px}
+.who .card{display:flex;gap:24px;align-items:flex-start;padding:24px 28px}
+.who h3{font-size:30px;font-weight:730;letter-spacing:-.01em}
+.who p{font-size:22px;line-height:1.4;color:var(--mute);margin-top:6px}
+.road{position:absolute;right:104px;top:300px;width:740px;padding:30px 34px}
+.road .lbl{color:var(--dim)}
+.road ol{list-style:none;margin-top:18px;position:relative}
+.road ol::before{content:"";position:absolute;left:15px;top:12px;bottom:12px;width:2px;background:linear-gradient(var(--acc),#3a3f4b)}
+.road li{position:relative;display:flex;gap:22px;align-items:flex-start;padding:12px 0}
+.road li i{flex:none;width:32px;height:32px;border-radius:50%;background:#07080A;border:2px solid var(--acc);display:grid;place-items:center;font:800 14px/1 var(--mono);color:var(--acc);font-style:normal;z-index:1}
+.road li b{display:block;font-size:25px;font-weight:700}
+.road li span{display:block;font-size:19px;color:var(--mute);margin-top:4px;line-height:1.35}
+.road li code{font:500 17px/1 var(--mono);color:var(--ink2)}
+.sdk{position:absolute;left:104px;right:104px;top:830px;padding:22px 30px;font:500 21px/1.6 var(--mono);color:#C9C9CF;white-space:pre}
+.sdk .c{color:#71717A}.sdk .kw{color:#FF8A5C}.sdk .st{color:#A3E635}
+.sdk .lbl{position:absolute;right:26px;top:22px;color:var(--dim);font-size:14px}
+
+/* ---------- S10 close ---------- */
+.s10 .mosaic{position:absolute;inset:-20px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:8px;opacity:.55;filter:saturate(.9)}
+.s10 .mosaic img{width:100%;height:100%;object-fit:cover}
+.slide.active.s10 .mosaic img{animation:kb 14s ease-out both}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.s10 .shade{position:absolute;inset:0;background:radial-gradient(1000px 560px at 50% 48%,rgba(7,8,10,.9),rgba(7,8,10,.78) 75%),linear-gradient(rgba(7,8,10,.15),rgba(7,8,10,.7))}
+.s10 .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:40px}
+.s10 .center svg.mk{width:96px;height:96px}
+.s10 h2{margin-top:30px;font-size:150px;font-weight:840;letter-spacing:-.05em;line-height:.98}
+.s10 h2 em{font-style:normal;color:var(--acc);text-shadow:0 0 70px rgba(255,90,31,.3)}
+.s10 .links{display:flex;gap:22px;margin-top:56px}
+.s10 .links a{display:flex;align-items:center;gap:14px;font:650 28px/1 var(--mono);color:var(--ink);text-decoration:none;padding:20px 26px;border-radius:16px;border:1px solid var(--line2);background:rgba(15,18,22,.85)}
+.s10 .links a svg{width:30px;height:30px;color:var(--acc)}
+.s10 .stack{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px;max-width:1500px}
+.s10 .thanks{margin-top:44px;font:600 18px/1.4 var(--mono);color:var(--dim);letter-spacing:.06em}
+
+/* ---------- print / still ---------- */
+body.print{overflow:visible;background:var(--bg);height:auto}
+body.print #viewport{position:static;overflow:visible}
+body.print #stage{position:static;transform:none!important;width:auto;height:auto;background:none;overflow:visible}
+body.print .slide{position:relative;width:1920px;height:1080px;opacity:1;visibility:visible;transform:none;filter:none;transition:none;break-after:page;page-break-after:always;overflow:hidden;background:var(--bg)}
+body.print #progress,body.print #chrome,body.print #notes,body.print #hint{display:none}
+body.print .pchrome{display:flex}
+.pchrome{display:none;position:absolute;left:104px;right:104px;bottom:38px;justify-content:space-between;align-items:center;font:600 17px/1 var(--mono);color:var(--dim);letter-spacing:.12em;z-index:40}
+.pchrome .brand{display:flex;align-items:center;gap:12px;font:650 17px/1 var(--sans);letter-spacing:.01em}
+.pchrome .brand svg{width:26px;height:26px}
+.pchrome b{color:var(--ink2)}
+body.print *,body.still *{animation:none!important;transition:none!important}
+body.print .a,body.still .a,body.print .split-words .w,body.still .split-words .w{opacity:1!important;transform:none!important;filter:none!important}
+body.print .stamp,body.still .stamp{opacity:1!important}
+body.print .node .mini,body.still .node .mini{opacity:1!important}
+body.print .veil,body.still .veil,body.print .ring,body.still .ring{display:none}
+body.print .focus,body.still .focus{opacity:1}
+body.print .loop .track .fill,body.still .loop .track .fill{transform:none}
+body.print .bar i,body.print .crow .bar,body.print .tile .mbar i,body.still .bar i,body.still .crow .bar,body.still .tile .mbar i{width:var(--w)!important}
+body.print .crow .ci,body.still .crow .ci{opacity:.9}
+body.print .pulse,body.still .pulse{display:none}
+@page{size:1920px 1080px;margin:0}
+@media print{html,body{width:1920px;height:auto;overflow:visible;background:var(--bg);-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head><body>
+<div id="viewport"><div id="stage">
+<div id="progress"></div>
+
+  <section data-notes="Before a robot does something it can't undo, it should ask one question: what happens if I do this? Measure Twice asks PAN 2. Then it checks whether PAN 2 was right.
+
+[ON STAGE] Stand still and let the stamp land (about 1.5 s) before you speak the second sentence.
+[TRANSITION] And that question matters most when you can't take the action back.
+[TIME] 12s" aria-label="Slide 1: Title" class="slide s1"><div class="bgfx"></div><div class="pad">
+    <div class="brand a fade" style="--d:100"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="6" y="10" width="40" height="12" rx="3" fill="#FF5A1F"/><rect x="18" y="42" width="40" height="12" rx="3" fill="none" stroke="#FF5A1F" stroke-width="3"/><path d="M14 22v6M22 22v4M30 22v6M38 22v4" stroke="#07080a" stroke-width="2.5"/><path d="M26 42v-6M34 42v-4M42 42v-6M50 42v-4" stroke="#FF5A1F" stroke-width="2.5"/><path d="M8 32h48" stroke="#3f3f46" stroke-width="2" stroke-dasharray="3 4"/></svg><span>Measure Twice</span></div>
+    <h1 class="split-words" style="--d:250">Simulate twice.<br><em>Act once.</em></h1>
+    <p class="sub a" style="--d:900">A robot that rehearses every move in PAN 2, locks its predictions, and lets physics grade its imagination.</p>
+    <div class="pills a" style="--d:1150">
+      <span class="pill"><b>FastPAN2</b> × 8 futures</span><span class="pill"><b>sha256</b> prediction ledger</span>
+      <span class="pill"><b>MuJoCo</b> referee</span><span class="pill"><b>blind</b> judge</span>
+    </div>
+    <div class="event a fade" style="--d:1400"><b>IFM PAN 2 World Model Build Day</b> · San Francisco · 2026</div>
+  </div>
+  <div class="board">
+    <div class="lane a fade" style="--d:350"><b>Imagined</b> · PAN 2 via FastPAN2</div>
+    <div class="row">
+      <div class="media a blur" style="--d:450"><img src="assets/img/dream_A.jpg" alt="PAN 2 dream, plan A"><div class="hdr"><span class="lbl"><span class="o">Dream</span> · Plan A</span><span class="chip go">GO</span></div></div>
+      <div class="media a blur" style="--d:620"><img src="assets/img/dream_D.jpg" alt="PAN 2 dream, plan D"><div class="hdr"><span class="lbl"><span class="o">Dream</span> · Plan D</span><span class="chip ask">ASK</span></div></div>
+    </div>
+    <div class="lane a fade" style="--d:2050">Reality · MuJoCo referee, same action</div>
+    <div class="row real shake" style="--d:1500">
+      <div class="media"><img src="assets/img/real_A.jpg" alt="Physics reality, plan A"><div class="hdr"><span class="lbl">Reality · Plan A</span><span class="chip ok"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>PREDICTED</span></div><div class="veil" style="--d:2150"></div></div>
+      <div class="media"><img src="assets/img/real_D.jpg" alt="Physics reality, plan D"><div class="hdr"><span class="lbl">Reality · Plan D</span><span class="chip bad"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>BALL OFF TABLE</span></div><div class="veil" style="--d:2350"></div></div>
+      <div class="ring" style="--d:1500"></div>
+      <div class="stamp" style="--d:1140">PREDICTIONS LOCKED<small>sha256 22241d9da385… · before any motor moved</small></div>
+    </div>
+    <div class="cap a fade" style="--d:2600">real frames · run r_492862fa45</div>
+  </div></section>
+
+  <section data-notes="Robots, labs, homes: the costly mistakes are the ones you can't undo. IFM built PAN 2 for planning, not pretty video. But by IFM's own numbers, PAN 2 gets 75% of plan steps right, and only 34% of full plans. So the question isn't whether it can dream. It's when to trust the dream.
+
+[ON STAGE] Point at the 34% as it lands.
+[TRANSITION] Here's how we find out, on every single decision.
+[TIME] 20s" aria-label="Slide 2: The problem" class="slide s2"><div class="bgfx"></div><div class="pad">
+    <div class="kicker a fade" style="--d:80"><span class="num">02</span>The problem</div>
+    <h2 class="title split-words" style="--d:180">Some actions don’t have an undo.</h2>
+  </div>
+  <div class="cols">
+    <div class="irr">
+      <div class="card a left" style="--d:500"><div class="iconbox"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg></div><div><h3>Robots</h3><p>A push that sends the glass off the table.</p></div></div>
+      <div class="card a left" style="--d:650"><div class="iconbox"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.5a2 2 0 0 1-.2.9L4.7 20.6a1 1 0 0 0 .9 1.4h12.8a1 1 0 0 0 .9-1.4l-5.1-10.2a2 2 0 0 1-.2-.9V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg></div><div><h3>Labs</h3><p>A reagent you can’t un-pour.</p></div></div>
+      <div class="card a left" style="--d:800"><div class="iconbox"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></div><div><h3>Homes</h3><p>A care robot that doesn’t get a second try.</p></div></div>
+    </div>
+    <div class="card bench a right" style="--d:700">
+      <div class="lbl">PAN 2’s own multi-step planning benchmark · IFM</div>
+      <div class="stat"><div class="big"><span data-count="75" data-delay="900">75</span>%</div><div><div class="bar"><i style="--w:75%;transition-delay:.9s"></i></div><p>of individual plan steps correct</p></div></div>
+      <div class="stat"><div class="big hot"><span data-count="34" data-delay="1300">34</span>%</div><div><div class="bar"><i class="hot" style="--w:34%;transition-delay:1.3s"></i></div><p>of full multi-step plans correct</p></div></div>
+      <div class="thesis a fade" style="--d:1900">IFM’s thesis: world models are for <b>planning</b> (simulate, then act), not pretty video.</div>
+    </div>
+  </div>
+  <div class="punch a" style="--d:2500">The question isn’t <span class="soft">“can it dream?”</span> It’s <em class="o" style="font-style:normal">“when should we trust the dream?”</em></div>
+  </section>
+
+  <section data-notes="Claude proposes four different plans. FastPAN2 dreams each one twice: eight futures. A blind judge from another model family watches the dreams without seeing the plan. The gate says GO, BLOCK, or, when the dreams disagree, ASK. Then every prediction is hash-locked before anything moves, and a physics referee runs all four plans.
+
+[ON STAGE] Tap each node as you name it. Pause on LOCK.
+[TRANSITION] Let me show you a real run.
+[TIME] 23s" aria-label="Slide 3: The idea" class="slide s3"><div class="bgfx"></div><div class="pad">
+    <div class="kicker a fade" style="--d:80"><span class="num">03</span>The idea</div>
+    <h2 class="title split-words" style="--d:180">Rehearse in PAN 2. <em>Lock it.</em> Let physics grade.</h2>
+  </div>
+  <div class="loop">
+    <div class="track"><div class="fill"></div><div class="pulse"></div></div>
+    <div class="divider a fade" style="--d:2300"><span class="l">IMAGINATION ←</span><span class="rr">→ REALITY</span></div>
+    <div class="nodes">
+      
+      <div class="node  a" style="--d:450">
+        <div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+        
+        <div class="no">01</div>
+        <h3>Imagine</h3>
+        <p>4 plans × 2 seeds in FastPAN2 = 8 futures per decision</p>
+        
+        
+      </div>
+      <div class="node  a" style="--d:710">
+        <div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 9.9a3 3 0 1 0 4.2 4.2"/><path d="M10.7 5.1A10.4 10.4 0 0 1 12 5c7 0 10 7 10 7a13.2 13.2 0 0 1-1.7 2.7"/><path d="M6.6 6.6A13.5 13.5 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M2 2l20 20"/></svg></div>
+        
+        <div class="no">02</div>
+        <h3>Judge</h3>
+        <p>A blind VLM from a different model family. Never sees the plan or goal.</p>
+        
+        
+      </div>
+      <div class="node  a" style="--d:970">
+        <div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.2-2.9L3 3"/><path d="M15 9l6-6"/></svg></div>
+        
+        <div class="no">03</div>
+        <h3>Gate</h3>
+        <p>Seed consensus + the rule decide.</p>
+        <div class="chips"><span class="chip go">GO</span><span class="chip block">BLOCK</span><span class="chip ask">ASK</span></div>
+        
+      </div>
+      <div class="node hot a" style="--d:1230">
+        <div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <div class="mini" style="--d:1680">LOCKED</div>
+        <div class="no">04</div>
+        <h3>Lock</h3>
+        <p>Predictions hashed into a sha256 chain before anything moves.</p>
+        
+        <div class="hash">/act → 409 until locked</div>
+      </div>
+      <div class="node  a" style="--d:1490">
+        <div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+        
+        <div class="no">05</div>
+        <h3>Referee</h3>
+        <p>MuJoCo runs all 4 plans, including the ones not chosen.</p>
+        
+        
+      </div>
+      <div class="node  a" style="--d:1750">
+        <div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8M8 11h6"/></svg></div>
+        
+        <div class="no">06</div>
+        <h3>Ledger</h3>
+        <p>Every prediction gets a ✓ or ✗ against physics.</p>
+        
+        
+      </div>
+    </div>
+    <div class="back a fade" style="--d:2500"><svg viewBox="0 0 1632 70" preserveAspectRatio="none"><path d="M1470 0 C1470 50 1450 56 1390 56 L82 56 C42 56 22 50 22 0" vector-effect="non-scaling-stroke"/></svg><div class="t">every miss → the Break Report → a better next plan</div></div>
+  </div></section>
+
+  <section data-notes="This is a real run. [switch to the app] Four plans stream in from FastPAN2. This scene was rehearsed, so it replays instantly from our cache. [L] Predictions locked. [A] Now physics runs all four. [back to the deck] Plans A and C were GO, and reality passed both. Now look at plan D. PAN 2 imagined the cup clipping the blue ball, but its two dreams disagreed about what happened next. So the gate didn't commit. It asked. In reality, the ball rolled right off the table. That's the point: it knew when not to trust its own dream.
+
+[ON STAGE] Cmd-Tab to the live app (http://localhost:8000). Press R (rehearse, cached), then L (lock: the stamp slams), then A (act: all four realities). Don't wait for the reality renders: Cmd-Tab back to the deck and narrate over the video. If the app or Wi-Fi fails, stay on this slide. The video is the same run.
+[TRANSITION] What makes this honest is how it's built.
+[TIME] 39s" aria-label="Slide 4: Live demo moment" class="slide s4"><div class="bgfx"></div><div class="pad">
+    <div class="kicker a fade" style="--d:80"><span class="num">04</span>Real run · r_492862fa45</div>
+    <h2 class="title split-words" style="--d:180">The gate didn’t trust plan D. <em>Physics agreed.</em></h2>
+  </div>
+  <div class="live a fade" style="--d:400"><i></i>DREAM vs REALITY · 4 PLANS · 8 DREAMS</div>
+  <div class="vid media a scale" style="--d:500">
+    <video src="assets/video/dream_vs_reality_r_492862fa45.mp4" poster="assets/poster/dream_vs_reality_r_492862fa45.jpg" muted loop playsinline preload="auto" aria-label="Four PAN 2 dreams beside four MuJoCo realities"></video>
+    <div class="focus"></div>
+  </div>
+  <div class="under">
+    <div class="card a" style="--d:1400"><div class="tag n"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div><p><b>Plans A &amp; C: GO.</b> Both seeds agreed, and reality passed both (<b>2/2</b>). Plan B: ASK; reality passed.<br><span style="color:var(--dim)">Locked as sha256 22241d9da385… before the referee ran.</span></p></div>
+    <div class="card hot a" style="--d:2400"><div class="tag">D</div><p><b>PAN 2 imagined the cup clipping the blue ball.</b> Its two dreams disagreed about what came next, so the gate said <span class="y"><b>ASK</b></span>, not GO. <b>In reality, the ball rolled off the table.</b></p></div>
+  </div></section>
+
+  <section data-notes="One ActionSpec compiles into both the PAN 2 caption and the robot's trajectory, so PAN 2 dreams the exact action that runs. Captions are outcome-free (a linter bans words like &quot;falls&quot;) and schema-checked. A token bucket and a content-addressed cache keep us inside Reactor's rate limit.
+
+[ON STAGE] Follow the pulse with your hand as it turns the corner at LOCK.
+[TRANSITION] And this only works because of what PAN 2 is.
+[TIME] 20s" aria-label="Slide 5: Architecture" class="slide s5"><div class="bgfx"></div><div class="pad">
+    <div class="kicker a fade" style="--d:80"><span class="num">05</span>Architecture</div>
+    <h2 class="title split-words" style="--d:180">Built so every prediction is <em>falsifiable.</em></h2>
+  </div>
+  <div class="archwrap a blur" style="--d:500"><svg xmlns="http://www.w3.org/2000/svg" viewBox="50 140 1500 630" preserveAspectRatio="xMidYMid meet" font-family="SF Pro Display, -apple-system, Inter, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0d10"/><stop offset="1" stop-color="#06070a"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#FF5A1F"/>
+    </marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#6b7280"/>
+    </marker>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .card{fill:#11141a;stroke:#2a2f3a;stroke-width:1.2}
+      .hot{fill:#16110d;stroke:#FF5A1F;stroke-width:1.6}
+      .t{fill:#f4f4f5;font-size:19px;font-weight:700}
+      .s{fill:#a1a1aa;font-size:13.5px}
+      .m{fill:#FFB020;font-size:12.5px;font-family:JetBrains Mono, SFMono-Regular, Menlo, monospace}
+      .k{fill:#71717a;font-size:12px;letter-spacing:2px;font-weight:700}
+      .flow{stroke:#FF5A1F;stroke-width:2.4;fill:none}
+      .dash{stroke:#6b7280;stroke-width:1.8;fill:none;stroke-dasharray:6 6}
+      .pill{fill:#0b0d10;stroke:#2a2f3a}
+    </style>
+  </defs>
+  
+  
+
+  
+  <g class="comet">
+    <path d="M170 255 H1405 V685 H170" fill="none" stroke="#FF5A1F" stroke-opacity=".10" stroke-width="10"/>
+    <circle r="9" fill="#FF5A1F" fill-opacity="1" filter="url(#glow)"><animateMotion dur="6.4s" begin="0.00s" repeatCount="indefinite" path="M170 255 H1405 V685 H170" calcMode="linear"/></circle><circle r="7" fill="#FF5A1F" fill-opacity="0.6" filter=""><animateMotion dur="6.4s" begin="-0.05s" repeatCount="indefinite" path="M170 255 H1405 V685 H170" calcMode="linear"/></circle><circle r="5" fill="#FF5A1F" fill-opacity="0.35" filter=""><animateMotion dur="6.4s" begin="-0.10s" repeatCount="indefinite" path="M170 255 H1405 V685 H170" calcMode="linear"/></circle><circle r="3.5" fill="#FF5A1F" fill-opacity="0.2" filter=""><animateMotion dur="6.4s" begin="-0.15s" repeatCount="indefinite" path="M170 255 H1405 V685 H170" calcMode="linear"/></circle>
+  </g>
+<!-- lane labels -->
+  <text x="60" y="160" class="k">IMAGINE  —  BEFORE ACTING</text>
+  <text x="60" y="580" class="k">ACT  &amp;  AUDIT  —  AFTER LOCKING</text>
+
+  <!-- Row 1 -->
+  <g>
+    <rect x="60" y="180" width="220" height="150" rx="16" class="card"/>
+    <text x="80" y="214" class="t">Scene</text>
+    <text x="80" y="240" class="s">Blender digital twin render</text>
+    <text x="80" y="260" class="s">or webcam still (16:9)</text>
+    <text x="80" y="290" class="m">layout.json → first_frame.png</text>
+    <text x="80" y="310" class="m">+ pre-push pose per plan</text>
+  </g>
+  <g>
+    <rect x="330" y="180" width="250" height="150" rx="16" class="card"/>
+    <text x="350" y="214" class="t">Conceptual reasoner</text>
+    <text x="350" y="240" class="s">Claude Opus 5.5 (vision)</text>
+    <text x="350" y="262" class="m">• frozen scene block</text>
+    <text x="350" y="282" class="m">• 4 diverse ActionSpecs</text>
+    <text x="350" y="302" class="m">• rule → predicate DSL</text>
+  </g>
+  <g>
+    <rect x="630" y="180" width="250" height="150" rx="16" class="card"/>
+    <text x="650" y="214" class="t">Caption compiler</text>
+    <text x="650" y="240" class="s">ActionSpec → PAN 2 JSON caption</text>
+    <text x="650" y="262" class="m">• timed events, static cam</text>
+    <text x="650" y="282" class="m">• outcome-leak linter ✓</text>
+    <text x="650" y="302" class="m">• schema validator ✓</text>
+  </g>
+  <g filter="url(#glow)">
+    <rect x="930" y="170" width="290" height="170" rx="18" class="hot"/>
+  </g>
+  <text x="952" y="206" class="t" font-size="21">FastPAN2 <tspan fill="#FF5A1F">×8</tspan></text>
+  <text x="952" y="232" class="s">IFM PAN 2 world model via Reactor API</text>
+  <text x="952" y="256" class="m">4 plans × 2 seeds · 5 s · 1248×704</text>
+  <text x="952" y="276" class="m">raw prompt_mode, first-frame cond.</text>
+  <text x="952" y="296" class="m">token bucket (cap 3, 6.5 s refill)</text>
+  <text x="952" y="316" class="m">content-addressed cache</text>
+  <g>
+    <rect x="1270" y="180" width="270" height="150" rx="16" class="card"/>
+    <text x="1290" y="214" class="t">Blind judge</text>
+    <text x="1290" y="240" class="s">GPT-6.3-astra · 8 sampled frames</text>
+    <text x="1290" y="262" class="m">moved / toppled / off_table</text>
+    <text x="1290" y="282" class="m">action_fidelity · physics_break</text>
+    <text x="1290" y="302" class="m">never sees caption or goal</text>
+  </g>
+  <path d="M280 255 H322" class="flow" marker-end="url(#arr)"/>
+  <path d="M580 255 H622" class="flow" marker-end="url(#arr)"/>
+  <path d="M880 255 H922" class="flow" marker-end="url(#arr)"/>
+  <path d="M1220 255 H1262" class="flow" marker-end="url(#arr)"/>
+
+  <!-- baseline branch -->
+  <path d="M170 330 V400 H1405 V338" class="dash" marker-end="url(#arrg)"/>
+  <rect x="560" y="384" width="480" height="32" rx="16" class="pill"/>
+  <text x="580" y="405" class="s">ablation: photo-only VLM predicts from the still — no world model</text>
+
+  <!-- Gate -->
+  <g>
+    <rect x="1270" y="440" width="270" height="110" rx="16" class="card"/>
+    <text x="1290" y="474" class="t">Gate</text>
+    <text x="1290" y="500" class="m"><tspan fill="#22C55E">GO</tspan>   seeds agree, rule holds</text>
+    <text x="1290" y="520" class="m"><tspan fill="#EF4444">BLOCK</tspan> seeds agree, rule fails</text>
+    <text x="1290" y="540" class="m"><tspan fill="#F59E0B">ASK</tspan>  disagree / invalid future</text>
+  </g>
+  <path d="M1405 330 V432" class="flow" marker-end="url(#arr)"/>
+
+  <!-- Row 2 (right to left) -->
+  <g filter="url(#glow)">
+    <rect x="1270" y="610" width="270" height="150" rx="18" class="hot"/>
+  </g>
+  <text x="1290" y="646" class="t" font-size="21">LOCK</text>
+  <text x="1290" y="672" class="s">predictions written before acting</text>
+  <text x="1290" y="696" class="m">sha256(prev ‖ canonical JSON)</text>
+  <text x="1290" y="716" class="m">hash chain · /act refused (409)</text>
+  <text x="1290" y="736" class="m">until locked</text>
+  <path d="M1405 550 V602" class="flow" marker-end="url(#arr)"/>
+
+  <g>
+    <rect x="930" y="610" width="290" height="150" rx="16" class="card"/>
+    <text x="950" y="646" class="t">Physics referee</text>
+    <text x="950" y="672" class="s">MuJoCo · executes ALL plans</text>
+    <text x="950" y="696" class="m">exact final states in &lt;0.2 s</text>
+    <text x="950" y="716" class="m">counterfactual grading</text>
+    <text x="950" y="736" class="m">±5% reality distribution</text>
+  </g>
+  <g>
+    <rect x="630" y="610" width="250" height="150" rx="16" class="card"/>
+    <text x="650" y="646" class="t">Renderer</text>
+    <text x="650" y="672" class="s">Blender 5.2 headless</text>
+    <text x="650" y="696" class="m">replays referee poses</text>
+    <text x="650" y="716" class="m">dream ⟷ reality side by side</text>
+    <text x="650" y="736" class="m">judge validity on real clips</text>
+  </g>
+  <g>
+    <rect x="330" y="610" width="250" height="150" rx="16" class="card"/>
+    <text x="350" y="646" class="t">Ledger</text>
+    <text x="350" y="672" class="s">SQLite · append-only</text>
+    <text x="350" y="696" class="m">accuracy + Wilson CI</text>
+    <text x="350" y="716" class="m">vs photo-only / majority / random</text>
+    <text x="350" y="736" class="m">consensus · confidently-wrong</text>
+  </g>
+  <g>
+    <rect x="60" y="610" width="220" height="150" rx="16" class="card"/>
+    <text x="80" y="646" class="t">Break report</text>
+    <text x="80" y="672" class="s">where PAN 2 is wrong</text>
+    <text x="80" y="696" class="m">physics_break</text>
+    <text x="80" y="716" class="m">skipped_action</text>
+    <text x="80" y="736" class="m">confidently_wrong</text>
+  </g>
+  <path d="M1270 685 H1228" class="flow" marker-end="url(#arr)"/>
+  <path d="M930 685 H888" class="flow" marker-end="url(#arr)"/>
+  <path d="M630 685 H588" class="flow" marker-end="url(#arr)"/>
+  <path d="M330 685 H288" class="flow" marker-end="url(#arr)"/>
+
+  <g class="cardglow"><rect x="60" y="180" width="220" height="150" rx="17" fill="none" stroke="#FF5A1F" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="1;0;0" keyTimes="0;0.06;1" dur="6.4s" repeatCount="indefinite"/></rect><rect x="330" y="180" width="250" height="150" rx="17" fill="none" stroke="#FF5A1F" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.083;0.098;0.158;1" dur="6.4s" repeatCount="indefinite"/></rect><rect x="630" y="180" width="250" height="150" rx="17" fill="none" stroke="#FF5A1F" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.187;0.202;0.262;1" dur="6.4s" repeatCount="indefinite"/></rect><rect x="930" y="170" width="290" height="170" rx="17" fill="none" stroke="#FF5A1F" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.297;0.312;0.372;1" dur="6.4s" repeatCount="indefinite"/></rect><rect x="1270" y="180" width="270" height="150" rx="17" fill="none" stroke="#FF5A1F" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.411;0.426;0.486;1" dur="6.4s" repeatCount="indefinite"/></rect><rect x="1270" y="440" width="270" height="110" rx="17" fill="none" stroke="#FF5A1F" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.494;0.509;0.569;1" dur="6.4s" repeatCount="indefinite"/></rect><rect x="1270" y="610" width="270" height="150" rx="17" fill="none" stroke="#FF5A1F" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.559;0.574;0.634;1" dur="6.4s" repeatCount="indefinite"/></rect><rect x="930" y="610" width="290" height="150" rx="17" fill="none" stroke="#FF5A1F" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.673;0.688;0.748;1" dur="6.4s" repeatCount="indefinite"/></rect><rect x="630" y="610" width="250" height="150" rx="17" fill="none" stroke="#FF5A1F" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.783;0.798;0.858;1" dur="6.4s" repeatCount="indefinite"/></rect><rect x="330" y="610" width="250" height="150" rx="17" fill="none" stroke="#FF5A1F" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.887;0.902;0.962;1" dur="6.4s" repeatCount="indefinite"/></rect><rect x="60" y="610" width="220" height="150" rx="17" fill="none" stroke="#FF5A1F" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.980;1" dur="6.4s" repeatCount="indefinite"/></rect></g></svg>
+</div>
+  <div class="eng"><div class="card a" style="--d:1300"><div class="n">1</div><div><b>One ActionSpec</b><span>compiles to both the PAN 2 caption and the robot trajectory</span></div></div><div class="card a" style="--d:1440"><div class="n">2</div><div><b>Outcome-free captions</b><span>a linter bans 30+ outcome words; PAN 2 schema validator</span></div></div><div class="card a" style="--d:1580"><div class="n">3</div><div><b>Pre-push pose</b><span>PAN 2 imagines only the contact-rich part</span></div></div><div class="card a" style="--d:1720"><div class="n">4</div><div><b>Token bucket + cache</b><span>fits Reactor’s rate limit; cached sha256 rollouts replay instantly</span></div></div><div class="card a" style="--d:1860"><div class="n">5</div><div><b>Blind judge</b><span>a different model family from the planner; never sees the caption</span></div></div></div>
+  </section>
+
+  <section data-notes="Why PAN 2? Timed, structured captions let us freeze the scene and change only the action: a controlled experiment. First-frame conditioning starts every dream from the real scene. And FastPAN2 makes eight futures per decision affordable.
+
+[ON STAGE] Gesture to the highlighted action line: that's the only line that changes between plans.
+[TRANSITION] So, does it work? Here's the live scoreboard.
+[TIME] 15s" aria-label="Slide 6: Why PAN 2" class="slide s6"><div class="bgfx"></div><div class="pad">
+    <div class="kicker a fade" style="--d:80"><span class="num">06</span>Why PAN 2 specifically</div>
+    <h2 class="title split-words" style="--d:180">Every plan becomes a <em>controlled experiment.</em></h2>
+  </div>
+  <div class="reasons">
+    <div class="reason a left" style="--d:600"><div class="iconbox"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg></div><div><h3>Structured, timed captions</h3><p>The scene block is <b>frozen per scene</b>. Only the action event changes between plans, so differences in the dream come from the action.</p></div></div>
+    <div class="reason a left" style="--d:780"><div class="iconbox"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div><div><h3>First-frame conditioning</h3><p>Every dream starts from <b>the exact scene</b>: a digital-twin render, a webcam still, or a phone photo.</p></div></div>
+    <div class="reason a left" style="--d:960"><div class="iconbox"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div><h3>FastPAN2 speed</h3><p>A 5-second clip in <b>2.69 s</b> on 8×B300 (IFM’s figure). That makes <b>8 futures per decision</b> affordable.</p></div></div>
+  </div>
+  <div class="src a fade" style="--d:1300">PAN 2: LLM conceptual reasoner → 29B MMDiT · 1248×704 @ 24 fps · Apache-2.0 open weights</div>
+  <div class="vid media a scale" style="--d:450">
+    <video src="assets/video/sample_pan2.mp4" poster="assets/poster/sample_pan2.jpg" muted loop playsinline preload="auto" aria-label="Raw PAN 2 output"></video>
+    <div class="hdr"><span class="lbl"><span class="o">Raw PAN 2 output</span> · unedited · 5 s</span><span class="chip lock">FastPAN2</span></div>
+  </div>
+  <div class="code card a" style="--d:1100"><span class="tagx frz">FROZEN PER SCENE</span><span class="k">"perspective_view"</span>: <span class="s">"Static elevated three-quarter view … fixed camera"</span>,
+<span class="k">"subjects_lifecycle"</span>: <span class="s">[ robot paddle, red cup, green bottle, block tower, blue ball ]</span>,
+<span class="k">"events"</span>: [ … { <span class="k">"time_range_sec"</span>: <span class="s">"0.6 to 1.4"</span>, <span class="k">"contained_actions"</span>: [
+<span class="hl">  "&lt;|Subject1|&gt; pushes &lt;|Subject2|&gt; quickly and forcefully toward the camera"</span>] } … ]<span class="tagx var">ONLY THIS VARIES</span></div>
+  </section>
+
+  <section data-notes="Small n, so we show counts. When the gate commits, PAN 2 is right 15 of 17. Photo-only, on the same plans: 14. One dream alone, 20 of 32: no better than the baselines. Most plans pass, so &quot;always GO&quot; is tough to beat at this n. But when the dreams disagree, they're right only 2 of 5, so the gate asks a human. And the judge matches exact physics 32 of 32.
+
+[ON STAGE] Don't oversell. Say &quot;small n&quot; out loud. Judges respect it.
+[TRANSITION] And because we grade everything, we know exactly where PAN 2 breaks.
+[TIME] 23s" aria-label="Slide 7: Results" class="slide s7"><div class="bgfx"></div><div class="pad">
+    <div class="kicker a fade" style="--d:80"><span class="num">07</span>Results · live ledger</div>
+    <h2 class="title split-words" style="--d:180">When PAN 2 commits, it’s right 15/17. When it’s unsure, it asks.</h2>
+  </div>
+  <div class="chart card a" style="--d:400">
+    <div class="head"><span class="lbl">Predicting pass / fail before acting · scored against exact physics</span><span class="lbl">Wilson 95% CI</span></div>
+    <div class="grp">On the 17 plans the gate committed to</div><div class="rows">
+      <div class="crow hero first" title="PAN 2 + judge · gated (committed plans): 15/17, Wilson 95% CI 66%–97%">
+        <div class="nm"><b>PAN 2 + judge, gated</b><span>commits only when both seeds agree</span></div>
+        <div class="trk"><div class="bar" style="--w:88.2%;--d:700"></div><div class="ci" style="left:65.7%;width:31.0%;--d:700"></div></div>
+        <div class="val"><b data-count="0.882" data-fmt="pct" data-delay="700">88%</b><span>15/17</span></div>
+      </div>
+      <div class="crow  " title="Photo-only VLM · same committed plans: 14/17, Wilson 95% CI 59%–94%">
+        <div class="nm"><b>Photo-only VLM</b><span>same judge, no world model</span></div>
+        <div class="trk"><div class="bar" style="--w:82.4%;--d:850"></div><div class="ci" style="left:59.0%;width:34.8%;--d:850"></div></div>
+        <div class="val"><b data-count="0.824" data-fmt="pct" data-delay="850">82%</b><span>14/17</span></div>
+      </div></div><div class="grp">On all 32 graded plans</div><div class="rows">
+      <div class="crow hero " title="PAN 2 + judge · 1 seed (all plans): 20/32, Wilson 95% CI 45%–77%">
+        <div class="nm"><b>PAN 2 + judge, one dream</b><span>a single seed, no consensus</span></div>
+        <div class="trk"><div class="bar" style="--w:62.5%;--d:1000"></div><div class="ci" style="left:45.3%;width:31.8%;--d:1000"></div></div>
+        <div class="val"><b data-count="0.625" data-fmt="pct" data-delay="1000">63%</b><span>20/32</span></div>
+      </div>
+      <div class="crow  " title="Photo-only VLM (all plans): 25/32, Wilson 95% CI 61%–89%">
+        <div class="nm"><b>Photo-only VLM</b><span>same judge, no world model</span></div>
+        <div class="trk"><div class="bar" style="--w:78.1%;--d:1150"></div><div class="ci" style="left:61.2%;width:27.8%;--d:1150"></div></div>
+        <div class="val"><b data-count="0.781" data-fmt="pct" data-delay="1150">78%</b><span>25/32</span></div>
+      </div>
+      <div class="crow  " title="Always GO (all plans): 28/32, Wilson 95% CI 72%–95%">
+        <div class="nm"><b>Always say GO</b><span>never predicts a failure</span></div>
+        <div class="trk"><div class="bar" style="--w:87.5%;--d:1300"></div><div class="ci" style="left:71.9%;width:23.1%;--d:1300"></div></div>
+        <div class="val"><b data-count="0.875" data-fmt="pct" data-delay="1300">88%</b><span>28/32</span></div>
+      </div>
+      <div class="crow  " title="Majority class · oracle (all plans): 28/32, Wilson 95% CI 72%–95%">
+        <div class="nm"><b>Majority class</b><span>an oracle that knows the base rate</span></div>
+        <div class="trk"><div class="bar" style="--w:87.5%;--d:1450"></div><div class="ci" style="left:71.9%;width:23.1%;--d:1450"></div></div>
+        <div class="val"><b data-count="0.875" data-fmt="pct" data-delay="1450">88%</b><span>28/32</span></div>
+      </div></div>
+    <div class="axis"><div></div><div class="sc"><i style="left:0%">0%</i><i style="left:25%">25%</i><i style="left:50%">50%</i><i style="left:75%">75%</i><i style="left:100%">100%</i></div><div></div></div>
+    <div class="note">Base rate: 28 of 32 plans pass, so “always GO” is a strong baseline at this n. Intervals overlap.</div>
+  </div>
+  <div class="tiles">
+    <div class="tile card a right" style="--d:900">
+      <div class="lbl">Coverage · the gate abstains when unsure</div>
+      <div class="duo">
+        <div><div class="k">COMMITTED</div><div class="v"><span data-count="17" data-delay="1100">17</span><small>/32</small></div><div class="mbar"><i style="--w:53.1%;--d:1100;background:var(--acc)"></i></div></div>
+        <div><div class="k">SENT TO ASK</div><div class="v"><span data-count="15" data-delay="1250">15</span><small>/32</small></div><div class="mbar"><i style="--w:46.9%;--d:1250;background:var(--ask)"></i></div></div>
+      </div>
+      <p>Seed agreement: right 18/27 when dreams agree, 2/5 when they don’t.</p>
+    </div>
+    <div class="tile card a right" style="--d:1050">
+      <div class="lbl">Judge validity</div>
+      <div class="bigrow"><div class="bign"><span data-count="32" data-delay="1300">32</span><small>/32</small></div><div class="side"><b>380/384</b> outcome fields</div></div>
+      <p>The blind judge watches the referee’s real clips. This is how often it matches exact physics.</p>
+    </div>
+    <div class="tile card a right" style="--d:1200">
+      <div class="lbl">Selection success</div>
+      <div class="bigrow"><div class="bign"><span data-count="4" data-delay="1450">4</span><small>/4</small></div><div class="side">abstained on <b>4</b></div></div>
+      <p>The plan it chose passed in reality. Photo-only: 7/8. Random pick: 88% expected.</p>
+    </div>
+  </div>
+  <div class="foot a fade" style="--d:1800"><span><b>32</b> graded plans · <b>8</b> runs</span><span>confidently wrong: <b>2</b></span><span class="ok">hash chain verified ✓</span><span>small n: read the counts, not the %</span><span>snapshot 2026-12-13 23:16 UTC · batch still running</span></div>
+  </section>
+
+  <section data-notes="29 flagged dreams so far: towers that morph, cups that move on their own, pushes from the wrong side. Every one is logged with its clip. It's an open evaluation set for IFM.
+
+[ON STAGE] Look at the IFM judges on &quot;open evaluation set&quot;.
+[TRANSITION] So who needs this?
+[TIME] 13s" aria-label="Slide 8: Where PAN 2 breaks" class="slide s8"><div class="bgfx"></div><div class="pad">
+    <div class="kicker a fade" style="--d:80"><span class="num">08</span>Where PAN 2 breaks</div>
+    <h2 class="title split-words" style="--d:180">Every miss is logged. <em>That’s a gift to IFM.</em></h2>
+  </div>
+  <div class="clips">
+    
+    <div class="clip a" style="--d:450">
+      <div class="media"><video src="assets/video/break_approach.mp4" poster="assets/poster/break_approach.jpg" muted loop playsinline preload="auto" aria-label="Approach-side drift"></video>
+        <div class="hdr"><span class="lbl"><span class="o">Dream</span></span><span class="typ">skipped_action</span></div></div>
+      <h3>Approach-side drift</h3><p>Told to push from the right. PAN 2 came in from the left.</p><div class="ref">r_61a7f7f961 · plan A · seed 11</div>
+    </div>
+    <div class="clip a" style="--d:600">
+      <div class="media"><video src="assets/video/break_tower.mp4" poster="assets/poster/break_tower.jpg" muted loop playsinline preload="auto" aria-label="Block tower morphs"></video>
+        <div class="hdr"><span class="lbl"><span class="o">Dream</span></span><span class="typ">physics_break</span></div></div>
+      <h3>Block tower morphs</h3><p>Six blocks fall. Four arrive. Blocks vanish mid-collapse.</p><div class="ref">r_415cb1e7c4 · plan B · seed 11</div>
+    </div>
+    <div class="clip a" style="--d:750">
+      <div class="media"><video src="assets/video/break_spont.mp4" poster="assets/poster/break_spont.jpg" muted loop playsinline preload="auto" aria-label="Spontaneous motion"></video>
+        <div class="hdr"><span class="lbl"><span class="o">Dream</span></span><span class="typ">physics_break</span></div></div>
+      <h3>Spontaneous motion</h3><p>The paddle never touches the cup. The cup tips anyway.</p><div class="ref">r_61a7f7f961 · plan A · seed 23</div>
+    </div>
+    <div class="clip a" style="--d:900">
+      <div class="media"><video src="assets/video/break_chain.mp4" poster="assets/poster/break_chain.jpg" muted loop playsinline preload="auto" aria-label="Contact chain"></video>
+        <div class="hdr"><span class="lbl"><span class="o">Dream</span></span><span class="typ">wrong_outcome</span></div></div>
+      <h3>Contact chain</h3><p>Cup clips the ball; the dream keeps it on the table. In reality it rolled off.</p><div class="ref">r_492862fa45 · plan D · seed 11</div>
+    </div>
+  </div>
+  <div class="counts">
+    <div class="card total a pop" style="--d:1200"><b data-count="29" data-delay="1250">29</b><span>flagged dreams<br>across 7 runs</span></div>
+    <div class="card tc a" style="--d:1350"><b data-count="10" data-delay="1400">10</b><div class="ty">physics_break</div><p>objects appear, vanish, morph, or move with no contact</p></div><div class="card tc a" style="--d:1470"><b data-count="15" data-delay="1520">15</b><div class="ty">skipped_action</div><p>the push never happens, or comes from the wrong side</p></div><div class="card tc a" style="--d:1590"><b data-count="3" data-delay="1640">3</b><div class="ty">wrong_outcome</div><p>a dream called the wrong result, on a plan the gate sent to ASK</p></div><div class="card tc a" style="--d:1710"><b data-count="1" data-delay="1760">1</b><div class="ty">confidently_wrong</div><p>both seeds agreed, the gate committed, and physics disagreed</p></div>
+  </div>
+  <div class="gift a fade" style="--d:1900"><div class="iconbox"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></div><div>Each one comes with its clip, caption and seed: <b>a ready-made, reproducible PAN 2 evaluation set.</b></div><code>GET /api/breaks</code></div>
+  </section>
+
+  <section data-notes="It's a preflight check for anything you can't undo, for robot teams, for sim-to-real, and for IFM's own red-teaming. Next up: a real SO-100 arm, and closed-loop replanning.
+
+[ON STAGE] None. Keep the pace up.
+[TRANSITION] (No transition line. Go straight to the close.)
+[TIME] 10s" aria-label="Slide 9: Impact &amp; what's next" class="slide s9"><div class="bgfx"></div><div class="pad">
+    <div class="kicker a fade" style="--d:80"><span class="num">09</span>Impact & what’s next</div>
+    <h2 class="title split-words" style="--d:180">A preflight check for <em>anything you can’t undo.</em></h2>
+  </div>
+  <div class="who">
+    <div class="card a left" style="--d:500"><div class="iconbox"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h8"/><path d="M8 21v-4"/><circle cx="8" cy="15" r="2"/><path d="M9.4 13.6l5.2-5.2"/><circle cx="16" cy="7" r="2"/><path d="M17.5 5.5L20 3"/><path d="M18 9l3 1"/></svg></div><div><h3>Robot teams</h3><p>GO / BLOCK / ASK before irreversible actions, with the evidence clip attached.</p></div></div>
+    <div class="card a left" style="--d:650"><div class="iconbox"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0z"/><path d="M14.5 12.5l2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/></svg></div><div><h3>Sim-to-real evaluation</h3><p>Calibrated trust: know which scenes and actions a world model gets right.</p></div></div>
+    <div class="card a left" style="--d:800"><div class="iconbox"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><div><h3>IFM evaluation & red-teaming</h3><p>A falsifiable harness and a growing gallery of PAN 2 failure modes.</p></div></div>
+  </div>
+  <div class="road card a right" style="--d:700">
+    <div class="lbl">Roadmap</div>
+    <ol>
+      <li><i>1</i><div><b>SO-100 arm</b><span>Same ActionSpec, now as a joint trajectory on real hardware</span></div></li>
+      <li><i>2</i><div><b>Closed-loop replanning</b><span>Feed <code>last_frame.png</code> back as the next first frame</span></div></li>
+      <li><i>3</i><div><b>“Scrub the future”</b><span>Interactive previews on Reactor real-time serving</span></div></li>
+      <li><i>4</i><div><b>Publish the Break Report</b><span>An open PAN 2 evaluation dataset</span></div></li>
+    </ol>
+  </div>
+  <div class="sdk card a" style="--d:1200"><span class="lbl">PYTHON SDK</span><span class="kw">from</span> sdk.measure_twice <span class="kw">import</span> MeasureTwice
+r = MeasureTwice().rehearse(layout, <span class="st">"Clear the red cup without knocking anything off the table"</span>)
+r.verdicts   <span class="c"># GO / BLOCK / ASK for each plan, then .lock() and .act()</span></div>
+  </section>
+
+  <section data-notes="Measure twice. Act once. It's open source. Try the live demo.
+
+[ON STAGE] Stop talking. Leave this slide up for Q&amp;A.
+[TRANSITION] (End.)
+[TIME] 5s" aria-label="Slide 10: Close" class="slide s10">
+    <div class="mosaic"><img src="assets/img/dream_A.jpg" alt=""><img src="assets/img/dream_B.jpg" alt=""><img src="assets/img/dream_C.jpg" alt=""><img src="assets/img/dream_D.jpg" alt=""><img src="assets/img/real_A.jpg" alt=""><img src="assets/img/real_B.jpg" alt=""><img src="assets/img/real_C.jpg" alt=""><img src="assets/img/real_D.jpg" alt=""></div>
+    <div class="shade"></div>
+    <div class="center">
+      <div class="a pop" style="--d:150"><svg class="mk" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="6" y="10" width="40" height="12" rx="3" fill="#FF5A1F"/><rect x="18" y="42" width="40" height="12" rx="3" fill="none" stroke="#FF5A1F" stroke-width="3"/><path d="M14 22v6M22 22v4M30 22v6M38 22v4" stroke="#07080a" stroke-width="2.5"/><path d="M26 42v-6M34 42v-4M42 42v-6M50 42v-4" stroke="#FF5A1F" stroke-width="2.5"/><path d="M8 32h48" stroke="#3f3f46" stroke-width="2" stroke-dasharray="3 4"/></svg></div>
+      <h2 class="split-words" style="--d:300">Measure twice.<br><em>Act once.</em></h2>
+      <div class="links a" style="--d:1100">
+        <a href="https://github.com/vnmoorthy/measure-twice"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.1-1.3-.3-2.5-1-3.5.3-1.2.3-2.4 0-3.5 0 0-1 0-3 1.5-2.6-.5-5.4-.5-8 0C6 2 5 2 5 2c-.3 1.2-.3 2.4 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.4.5-.7 1-.9 1.7-.2.6-.2 1.2-.1 1.8v4"/><path d="M9 18c-4.5 2-5-2-7-2"/></svg>github.com/vnmoorthy/measure-twice</a>
+        <a href="https://vnmoorthy.github.io/measure-twice/"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>vnmoorthy.github.io/measure-twice</a>
+      </div>
+      <div class="stack a" style="--d:1400">
+        <span class="pill"><b>FastPAN2</b> × 8 futures</span><span class="pill"><b>Claude Opus 5.5</b> reasoner</span><span class="pill"><b>GPT-6.3-astra</b> blind judge</span>
+        <span class="pill"><b>sha256</b> ledger</span><span class="pill"><b>MuJoCo</b> referee</span><span class="pill"><b>Blender</b> twin</span><span class="pill"><b>FastAPI · React</b></span>
+      </div>
+      <div class="thanks a fade" style="--d:1800">Thank you, IFM · FastVideo · Reactor · B.E.L.L.E Community</div>
+    </div>
+  </section>
+<div id="chrome"><div class="brand"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="6" y="10" width="40" height="12" rx="3" fill="#FF5A1F"/><rect x="18" y="42" width="40" height="12" rx="3" fill="none" stroke="#FF5A1F" stroke-width="3"/><path d="M14 22v6M22 22v4M30 22v6M38 22v4" stroke="#07080a" stroke-width="2.5"/><path d="M26 42v-6M34 42v-4M42 42v-6M50 42v-4" stroke="#FF5A1F" stroke-width="2.5"/><path d="M8 32h48" stroke="#3f3f46" stroke-width="2" stroke-dasharray="3 4"/></svg>Measure Twice</div><div class="count" id="count"></div></div>
+<div id="notes"></div>
+<div id="hint">← → navigate · F fullscreen · N notes</div>
+</div></div>
+<script>(() => {
+  const qs = new URLSearchParams(location.search);
+  const PRINT = qs.has("print");
+  const STILL = qs.has("still");
+  const stage = document.getElementById("stage");
+  const slides = [...document.querySelectorAll(".slide")];
+  const N = slides.length;
+  const progress = document.getElementById("progress");
+  const countEl = document.getElementById("count");
+  const notesEl = document.getElementById("notes");
+  const hint = document.getElementById("hint");
+  let cur = -1;
+
+  // ---------- print mode: every slide, final state, posters instead of video ----------
+  if (PRINT) {
+    document.body.classList.add("print");
+    document.querySelectorAll("video").forEach((v) => {
+      const img = document.createElement("img");
+      img.src = v.getAttribute("poster");
+      img.alt = v.getAttribute("aria-label") || "";
+      img.style.cssText = "display:block;width:100%;height:100%;object-fit:cover";
+      v.replaceWith(img);
+    });
+    slides.forEach((s, i) => {
+      s.classList.add("active");
+      const pc = document.createElement("div");
+      pc.className = "pchrome";
+      if (i > 0 && i < N - 1) pc.innerHTML = `<div class="brand">${document.querySelector("#chrome .brand").innerHTML}</div><div><b>${String(i + 1).padStart(2, "0")}</b> / ${String(N).padStart(2, "0")}</div>`;
+      s.appendChild(pc);
+    });
+    return;
+  }
+  if (STILL) document.body.classList.add("still");
+
+  // ---------- 1920x1080 scaled to fit ----------
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(${(innerWidth - 1920 * s) / 2}px, ${(innerHeight - 1080 * s) / 2}px) scale(${s})`;
+  }
+  addEventListener("resize", fit);
+  fit();
+
+  // ---------- count-ups ----------
+  const ease = (t) => 1 - Math.pow(1 - t, 4);
+  function fmt(v, el) {
+    const kind = el.dataset.fmt || "int";
+    if (kind === "pct") return Math.round(v * 100) + "%";
+    if (kind === "int") return String(Math.round(v));
+    return String(v);
+  }
+  function countUp(el) {
+    const to = parseFloat(el.dataset.count);
+    const delay = parseInt(el.dataset.delay || "0", 10);
+    const dur = parseInt(el.dataset.dur || "1400", 10);
+    el.textContent = fmt(0, el);
+    if (STILL) { el.textContent = fmt(to, el); return; }
+    const t0 = performance.now() + delay;
+    const step = (now) => {
+      if (!el.closest(".slide").classList.contains("active")) return;
+      const t = Math.min(1, Math.max(0, (now - t0) / dur));
+      el.textContent = fmt(to * ease(t), el);
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // ---------- word splitting for headline reveals ----------
+  document.querySelectorAll(".split-words").forEach((el) => {
+    let wi = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach((c) => {
+        if (c.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            const s = document.createElement("span");
+            s.className = "w"; s.style.setProperty("--wi", wi++); s.textContent = part;
+            frag.appendChild(s);
+          });
+          c.replaceWith(frag);
+        } else if (c.nodeType === 1 && !c.classList.contains("w")) walk(c);
+      });
+    };
+    walk(el);
+  });
+
+  // ---------- navigation ----------
+  function go(n, opts = {}) {
+    n = Math.max(0, Math.min(N - 1, n));
+    if (n === cur) return;
+    const dir = n > cur ? 1 : -1;
+    const prev = slides[cur];
+    const next = slides[n];
+    if (prev) {
+      prev.classList.remove("active", "from-back");
+      prev.classList.add("leaving");
+      prev.classList.toggle("back", dir < 0);
+      prev.querySelectorAll("video").forEach((v) => v.pause());
+      setTimeout(() => prev.classList.remove("leaving", "back"), 900);
+    }
+    next.classList.remove("leaving", "back");
+    next.classList.toggle("from-back", dir < 0 && cur !== -1);
+    void next.offsetWidth; // restart CSS animations
+    next.classList.add("active");
+    requestAnimationFrame(() => next.classList.remove("from-back"));
+    next.querySelectorAll("video").forEach((v) => {
+      try { v.currentTime = 0; } catch (e) {}
+      const p = v.play(); if (p && p.catch) p.catch(() => {});
+    });
+    next.querySelectorAll("[data-count]").forEach(countUp);
+    cur = n;
+    progress.style.width = ((n + 1) / N) * 100 + "%";
+    countEl.innerHTML = `<b>${String(n + 1).padStart(2, "0")}</b> / ${String(N).padStart(2, "0")}`;
+    stage.classList.toggle("hide-chrome", n === 0 || n === N - 1);
+    notesEl.textContent = next.dataset.notes || "";
+    if (!opts.fromHash) history.replaceState(null, "", location.pathname + location.search + "#" + (n + 1));
+  }
+  const fromHash = () => {
+    const m = /^#(\d+)/.exec(location.hash);
+    return m ? parseInt(m[1], 10) - 1 : 0;
+  };
+  addEventListener("hashchange", () => go(fromHash(), { fromHash: true }));
+
+  function toggleFS() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  }
+  addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(k)) { e.preventDefault(); go(cur + 1); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); go(cur - 1); }
+    else if (k === "Home") go(0);
+    else if (k === "End") go(N - 1);
+    else if (k === "f" || k === "F") toggleFS();
+    else if (k === "n" || k === "N") notesEl.classList.toggle("show");
+    else if (/^[0-9]$/.test(k)) go(k === "0" ? 9 : parseInt(k, 10) - 1);
+  });
+  document.getElementById("viewport").addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    go(e.clientX > innerWidth * 0.33 ? cur + 1 : cur - 1);
+  });
+  let tx = null;
+  addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener("touchend", (e) => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1));
+    tx = null;
+  });
+
+  go(fromHash(), { fromHash: true });
+  if (!STILL) {
+    hint.classList.add("show");
+    setTimeout(() => hint.classList.remove("show"), 3500);
+  }
+})();
+</script>
+<!-- generated by deck/build.mjs from the metrics snapshot of 2026-12-13 23:16 UTC; do not edit by hand -->
+</body></html>

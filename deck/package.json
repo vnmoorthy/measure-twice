@@ -1,0 +1,15 @@
+{
+  "name": "measure-twice-deck",
+  "private": true,
+  "type": "module",
+  "description": "Measure Twice pitch deck: motion HTML deck + PowerPoint, generated from the live metrics snapshot",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:offline": "node build.mjs --offline",
+    "pdf": "node build.mjs --pdf"
+  },
+  "devDependencies": {
+    "pptxgenjs": "^4.0.1",
+    "sharp": "^0.33.0"
+  }
+}
