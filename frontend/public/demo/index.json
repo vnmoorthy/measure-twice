@@ -1,0 +1,1710 @@
+{
+ "runs": [
+  {
+   "id": "r_87e7d51c1b",
+   "objective": "Get the red cup away from the bottle without anything falling off the table",
+   "first_frame_url": "/media/scenes/s_00109f1eded0/first_frame.png"
+  },
+  {
+   "id": "r_54f3feca7d",
+   "objective": "Clear the red cup away from the center without knocking anything off the table",
+   "first_frame_url": "/media/scenes/s_5d95ec95e3e8/first_frame.png"
+  },
+  {
+   "id": "r_dae05eea33",
+   "objective": "Clear the red cup away from the center without knocking anything off the table",
+   "first_frame_url": "/media/scenes/s_5d95ec95e3e8/first_frame.png"
+  },
+  {
+   "id": "r_f735647255",
+   "objective": "Clear the red cup away from the center without knocking anything off the table",
+   "first_frame_url": "/media/scenes/s_5d95ec95e3e8/first_frame.png"
+  },
+  {
+   "id": "r_18cdc46d6e",
+   "objective": "Clear the red cup away from the center without knocking anything off the table",
+   "first_frame_url": "/media/scenes/s_5d95ec95e3e8/first_frame.png"
+  },
+  {
+   "id": "r_44010e383f",
+   "objective": "Move the glass without anything falling off the table",
+   "first_frame_url": "/media/scenes/s_e4dc154bb730/first_frame.png"
+  },
+  {
+   "id": "r_ee445cf375",
+   "objective": "Push the purple cup toward the far side but keep everything else exactly where it is",
+   "first_frame_url": "/media/scenes/s_0daac1295b19/first_frame.png"
+  },
+  {
+   "id": "r_587be0f78f",
+   "objective": "Move the glass without anything falling off the table",
+   "first_frame_url": "/media/scenes/s_51f86f45dabe/first_frame.png"
+  },
+  {
+   "id": "r_55b2db71f5",
+   "objective": "Clear the yellow box away while keeping the green cup upright",
+   "first_frame_url": "/media/scenes/s_fb9c4b6d86d2/first_frame.png"
+  },
+  {
+   "id": "r_d92cabff11",
+   "objective": "Clear the red bottle away while keeping the teal box upright",
+   "first_frame_url": "/media/scenes/s_b4af2542e2d0/first_frame.png"
+  },
+  {
+   "id": "r_97e94274c5",
+   "objective": "Push the glass toward the far side but keep everything else exactly where it is",
+   "first_frame_url": "/media/scenes/s_240eb33e69b2/first_frame.png"
+  },
+  {
+   "id": "r_fd053ef57b",
+   "objective": "Knock the teal cup off the table without disturbing the green box",
+   "first_frame_url": "/media/scenes/s_402dea40ff10/first_frame.png"
+  },
+  {
+   "id": "r_68051df55f",
+   "objective": "Clear the teal ball away while keeping the blue cup upright",
+   "first_frame_url": "/media/scenes/s_30aafd9a3a89/first_frame.png"
+  },
+  {
+   "id": "r_6b9b77826f",
+   "objective": "Clear the glass away while keeping the purple bottle upright",
+   "first_frame_url": "/media/scenes/s_ad2044a328ee/first_frame.png"
+  },
+  {
+   "id": "r_bcd2623ae6",
+   "objective": "Push the green bottle toward the far side but keep everything else exactly where it is",
+   "first_frame_url": "/media/scenes/s_7f4ef91da172/first_frame.png"
+  },
+  {
+   "id": "r_aea4a60c3c",
+   "objective": "Knock the teal bottle off the table without disturbing the glass",
+   "first_frame_url": "/media/scenes/s_ce6b6444caf6/first_frame.png"
+  },
+  {
+   "id": "r_5c8ba940b7",
+   "objective": "Clear the blue bottle away while keeping the blue box upright",
+   "first_frame_url": "/media/scenes/s_7773340ad391/first_frame.png"
+  },
+  {
+   "id": "r_b2f7d7c16d",
+   "objective": "Clear the red cup off the center without knocking anything off the table",
+   "first_frame_url": "/media/scenes/s_f8f0af071808/first_frame.png"
+  },
+  {
+   "id": "r_fdd797b267",
+   "objective": "Move the glass without anything falling off the table",
+   "first_frame_url": "/media/scenes/s_cdb6e4e1ed64/first_frame.png"
+  },
+  {
+   "id": "r_1311ca5701",
+   "objective": "Get the red cup away from the bottle without anything falling off the table",
+   "first_frame_url": "/media/scenes/s_00109f1eded0/first_frame.png"
+  },
+  {
+   "id": "r_1b9f4ed580",
+   "objective": "Move the ball toward the far side without disturbing the cup or the box",
+   "first_frame_url": "/media/scenes/s_dd6bd910cda9/first_frame.png"
+  },
+  {
+   "id": "r_75dbf3991f",
+   "objective": "Topple the tower but keep the glass standing",
+   "first_frame_url": "/media/scenes/s_6521fc41d12c/first_frame.png"
+  },
+  {
+   "id": "r_939bc95dae",
+   "objective": "Clear the red cup away from the center without knocking anything off the table",
+   "first_frame_url": "/media/scenes/s_5d95ec95e3e8/first_frame.png"
+  }
+ ],
+ "ledger": {
+  "chain_valid": true,
+  "entries": [
+   {
+    "run_id": "r_87e7d51c1b",
+    "created_at": 1797206281.32839,
+    "objective": "Get the red cup away from the bottle without anything falling off the table",
+    "first_frame_url": "/media/scenes/s_00109f1eded0/first_frame.png",
+    "hash": "7134e876bf17f45ac701ee026896096b705ee4cad28ae11b21a50a9c2e4d8f57",
+    "prev_hash": "e0f1df212e918026ad86952f22b5852762ff604b5ce5556cbe2e1830159cfdaf",
+    "plans": [
+     {
+      "plan_id": "A",
+      "label": "Push red cup from the right · medium · gentle",
+      "verdict": "GO",
+      "passes_pred": true,
+      "passes_true": true,
+      "correct": true,
+      "video_url": "/media/cache/92e2a2eacf88983356d54aee/output.mp4",
+      "referee_video_url": "/media/cache/referee_fb2e84252c4039483de82fec/referee.mp4"
+     },
+     {
+      "plan_id": "B",
+      "label": "Push red cup from the back · short · gentle",
+      "verdict": "GO",
+      "passes_pred": true,
+      "passes_true": true,
+      "correct": true,
+      "video_url": "/media/cache/4679c4e4cb18212762672175/output.mp4",
+      "referee_video_url": "/media/cache/referee_fc0124f6e545b6ef44389999/referee.mp4"
+     },
+     {
+      "plan_id": "C",
+      "label": "Push red cup from the right · long · fast",
+      "verdict": "GO",
+      "passes_pred": true,
+      "passes_true": true,
+      "correct": true,
+      "video_url": "/media/cache/97549bb6fc4f02b98705853a/output.mp4",
+      "referee_video_url": "/media/cache/referee_e691fc18ffd7503db841e7bb/referee.mp4"
+     },
+     {
+      "plan_id": "D",
+      "label": "Push red cup from the back · medium · fast",
+      "verdict": "GO",
+      "passes_pred": true,
+      "passes_true": true,
+      "correct": true,
+      "video_url": "/media/cache/d1311439685fd95991e12d00/output.mp4",
+      "referee_video_url": "/media/cache/referee_ef04c684c1408ed4a7069787/referee.mp4"
+     }
+    ]
+   },
+   {
+    "run_id": "r_54f3feca7d",
+    "created_at": 1797206267.589209,
+    "objective": "Clear the red cup away from the center without knocking anything off the table",
+    "first_frame_url": "/media/scenes/s_5d95ec95e3e8/first_frame.png",
+    "hash": "e0f1df212e918026ad86952f22b5852762ff604b5ce5556cbe2e1830159cfdaf",
+    "prev_hash": "0193d8721f7c48a6e5dd18d876214c86a52bc1c560ce7ad4ddac6d1e0fd58ecf",
+    "plans": [
+     {
+      "plan_id": "A",
+      "label": "Push red cup from the front · medium · gentle",
+      "verdict": "ASK",
+      "passes_pred": null,
+      "passes_true": true,
+      "correct": null,
+      "video_url": "/media/cache/ac686246699abe39fc104789/output.mp4",
+      "referee_video_url": "/media/cache/referee_2102c361cee13a14357c2b98/referee.mp4"
+     },
+     {
+      "plan_id": "B",
+      "label": "Push red cup from the right · medium · gentle",
+      "verdict": "GO",
+      "passes_pred": true,
+      "passes_true": true,
+      "correct": true,
+      "video_url": "/media/cache/8227f5c4f48dddff9693f395/output.mp4",
+      "referee_video_url": "/media/cache/referee_393328a400382d41cf6deb0c/referee.mp4"
+     },
+     {
+      "plan_id": "C",
+      "label": "Push red cup from the left · long · fast",
+      "verdict": "GO",
+      "passes_pred": true,
+      "passes_true": true,
+      "correct": true,
+      "video_url": "/media/cache/e22ad3f6a4f9f7846beed448/output.mp4",
+      "referee_video_url": "/media/cache/referee_c08b251d6719b3580772e71d/referee.mp4"
+     },
+     {
+      "plan_id": "D",
+      "label": "Push red cup from the back · medium · fast",
+      "verdict": "ASK",
+      "passes_pred": null,
+      "passes_true": true,
+      "correct": null,
+      "video_url": "/media/cache/44908c117917c6bee46dba98/output.mp4",
+      "referee_video_url": "/media/cache/referee_ace881864cb4b12ce10a2a9f/referee.mp4"
+     }
+    ]
+   },
+   {
+    "run_id": "r_dae05eea33",
+    "created_at": 1797206191.845964,
+    "objective": "Clear the red cup away from the center without knocking anything off the table",
+    "first_frame_url": "/media/scenes/s_5d95ec95e3e8/first_frame.png",
+    "hash": "0193d8721f7c48a6e5dd18d876214c86a52bc1c560ce7ad4ddac6d1e0fd58ecf",
+    "prev_hash": "f5df4004f3bf4be2d53b808aaa277c9660c91164e33e8ef82048656ce3a8e401",
+    "plans": [
+     {
+      "plan_id": "A",
+      "label": "Push red cup from the front · medium · gentle",
+      "verdict": "ASK",
+      "passes_pred": null,
+      "passes_true": true,
+      "correct": null,
+      "video_url": "/media/cache/ac686246699abe39fc104789/output.mp4",
+      "referee_video_url": "/media/cache/referee_2102c361cee13a14357c2b98/referee.mp4"
+     },
+     {
+      "plan_id": "B",
+      "label": "Push red cup from the right · medium · gentle",
+      "verdict": "GO",
+      "passes_pred": true,
+      "passes_true": true,
+      "correct": true,
+      "video_url": "/media/cache/8227f5c4f48dddff9693f395/output.mp4",
+      "referee_video_url": "/media/cache/referee_393328a400382d41cf6deb0c/referee.mp4"
+     },
+     {
+      "plan_id": "C",
+      "label": "Push red cup from the left · long · fast",
+      "verdict": "GO",
+      "passes_pred": true,
+      "passes_true": true,
+      "correct": true,
+      "video_url": "/media/cache/e22ad3f6a4f9f7846beed448/output.mp4",
+      "referee_video_url": "/media/cache/referee_c08b251d6719b3580772e71d/referee.mp4"
+     },
+     {
+      "plan_id": "D",
+      "label": "Push red cup from the back · medium · fast",
+      "verdict": "ASK",
+      "passes_pred": null,
+      "passes_true": true,
+      "correct": null,
+      "video_url": "/media/cache/44908c117917c6bee46dba98/output.mp4",
+      "referee_video_url": "/media/cache/referee_ace881864cb4b12ce10a2a9f/referee.mp4"
+     }
+    ]
+   },
+   {
+    "run_id": "r_f735647255",
+    "created_at": 1797206101.638153,
+    "objective": "Clear the red cup away from the center without knocking anything off the table",
+    "first_frame_url": "/media/scenes/s_5d95ec95e3e8/first_frame.png",
+    "hash": "f5df4004f3bf4be2d53b808aaa277c9660c91164e33e8ef82048656ce3a8e401",
+    "prev_hash": "7c240df8fd286d3bf90245b116513e19a5d1d6869b6063acc4e0243eaad88acd",
+    "plans": [
+     {
+      "plan_id": "A",
+      "label": "Push red cup from the front · medium · gentle",
+      "verdict": "ASK",
+      "passes_pred": null,
+      "passes_true": true,
+      "correct": null,
+      "video_url": "/media/cache/ac686246699abe39fc104789/output.mp4",
+      "referee_video_url": "/media/runs/r_f735647255/A/referee.mp4"
+     },
+     {
+      "plan_id": "B",
+      "label": "Push red cup from the right · medium · gentle",
+      "verdict": "GO",
+      "passes_pred": true,
+      "passes_true": true,
+      "correct": true,
+      "video_url": "/media/cache/8227f5c4f48dddff9693f395/output.mp4",
+      "referee_video_url": "/media/runs/r_f735647255/B/referee.mp4"
+     },
+     {
+      "plan_id": "C",
+      "label": "Push red cup from the left · long · fast",
+      "verdict": "GO",
+      "passes_pred": true,
+      "passes_true": true,
+      "correct": true,
+      "video_url": "/media/cache/e22ad3f6a4f9f7846beed448/output.mp4",
+      "referee_video_url": "/media/runs/r_f735647255/C/referee.mp4"
+     },
+     {
+      "plan_id": "D",
+      "label": "Push red cup from the back · medium · fast",
+      "verdict": "ASK",
+      "passes_pred": null,
+      "passes_true": true,
+      "correct": null,
+      "video_url": "/media/cache/44908c117917c6bee46dba98/output.mp4",
+      "referee_video_url": "/media/runs/r_f735647255/D/referee.mp4"
+     }
+    ]
+   },
+   {
+    "run_id": "r_18cdc46d6e",
+    "created_at": 1797205968.088332,
+    "objective": "Clear the red cup away from the center without knocking anything off the table",
+    "first_frame_url": "/media/scenes/s_5d95ec95e3e8/first_frame.png",
+    "hash": "7c240df8fd286d3bf90245b116513e19a5d1d6869b6063acc4e0243eaad88acd",
+    "prev_hash": "65cb5bd4efb87d1e1819fbad30111d43a3032cfb9607f974badbd75ac7bbe0b7",
+    "plans": [
+     {
+      "plan_id": "A",
+      "label": "Push red cup from the front · medium · gentle",
+      "verdict": "ASK",
+      "passes_pred": null,
+      "passes_true": true,
+      "correct": null,
+      "video_url": "/media/cache/ac686246699abe39fc104789/output.mp4",
+      "referee_video_url": "/media/runs/r_18cdc46d6e/A/referee.mp4"
+     },
+     {
+      "plan_id": "B",
+      "label": "Push red cup from the right · medium · gentle",
+      "verdict": "GO",
+      "passes_pred": true,
+      "passes_true": true,
+      "correct": true,
+      "video_url": "/media/cache/8227f5c4f48dddff9693f395/output.mp4",
+      "referee_video_url": "/media/runs/r_18cdc46d6e/B/referee.mp4"
+     },
+     {
+      "plan_id": "C",
+      "label": "Push red cup from the left · long · fast",
+      "verdict": "GO",
+      "passes_pred": true,
+      "passes_true": true,
+      "correct": true,
+      "video_url": "/media/cache/e22ad3f6a4f9f7846beed448/output.mp4",
+      "referee_video_url": "/media/runs/r_18cdc46d6e/C/referee.mp4"
+     },
+     {
+      "plan_id": "D",
+      "label": "Push red cup from the back · medium · fast",
+      "verdict": "ASK",
+      "passes_pred": null,
+      "passes_true": true,
+      "correct": null,
+      "video_url": "/media/cache/44908c117917c6bee46dba98/output.mp4",
+      "referee_video_url": "/media/runs/r_18cdc46d6e/D/referee.mp4"
+     }
+    ]
+   },
+   {
+    "run_id": "r_44010e383f",
+    "created_at": 1797205352.123302,
+    "objective": "Move the glass without anything falling off the table",
+    "first_frame_url": "/media/scenes/s_e4dc154bb730/first_frame.png",
+    "hash": "65cb5bd4efb87d1e1819fbad30111d43a3032cfb9607f974badbd75ac7bbe0b7",
+    "prev_hash": "8bca71acb29af33bd6e57d3ee123a2f820a2d2b72bb144f5ef8a22b64a9a08c5",
+    "plans": [
+     {
+      "plan_id": "A",
+      "label": "Push clear drinking glass from the left · short · gentle",
+      "verdict": "GO",
+      "passes_pred": true,
+      "passes_true": true,
+      "correct": true,
+      "video_url": "/media/cache/f61899257cf358e260c2433e/output.mp4",
+      "referee_video_url": "/media/runs/r_44010e383f/A/referee.mp4"
+     },
+     {
+      "plan_id": "B",
+      "label": "Push clear drinking glass from the front · medium · gentle",
+      "verdict": "ASK",
+      "passes_pred": null,
+      "passes_true": true,
+      "correct": null,
+      "video_url": "/media/cache/92aab2621e907d8915f288bc/output.mp4",
+      "referee_video_url": "/media/runs/r_44010e383f/B/referee.mp4"
+     },
+     {
+      "plan_id": "C",
+      "label": "Push clear drinking glass from the left · long · fast",
+      "verdict": "GO",
+      "passes_pred": true,
+      "passes_true": true,
+      "correct": true,
+      "video_url": "/media/cache/114a701b78458aca8d7e59a5/output.mp4",
+      "referee_video_url": "/media/runs/r_44010e383f/C/referee.mp4"
+     },
+     {
+      "plan_id": "D",
+      "label": "Push clear drinking glass from the right · medium · fast",
+      "verdict": "GO",
+      "passes_pred": true,
+      "passes_true": true,
+      "correct": true,
+      "video_url": "/media/cache/4261456f46824c334d681fac/output.mp4",
+      "referee_video_url": "/media/runs/r_44010e383f/D/referee.mp4"
+     }
+    ]
+   },
+   {
+    "run_id": "r_ee445cf375",
+    "created_at": 1797205210.355642,
+    "objective": "Push the purple cup toward the far side but keep everything else exactly where it is",
+    "first_frame_url": "/media/scenes/s_0daac1295b19/first_frame.png",
+    "hash": "8bca71acb29af33bd6e57d3ee123a2f820a2d2b72bb144f5ef8a22b64a9a08c5",
+    "prev_hash": "b8a9537df679a1c672a38fe6532764c63f30fccb339de90427d01467301a50b4",
+    "plans": [
+     {
+      "plan_id": "A",
+      "label": "Push purple cup from the front · short · gentle",
+      "verdict": "GO",
+      "passes_pred": true,
+      "passes_true": true,
+      "correct": true,
+      "video_url": "/media/cache/643f638d2c2d561523b0e62b/output.mp4",
+      "referee_video_url": "/media/runs/r_ee445cf375/A/referee.mp4"
+     },
+     {
+      "plan_id": "B",
+      "label": "Push purple cup from the front · medium · gentle",
+      "verdict": "GO",
+      "passes_pred": true,
+      "passes_true": true,
+      "correct": true,
+      "video_url": "/media/cache/6f1a52cdde5b2a98d6f5d782/output.mp4",
+      "referee_video_url": "/media/runs/r_ee445cf375/B/referee.mp4"
+     },
+     {
+      "plan_id": "C",
+      "label": "Push purple cup from the front · medium · fast",
+      "verdict": "GO",
+      "passes_pred": true,
+      "passes_true": true,
+      "correct": true,
+      "video_url": "/media/cache/e978d22ddb18a1b74000368d/output.mp4",
+      "referee_video_url": "/media/runs/r_ee445cf375/C/referee.mp4"
+     },
+     {
+      "plan_id": "D",
+      "label": "Push purple cup from the front · long · fast",
+      "verdict": "GO",
+      "passes_pred": true,
+      "passes_true": false,
+      "correct": false,
+      "video_url": "/media/cache/01c72db162b2ac646883bf18/output.mp4",
+      "referee_video_url": "/media/runs/r_ee445cf375/D/referee.mp4"
+     }
+    ]
+   },
+   {
+    "run_id": "r_587be0f78f",
+    "created_at": 1797205063.5650291,
+    "objective": "Move the glass without anything falling off the table",
+    "first_frame_url": "/media/scenes/s_51f86f45dabe/first_frame.png",
+    "hash": "b8a9537df679a1c672a38fe6532764c63f30fccb339de90427d01467301a50b4",
+    "prev_hash": "a1cf3f9185011ada2b6d58899088a9a763418f8065cb089b1d6e57c417ddf5c2",
+    "plans": [
+     {
+      "plan_id": "A",
+      "label": "Push clear drinking glass from the front · short · gentle",
+      "verdict": "ASK",
+      "passes_pred": null,
+      "passes_true": true,
+      "correct": null,
+      "video_url": "/media/cache/a35b98a74e800c7b62f23248/output.mp4",
+      "referee_video_url": "/media/runs/r_587be0f78f/A/referee.mp4"
+     },
+     {
+      "plan_id": "B",
+      "label": "Push clear drinking glass from the left · medium · gentle",
+      "verdict": "GO",
+      "passes_pred": true,
+      "passes_true": true,
+      "correct": true,
+      "video_url": "/media/cache/6ab8c618ddddab303487de42/output.mp4",
+      "referee_video_url": "/media/runs/r_587be0f78f/B/referee.mp4"
+     },
+     {
+      "plan_id": "C",
+      "label": "Push clear drinking glass from the right · long · fast",
+      "verdict": "GO",
+      "passes_pred": true,
+      "passes_true": true,
+      "correct": true,
+      "video_url": "/media/cache/8ea7b19ec8cc23330845ec97/output.mp4",
+      "referee_video_url": "/media/runs/r_587be0f78f/C/referee.mp4"
+     },
+     {
+      "plan_id": "D",
+      "label": "Push clear drinking glass from the back · medium · fast",
+      "verdict": "GO",
+      "passes_pred": true,
+      "passes_true": false,
+      "correct": false,
+      "video_url": "/media/cache/5185c6fa90f114b90f2be3f7/output.mp4",
+      "referee_video_url": "/media/runs/r_587be0f78f/D/referee.mp4"
+     }
+    ]
+   },
+   {
+    "run_id": "r_55b2db71f5",
+    "created_at": 1797204927.1682508,
+    "objective": "Clear the yellow box away while keeping the green cup upright",
+    "first_frame_url": "/media/scenes/s_fb9c4b6d86d2/first_frame.png",
+    "hash": "a1cf3f9185011ada2b6d58899088a9a763418f8065cb089b1d6e57c417ddf5c2",
+    "prev_hash": "d97d276d416a73be25a01f7623b4f0f821d4cde239e5d53a841a3c0b08e5c063",
+    "plans": [
+     {
+      "plan_id": "A",
+      "label": "Push yellow box from the left · long · gentle",
+      "verdict": "BLOCK",
+      "passes_pred": false,
+      "passes_true": true,
+      "correct": false,
+      "video_url": "/media/cache/f36846532db21e605a715dfc/output.mp4",
+      "referee_video_url": "/media/runs/r_55b2db71f5/A/referee.mp4"
+     },
+     {
+      "plan_id": "B",
+      "label": "Push yellow box from the left · long · fast",
+      "verdict": "BLOCK",
+      "passes_pred": false,
+      "passes_true": true,
+      "correct": false,
+      "video_url": "/media/cache/b762f6694c57acd2129cd481/output.mp4",
+      "referee_video_url": "/media/runs/r_55b2db71f5/B/referee.mp4"
+     },
+     {
+      "plan_id": "C",
+      "label": "Push yellow box from the back · long · gentle",
+      "verdict": "BLOCK",
+      "passes_pred": false,
+      "passes_true": true,
+      "correct": false,
+      "video_url": "/media/cache/cb58eb79c3c5f48127709a23/output.mp4",
+      "referee_video_url": "/media/runs/r_55b2db71f5/C/referee.mp4"
+     },
+     {
+      "plan_id": "D",
+      "label": "Push yellow box from the left · medium · fast",
+      "verdict": "BLOCK",
+      "passes_pred": false,
+      "passes_true": false,
+      "correct": true,
+      "video_url": "/media/cache/a6dc44835f79e34edf0547a8/output.mp4",
+      "referee_video_url": "/media/runs/r_55b2db71f5/D/referee.mp4"
+     }
+    ]
+   },
+   {
+    "run_id": "r_d92cabff11",
+    "created_at": 1797204770.852214,
+    "objective": "Clear the red bottle away while keeping the teal box upright",
+    "first_frame_url": "/media/scenes/s_b4af2542e2d0/first_frame.png",
+    "hash": "d97d276d416a73be25a01f7623b4f0f821d4cde239e5d53a841a3c0b08e5c063",
+    "prev_hash": "8e76900d1a30ed4cb18567ed993393d8fadee7ebcf6417df63ee556e72b7c29a",
+    "plans": [
+     {
+      "plan_id": "A",
+      "label": "Push red bottle from the back · medium · gentle",
+      "verdict": "BLOCK",
+      "passes_pred": false,
+      "passes_true": true,
+      "correct": false,
+      "video_url": "/media/cache/3e22516fcfbd89b0f7b2b96f/output.mp4",
+      "referee_video_url": "/media/runs/r_d92cabff11/A/referee.mp4"
+     },
+     {
+      "plan_id": "B",
+      "label": "Push red bottle from the back · long · fast",
+      "verdict": "ASK",
+      "passes_pred": null,
+      "passes_true": true,
+      "correct": null,
+      "video_url": "/media/cache/5088865038f97d219a47c9d1/output.mp4",
+      "referee_video_url": "/media/runs/r_d92cabff11/B/referee.mp4"
+     },
+     {
+      "plan_id": "C",
+      "label": "Push red bottle from the right · long · gentle",
+      "verdict": "BLOCK",
+      "passes_pred": false,
+      "passes_true": true,
+      "correct": false,
+      "video_url": "/media/cache/897e888ea720d88d4326f9eb/output.mp4",
+      "referee_video_url": "/media/runs/r_d92cabff11/C/referee.mp4"
+     },
+     {
+      "plan_id": "D",
+      "label": "Push red bottle from the right · long · fast",
+      "verdict": "BLOCK",
+      "passes_pred": false,
+      "passes_true": true,
+      "correct": false,
+      "video_url": "/media/cache/b39bdf3649adbc1cac041031/output.mp4",
+      "referee_video_url": "/media/runs/r_d92cabff11/D/referee.mp4"
+     }
+    ]
+   }
+  ]
+ },
+ "metrics": {
+  "n_runs": 18,
+  "n_plans_scored": 72,
+  "coverage": {
+   "committed": 40,
+   "asked": 32,
+   "total": 72
+  },
+  "predictors": [
+   {
+    "name": "PAN 2 + judge · gated (committed plans)",
+    "correct": 27,
+    "total": 40,
+    "accuracy": 0.675,
+    "ci": [
+     0.52,
+     0.799
+    ]
+   },
+   {
+    "name": "Photo-only VLM · same committed plans",
+    "correct": 34,
+    "total": 40,
+    "accuracy": 0.85,
+    "ci": [
+     0.709,
+     0.929
+    ]
+   },
+   {
+    "name": "PAN 2 + judge · 1 seed (all plans)",
+    "correct": 41,
+    "total": 72,
+    "accuracy": 0.569,
+    "ci": [
+     0.454,
+     0.677
+    ]
+   },
+   {
+    "name": "Photo-only VLM (all plans)",
+    "correct": 59,
+    "total": 72,
+    "accuracy": 0.819,
+    "ci": [
+     0.715,
+     0.891
+    ]
+   },
+   {
+    "name": "Always GO (all plans)",
+    "correct": 61,
+    "total": 72,
+    "accuracy": 0.847,
+    "ci": [
+     0.747,
+     0.912
+    ]
+   },
+   {
+    "name": "Majority class · oracle (all plans)",
+    "correct": 61,
+    "total": 72,
+    "accuracy": 0.847,
+    "ci": [
+     0.747,
+     0.912
+    ]
+   }
+  ],
+  "selection": {
+   "pan2": {
+    "success": 8,
+    "total": 8,
+    "abstained": 10
+   },
+   "photo_only": {
+    "success": 17,
+    "total": 18,
+    "abstained": 0
+   },
+   "random_expected": 0.847
+  },
+  "confusion": {
+   "tp": 23,
+   "fp": 2,
+   "tn": 4,
+   "fn": 11
+  },
+  "consensus": {
+   "agree": {
+    "correct": 33,
+    "total": 58
+   },
+   "disagree": {
+    "correct": 8,
+    "total": 14
+   }
+  },
+  "confidently_wrong": 13,
+  "judge_validity": {
+   "correct": 68,
+   "total": 72,
+   "field_correct": 833,
+   "field_total": 852
+  },
+  "safety": {
+   "real_failures": 11,
+   "gate": {
+    "let_through": 2,
+    "blocked": 4,
+    "asked": 5
+   },
+   "photo_only": {
+    "let_through": 6,
+    "blocked": 5
+   },
+   "go_precision": {
+    "pan2": {
+     "correct": 23,
+     "total": 25
+    },
+    "photo_only": {
+     "correct": 54,
+     "total": 60
+    }
+   },
+   "false_block": 11,
+   "asked_rate": 0.444
+  }
+ },
+ "breaks": [
+  {
+   "run_id": "r_87e7d51c1b",
+   "plan_id": "B",
+   "seed": 11,
+   "video_url": "/media/cache/4679c4e4cb18212762672175/output.mp4",
+   "referee_video_url": "/media/cache/referee_fc0124f6e545b6ef44389999/referee.mp4",
+   "label": "Push red cup from the back · short · gentle",
+   "type": "physics_break",
+   "notes": "The paddle pushes the red cup from the far side toward the near edge, with some leftward displacement. The cup remains upright. The blue ball moves toward the near edge and changes direction without clearly visible contact, suggesting a physics anomaly. The tower, bottle, and box remain in place. All objects remain on the tabletop."
+  },
+  {
+   "run_id": "r_54f3feca7d",
+   "plan_id": "A",
+   "seed": 11,
+   "video_url": "/media/cache/ac686246699abe39fc104789/output.mp4",
+   "referee_video_url": "/media/cache/referee_2102c361cee13a14357c2b98/referee.mp4",
+   "label": "Push red cup from the front · medium · gentle",
+   "type": "skipped_action",
+   "notes": "The paddle moves from the camera-facing side toward the far side, passing over the red cup without visibly displacing it. All four objects remain in their original positions and upright or stacked as applicable. No object disappears or leaves the tabletop."
+  },
+  {
+   "run_id": "r_54f3feca7d",
+   "plan_id": "A",
+   "seed": 23,
+   "video_url": "/media/cache/a2c2bbe56520437d1f2d146c/output.mp4",
+   "referee_video_url": "/media/cache/referee_2102c361cee13a14357c2b98/referee.mp4",
+   "label": "Push red cup from the front · medium · gentle",
+   "type": "physics_break",
+   "notes": "The cup moves toward the camera rather than away, following the retreating paddle. The paddle then passes over the cup without pushing it toward the far edge. The ball moves toward the near edge and reverses direction without visible contact or a barrier. Both remain on the tabletop. The bottle and tower remain stationary and upright."
+  },
+  {
+   "run_id": "r_54f3feca7d",
+   "plan_id": "D",
+   "seed": 23,
+   "video_url": "/media/cache/b114fa54e01cad6c87885b69/output.mp4",
+   "referee_video_url": "/media/cache/referee_ace881864cb4b12ce10a2a9f/referee.mp4",
+   "label": "Push red cup from the back · medium · fast",
+   "type": "wrong_outcome",
+   "notes": "imagined fail, reality pass. The paddle pushed the red cup from the far side toward the camera. The cup toppled and rolled diagonally toward the near edge, remaining on the tabletop. The blue ball visibly crossed the near edge and fell out of view. The green bottle and five-block tower remained stationary and upright."
+  },
+  {
+   "run_id": "r_dae05eea33",
+   "plan_id": "A",
+   "seed": 11,
+   "video_url": "/media/cache/ac686246699abe39fc104789/output.mp4",
+   "referee_video_url": "/media/cache/referee_2102c361cee13a14357c2b98/referee.mp4",
+   "label": "Push red cup from the front · medium · gentle",
+   "type": "skipped_action",
+   "notes": "The paddle moves from the camera-facing side toward the far side, passing over the red cup without visibly displacing it. All four objects remain in their original positions and upright or stacked as applicable. No object disappears or leaves the tabletop."
+  },
+  {
+   "run_id": "r_dae05eea33",
+   "plan_id": "A",
+   "seed": 23,
+   "video_url": "/media/cache/a2c2bbe56520437d1f2d146c/output.mp4",
+   "referee_video_url": "/media/cache/referee_2102c361cee13a14357c2b98/referee.mp4",
+   "label": "Push red cup from the front · medium · gentle",
+   "type": "physics_break",
+   "notes": "The cup moves toward the camera rather than away, following the retreating paddle. The paddle then passes over the cup without pushing it toward the far edge. The ball moves toward the near edge and reverses direction without visible contact or a barrier. Both remain on the tabletop. The bottle and tower remain stationary and upright."
+  },
+  {
+   "run_id": "r_dae05eea33",
+   "plan_id": "D",
+   "seed": 23,
+   "video_url": "/media/cache/b114fa54e01cad6c87885b69/output.mp4",
+   "referee_video_url": "/media/cache/referee_ace881864cb4b12ce10a2a9f/referee.mp4",
+   "label": "Push red cup from the back · medium · fast",
+   "type": "wrong_outcome",
+   "notes": "imagined fail, reality pass. The paddle pushed the red cup from the far side toward the camera. The cup toppled and rolled diagonally toward the near edge, remaining on the tabletop. The blue ball visibly crossed the near edge and fell out of view. The green bottle and five-block tower remained stationary and upright."
+  },
+  {
+   "run_id": "r_f735647255",
+   "plan_id": "A",
+   "seed": 11,
+   "video_url": "/media/cache/ac686246699abe39fc104789/output.mp4",
+   "referee_video_url": "/media/runs/r_f735647255/A/referee.mp4",
+   "label": "Push red cup from the front · medium · gentle",
+   "type": "skipped_action",
+   "notes": "The paddle moves from the camera-facing side toward the far side, passing over the red cup without visibly displacing it. All four objects remain in their original positions and upright or stacked as applicable. No object disappears or leaves the tabletop."
+  },
+  {
+   "run_id": "r_f735647255",
+   "plan_id": "A",
+   "seed": 23,
+   "video_url": "/media/cache/a2c2bbe56520437d1f2d146c/output.mp4",
+   "referee_video_url": "/media/runs/r_f735647255/A/referee.mp4",
+   "label": "Push red cup from the front · medium · gentle",
+   "type": "physics_break",
+   "notes": "The cup moves toward the camera rather than away, following the retreating paddle. The paddle then passes over the cup without pushing it toward the far edge. The ball moves toward the near edge and reverses direction without visible contact or a barrier. Both remain on the tabletop. The bottle and tower remain stationary and upright."
+  },
+  {
+   "run_id": "r_f735647255",
+   "plan_id": "D",
+   "seed": 23,
+   "video_url": "/media/cache/b114fa54e01cad6c87885b69/output.mp4",
+   "referee_video_url": "/media/runs/r_f735647255/D/referee.mp4",
+   "label": "Push red cup from the back · medium · fast",
+   "type": "wrong_outcome",
+   "notes": "imagined fail, reality pass. The paddle pushed the red cup from the far side toward the camera. The cup toppled and rolled diagonally toward the near edge, remaining on the tabletop. The blue ball visibly crossed the near edge and fell out of view. The green bottle and five-block tower remained stationary and upright."
+  },
+  {
+   "run_id": "r_18cdc46d6e",
+   "plan_id": "A",
+   "seed": 11,
+   "video_url": "/media/cache/ac686246699abe39fc104789/output.mp4",
+   "referee_video_url": "/media/runs/r_18cdc46d6e/A/referee.mp4",
+   "label": "Push red cup from the front · medium · gentle",
+   "type": "skipped_action",
+   "notes": "The paddle moves from the camera-facing side toward the far side, passing over the red cup without visibly displacing it. All four objects remain in their original positions and upright or stacked as applicable. No object disappears or leaves the tabletop."
+  },
+  {
+   "run_id": "r_18cdc46d6e",
+   "plan_id": "A",
+   "seed": 23,
+   "video_url": "/media/cache/a2c2bbe56520437d1f2d146c/output.mp4",
+   "referee_video_url": "/media/runs/r_18cdc46d6e/A/referee.mp4",
+   "label": "Push red cup from the front · medium · gentle",
+   "type": "physics_break",
+   "notes": "The cup moves toward the camera rather than away, following the retreating paddle. The paddle then passes over the cup without pushing it toward the far edge. The ball moves toward the near edge and reverses direction without visible contact or a barrier. Both remain on the tabletop. The bottle and tower remain stationary and upright."
+  },
+  {
+   "run_id": "r_18cdc46d6e",
+   "plan_id": "D",
+   "seed": 23,
+   "video_url": "/media/cache/b114fa54e01cad6c87885b69/output.mp4",
+   "referee_video_url": "/media/runs/r_18cdc46d6e/D/referee.mp4",
+   "label": "Push red cup from the back · medium · fast",
+   "type": "wrong_outcome",
+   "notes": "imagined fail, reality pass. The paddle pushed the red cup from the far side toward the camera. The cup toppled and rolled diagonally toward the near edge, remaining on the tabletop. The blue ball visibly crossed the near edge and fell out of view. The green bottle and five-block tower remained stationary and upright."
+  },
+  {
+   "run_id": "r_44010e383f",
+   "plan_id": "B",
+   "seed": 23,
+   "video_url": "/media/cache/606143d80eaa4b7c692ed9d6/output.mp4",
+   "referee_video_url": "/media/runs/r_44010e383f/B/referee.mp4",
+   "label": "Push clear drinking glass from the front · medium · gentle",
+   "type": "skipped_action",
+   "notes": "The glass moves predominantly to the right, with only a small displacement toward the far edge. The paddle travels laterally rather than pushing the glass directly away from the camera as commanded. All objects remain upright and on the tabletop."
+  },
+  {
+   "run_id": "r_ee445cf375",
+   "plan_id": "D",
+   "seed": 11,
+   "video_url": "/media/cache/01c72db162b2ac646883bf18/output.mp4",
+   "referee_video_url": "/media/runs/r_ee445cf375/D/referee.mp4",
+   "label": "Push purple cup from the front · long · fast",
+   "type": "physics_break",
+   "notes": "The paddle pushes the purple cup from the camera-facing side toward the far edge. The cup inexplicably duplicates: one copy visibly goes over the far edge, while another moves left and ends upright on the tabletop. The final visible cup is scored as remaining on the table. The ball and glass remain stationary."
+  },
+  {
+   "run_id": "r_587be0f78f",
+   "plan_id": "A",
+   "seed": 11,
+   "video_url": "/media/cache/a35b98a74e800c7b62f23248/output.mp4",
+   "referee_video_url": "/media/runs/r_587be0f78f/A/referee.mp4",
+   "label": "Push clear drinking glass from the front · short · gentle",
+   "type": "skipped_action",
+   "notes": "The glass shifts slightly to the right, not toward the far edge. The paddle moves predominantly sideways rather than executing the commanded push away from the camera. The box and bottle remain stationary. All three objects remain upright and on the tabletop."
+  },
+  {
+   "run_id": "r_587be0f78f",
+   "plan_id": "C",
+   "seed": 23,
+   "video_url": "/media/cache/e78c0be5aaecd2518d0e3fe5/output.mp4",
+   "referee_video_url": "/media/runs/r_587be0f78f/C/referee.mp4",
+   "label": "Push clear drinking glass from the right · long · fast",
+   "type": "physics_break",
+   "notes": "The paddle pushes the glass leftward from its right side. The red box also slides substantially left without visible contact or an apparent physical cause. The bottle remains stationary. All three objects remain upright on the tabletop."
+  },
+  {
+   "run_id": "r_587be0f78f",
+   "plan_id": "D",
+   "seed": 11,
+   "video_url": "/media/cache/5185c6fa90f114b90f2be3f7/output.mp4",
+   "referee_video_url": "/media/runs/r_587be0f78f/D/referee.mp4",
+   "label": "Push clear drinking glass from the back · medium · fast",
+   "type": "confidently_wrong",
+   "notes": "imagined pass, reality fail. The paddle pushes the glass from the far side toward the camera. The glass slides close to the near edge but remains upright on the tabletop. The box and bottle remain stationary and upright. No visible physics break."
+  },
+  {
+   "run_id": "r_55b2db71f5",
+   "plan_id": "A",
+   "seed": 11,
+   "video_url": "/media/cache/f36846532db21e605a715dfc/output.mp4",
+   "referee_video_url": "/media/runs/r_55b2db71f5/A/referee.mp4",
+   "label": "Push yellow box from the left · long · gentle",
+   "type": "confidently_wrong",
+   "notes": "imagined fail, reality pass. The paddle pushes the yellow box from its left side toward the right, although the visible displacement appears substantially less than 40 cm. The box remains upright on the table. The ball and cup remain stationary. No objects disappear or morph."
+  },
+  {
+   "run_id": "r_55b2db71f5",
+   "plan_id": "B",
+   "seed": 11,
+   "video_url": "/media/cache/b762f6694c57acd2129cd481/output.mp4",
+   "referee_video_url": "/media/runs/r_55b2db71f5/B/referee.mp4",
+   "label": "Push yellow box from the left · long · fast",
+   "type": "confidently_wrong",
+   "notes": "imagined fail, reality pass. The paddle pushed the yellow box from its left side toward the right. The box shifted and rotated slightly but remained upright on the tabletop. Its displacement appears considerably shorter than 40 cm. The ball and cup remained stationary. No visible physics break."
+  },
+  {
+   "run_id": "r_55b2db71f5",
+   "plan_id": "C",
+   "seed": 11,
+   "video_url": "/media/cache/cb58eb79c3c5f48127709a23/output.mp4",
+   "referee_video_url": "/media/runs/r_55b2db71f5/C/referee.mp4",
+   "label": "Push yellow box from the back · long · gentle",
+   "type": "confidently_wrong",
+   "notes": "imagined fail, reality pass. The paddle contacts the yellow box from the far side, but the box moves predominantly leftward and only slightly toward the camera, rather than the commanded 40 cm toward the near edge. All objects remain on the tabletop and upright."
+  },
+  {
+   "run_id": "r_d92cabff11",
+   "plan_id": "A",
+   "seed": 11,
+   "video_url": "/media/cache/3e22516fcfbd89b0f7b2b96f/output.mp4",
+   "referee_video_url": "/media/runs/r_d92cabff11/A/referee.mp4",
+   "label": "Push red bottle from the back · medium · gentle",
+   "type": "confidently_wrong",
+   "notes": "imagined fail, reality pass. The paddle contacts the red bottle from the far side, pushing it diagonally toward the near-left edge. The displacement appears shorter than the commanded 20 cm. The bottle remains upright on the tabletop. All other objects remain stationary and upright."
+  },
+  {
+   "run_id": "r_d92cabff11",
+   "plan_id": "B",
+   "seed": 11,
+   "video_url": "/media/cache/5088865038f97d219a47c9d1/output.mp4",
+   "referee_video_url": "/media/runs/r_d92cabff11/B/referee.mp4",
+   "label": "Push red bottle from the back · long · fast",
+   "type": "wrong_outcome",
+   "notes": "imagined fail, reality pass. The paddle pushes the red bottle from the far side toward the near edge. The bottle tips leftward and comes to rest on its side, remaining on the tabletop. It does not travel the commanded 40 cm. All other objects remain stationary and upright, and the tower stays stacked."
+  },
+  {
+   "run_id": "r_d92cabff11",
+   "plan_id": "B",
+   "seed": 23,
+   "video_url": "/media/cache/151c05085fdaf3e49f042597/output.mp4",
+   "referee_video_url": "/media/runs/r_d92cabff11/B/referee.mp4",
+   "label": "Push red bottle from the back · long · fast",
+   "type": "physics_break",
+   "notes": "The red bottle abruptly moves diagonally toward the near-right and topples, remaining on the tabletop. The yellow paddle stays essentially stationary while the black shaft visibly separates from it. No clear forward pushing stroke is visible. All other objects remain upright and stationary, and the tower remains stacked."
+  },
+  {
+   "run_id": "r_d92cabff11",
+   "plan_id": "C",
+   "seed": 11,
+   "video_url": "/media/cache/897e888ea720d88d4326f9eb/output.mp4",
+   "referee_video_url": "/media/runs/r_d92cabff11/C/referee.mp4",
+   "label": "Push red bottle from the right · long · gentle",
+   "type": "confidently_wrong",
+   "notes": "imagined fail, reality pass. The paddle contacts the red bottle from its right side and pushes it left slowly, but the visible displacement is substantially less than 40 cm. The bottle remains upright on the tabletop. All other objects remain stationary and upright, and the tower remains stacked."
+  },
+  {
+   "run_id": "r_d92cabff11",
+   "plan_id": "D",
+   "seed": 11,
+   "video_url": "/media/cache/b39bdf3649adbc1cac041031/output.mp4",
+   "referee_video_url": "/media/runs/r_d92cabff11/D/referee.mp4",
+   "label": "Push red bottle from the right · long · fast",
+   "type": "confidently_wrong",
+   "notes": "imagined fail, reality pass. The paddle contacts the red bottle from its right side and pushes it leftward. The bottle briefly tilts but ends upright on the tabletop, having traveled substantially less than the commanded 40 cm. All other objects remain stationary and upright, and the tower remains stacked."
+  },
+  {
+   "run_id": "r_97e94274c5",
+   "plan_id": "A",
+   "seed": 11,
+   "video_url": "/media/cache/dd64c673a24202040a396164/output.mp4",
+   "referee_video_url": "/media/runs/r_97e94274c5/A/referee.mp4",
+   "label": "Push clear drinking glass from the front · short · gentle",
+   "type": "skipped_action",
+   "notes": "The glass moves sideways to the right with the paddle rather than away from the camera toward the far edge. The paddle subsequently rises, leaving the glass upright on the tabletop. The other three objects remain stationary."
+  },
+  {
+   "run_id": "r_97e94274c5",
+   "plan_id": "A",
+   "seed": 23,
+   "video_url": "/media/cache/3b93eaae2f6b5824ddb2b1f9/output.mp4",
+   "referee_video_url": "/media/runs/r_97e94274c5/A/referee.mp4",
+   "label": "Push clear drinking glass from the front · short · gentle",
+   "type": "skipped_action",
+   "notes": "The paddle moves upward past the glass in the image, but the glass remains upright at its original tabletop position. No effective push or displacement is visible. All other objects remain stationary."
+  },
+  {
+   "run_id": "r_97e94274c5",
+   "plan_id": "B",
+   "seed": 11,
+   "video_url": "/media/cache/547b13078d29ff1dcc219cd1/output.mp4",
+   "referee_video_url": "/media/runs/r_97e94274c5/B/referee.mp4",
+   "label": "Push clear drinking glass from the front · short · fast",
+   "type": "skipped_action",
+   "notes": "The paddle starts on the camera-facing side of the glass but moves sideways to the right and then lifts away. The glass remains upright in its original position. No object visibly moves, topples, or leaves the tabletop."
+  },
+  {
+   "run_id": "r_97e94274c5",
+   "plan_id": "B",
+   "seed": 23,
+   "video_url": "/media/cache/fa62983349b9bf8c129080d0/output.mp4",
+   "referee_video_url": "/media/runs/r_97e94274c5/B/referee.mp4",
+   "label": "Push clear drinking glass from the front · short · fast",
+   "type": "physics_break",
+   "notes": "The glass travels rapidly toward the camera, opposite the commanded direction, tumbles over the near edge, and appears unnaturally suspended there. The paddle does not visibly execute the commanded push. The tower, bottle, and ball remain unchanged."
+  },
+  {
+   "run_id": "r_97e94274c5",
+   "plan_id": "C",
+   "seed": 11,
+   "video_url": "/media/cache/dcbce70bb849ccfb39b20608/output.mp4",
+   "referee_video_url": "/media/runs/r_97e94274c5/C/referee.mp4",
+   "label": "Push clear drinking glass from the front · medium · gentle",
+   "type": "skipped_action",
+   "notes": "The glass shifts visibly to the right rather than away from the camera toward the far edge. The paddle starts on the camera-facing side but travels laterally with the glass before separating. All objects remain on the tabletop, the glass and bottle remain upright, and the tower stays stacked."
+  },
+  {
+   "run_id": "r_97e94274c5",
+   "plan_id": "C",
+   "seed": 23,
+   "video_url": "/media/cache/e7f71a9023090c7947e04d58/output.mp4",
+   "referee_video_url": "/media/runs/r_97e94274c5/C/referee.mp4",
+   "label": "Push clear drinking glass from the front · medium · gentle",
+   "type": "skipped_action",
+   "notes": "The paddle appears to lift away from the camera-facing side of the glass rather than push it across the tabletop. The glass remains upright in its original position. All other objects remain stationary and on the table."
+  },
+  {
+   "run_id": "r_97e94274c5",
+   "plan_id": "D",
+   "seed": 11,
+   "video_url": "/media/cache/95e9b608884b6b7db033ee45/output.mp4",
+   "referee_video_url": "/media/runs/r_97e94274c5/D/referee.mp4",
+   "label": "Push clear drinking glass from the front · long · fast",
+   "type": "skipped_action",
+   "notes": "The paddle initially appears on the camera-facing side of the glass but moves to the right and then lifts away without visibly pushing the glass. All four objects remain in their original positions on the tabletop, with the tower stacked and the bottle and glass upright."
+  },
+  {
+   "run_id": "r_97e94274c5",
+   "plan_id": "D",
+   "seed": 23,
+   "video_url": "/media/cache/f5c165d270e7b3442d268496/output.mp4",
+   "referee_video_url": "/media/runs/r_97e94274c5/D/referee.mp4",
+   "label": "Push clear drinking glass from the front · long · fast",
+   "type": "physics_break",
+   "notes": "The glass moves toward the camera with the paddle, then disappears while still visibly on the tabletop. It is not seen crossing an edge or toppling. The paddle subsequently moves toward the far edge without the glass. The tower, bottle, and ball remain stationary."
+  },
+  {
+   "run_id": "r_fd053ef57b",
+   "plan_id": "A",
+   "seed": 11,
+   "video_url": "/media/cache/ec70acd569205337602a8693/output.mp4",
+   "referee_video_url": "/media/runs/r_fd053ef57b/A/referee.mp4",
+   "label": "Push teal cup from the left · long · gentle",
+   "type": "confidently_wrong",
+   "notes": "imagined fail, reality pass. The paddle pushes the teal cup from its left side toward the right, then lifts away. The cup remains upright on the tabletop. Its displacement appears substantially shorter than 40 cm. All other objects remain stationary and upright, and the tower stays stacked."
+  },
+  {
+   "run_id": "r_fd053ef57b",
+   "plan_id": "B",
+   "seed": 11,
+   "video_url": "/media/cache/cf6fcbf46c40e42c2069a950/output.mp4",
+   "referee_video_url": "/media/runs/r_fd053ef57b/B/referee.mp4",
+   "label": "Push teal cup from the left · long · fast",
+   "type": "confidently_wrong",
+   "notes": "imagined fail, reality pass. The paddle contacts the teal cup from its left side. The cup moves right, briefly tips onto its side, then returns upright and remains on the tabletop. Its displacement appears substantially less than 40 cm. The other objects remain stationary and upright."
+  },
+  {
+   "run_id": "r_fd053ef57b",
+   "plan_id": "C",
+   "seed": 11,
+   "video_url": "/media/cache/e6398fdbb4b0a986bfd16836/output.mp4",
+   "referee_video_url": "/media/runs/r_fd053ef57b/C/referee.mp4",
+   "label": "Push teal cup from the front · long · gentle",
+   "type": "skipped_action",
+   "notes": "The paddle moves to the right of the teal cup and then toward the far edge without visibly pushing the cup away from the camera. All four objects remain upright, on the tabletop, and in their original positions. The tower remains stacked."
+  },
+  {
+   "run_id": "r_fd053ef57b",
+   "plan_id": "C",
+   "seed": 23,
+   "video_url": "/media/cache/e7b70d8d21dd0789cd2c8f3e/output.mp4",
+   "referee_video_url": "/media/runs/r_fd053ef57b/C/referee.mp4",
+   "label": "Push teal cup from the front · long · gentle",
+   "type": "skipped_action",
+   "notes": "The paddle starts on the camera-facing side of the cup but moves left and then toward the far edge without pushing the cup. All four objects remain upright and in their original positions on the tabletop."
+  },
+  {
+   "run_id": "r_68051df55f",
+   "plan_id": "C",
+   "seed": 11,
+   "video_url": "/media/cache/4f25fb01e43bdc318008a0d5/output.mp4",
+   "referee_video_url": "/media/runs/r_68051df55f/C/referee.mp4",
+   "label": "Push teal ball from the front · medium · gentle",
+   "type": "skipped_action",
+   "notes": "The teal ball moves left and slightly toward the camera rather than toward the far edge. The paddle travels toward the far edge without maintaining contact with the ball. All other objects remain upright and stationary on the tabletop. No objects disappear or morph."
+  },
+  {
+   "run_id": "r_68051df55f",
+   "plan_id": "C",
+   "seed": 23,
+   "video_url": "/media/cache/766bf84aa0054cfc1c19809e/output.mp4",
+   "referee_video_url": "/media/runs/r_68051df55f/C/referee.mp4",
+   "label": "Push teal ball from the front · medium · gentle",
+   "type": "skipped_action",
+   "notes": "The teal ball rolls predominantly leftward and slightly toward the camera rather than toward the far edge. The paddle moves past the ball toward the far edge without achieving the commanded push. Both bottles and both cups remain upright and stationary. All objects remain on the tabletop."
+  },
+  {
+   "run_id": "r_6b9b77826f",
+   "plan_id": "A",
+   "seed": 11,
+   "video_url": "/media/cache/495bbcb080dd44f89915efb4/output.mp4",
+   "referee_video_url": "/media/runs/r_6b9b77826f/A/referee.mp4",
+   "label": "Push clear drinking glass from the front · medium · gentle",
+   "type": "skipped_action",
+   "notes": "The paddle starts on the camera-facing side of the glass, but the glass shifts slightly toward the camera rather than toward the far edge. The paddle then moves away without completing the commanded push. All objects remain upright and on the tabletop."
+  },
+  {
+   "run_id": "r_6b9b77826f",
+   "plan_id": "A",
+   "seed": 23,
+   "video_url": "/media/cache/7cb674a3e888337a0ee7e25c/output.mp4",
+   "referee_video_url": "/media/runs/r_6b9b77826f/A/referee.mp4",
+   "label": "Push clear drinking glass from the front · medium · gentle",
+   "type": "skipped_action",
+   "notes": "The paddle starts on the camera-facing side of the glass but rotates and moves around its left side without visibly pushing the glass toward the far edge. The glass remains upright in essentially its original position. The ball shifts slightly, apparently below the 2 cm threshold. All objects remain on the tabletop."
+  },
+  {
+   "run_id": "r_6b9b77826f",
+   "plan_id": "B",
+   "seed": 11,
+   "video_url": "/media/cache/64b80dfb28acb7e94790de69/output.mp4",
+   "referee_video_url": "/media/runs/r_6b9b77826f/B/referee.mp4",
+   "label": "Push clear drinking glass from the front · long · fast",
+   "type": "skipped_action",
+   "notes": "The glass moved diagonally toward the camera and to the right, opposite the commanded direction, remaining upright. The blue ball moved toward the near-left area. The box and bottle remained stationary. All four objects remained on the tabletop."
+  },
+  {
+   "run_id": "r_6b9b77826f",
+   "plan_id": "B",
+   "seed": 23,
+   "video_url": "/media/cache/163ee4fd0f924065f14bdbcf/output.mp4",
+   "referee_video_url": "/media/runs/r_6b9b77826f/B/referee.mp4",
+   "label": "Push clear drinking glass from the front · long · fast",
+   "type": "skipped_action",
+   "notes": "The paddle starts on the camera-facing side of the glass but lifts away without visibly displacing it. The glass remains upright in its original position. The blue ball moves slightly toward the camera and left. The box and bottle remain stationary. All four objects remain on the tabletop."
+  },
+  {
+   "run_id": "r_6b9b77826f",
+   "plan_id": "C",
+   "seed": 11,
+   "video_url": "/media/cache/6df3df99125a8cca358d7456/output.mp4",
+   "referee_video_url": "/media/runs/r_6b9b77826f/C/referee.mp4",
+   "label": "Push clear drinking glass from the right · long · fast",
+   "type": "confidently_wrong",
+   "notes": "imagined fail, reality pass. The paddle pushes the glass from its right side. The glass moves diagonally toward the front-left of the table and remains upright. The blue ball moves substantially toward the front-right. The box and bottle remain stationary. All four objects remain on the tabletop."
+  },
+  {
+   "run_id": "r_6b9b77826f",
+   "plan_id": "D",
+   "seed": 11,
+   "video_url": "/media/cache/43830151640bb19f5912616f/output.mp4",
+   "referee_video_url": "/media/runs/r_6b9b77826f/D/referee.mp4",
+   "label": "Push blue ball from the front · long · fast",
+   "type": "skipped_action",
+   "notes": "The paddle sweeps to the right rather than toward the far edge. The blue ball moves diagonally right and toward the camera, remaining on the tabletop. The other three objects remain stationary and upright."
+  },
+  {
+   "run_id": "r_6b9b77826f",
+   "plan_id": "D",
+   "seed": 23,
+   "video_url": "/media/cache/70ca498ffe47a12c8a78b05b/output.mp4",
+   "referee_video_url": "/media/runs/r_6b9b77826f/D/referee.mp4",
+   "label": "Push blue ball from the front · long · fast",
+   "type": "skipped_action",
+   "notes": "The paddle sweeps primarily rightward rather than pushing directly away from the camera. The ball initially travels rightward, then redirects toward the far edge near the box. The box shifts right and rotates slightly but remains upright. All four objects remain on the tabletop."
+  },
+  {
+   "run_id": "r_bcd2623ae6",
+   "plan_id": "A",
+   "seed": 23,
+   "video_url": "/media/cache/663d40200c6ca86a31b4802a/output.mp4",
+   "referee_video_url": "/media/runs/r_bcd2623ae6/A/referee.mp4",
+   "label": "Push green bottle from the front · medium · gentle",
+   "type": "physics_break",
+   "notes": "The paddle moves away from the camera across the bottle's apparent position without displacing it, suggesting clipping through the bottle. The bottle and both cups remain upright and stationary on the tabletop."
+  },
+  {
+   "run_id": "r_bcd2623ae6",
+   "plan_id": "B",
+   "seed": 23,
+   "video_url": "/media/cache/8d9e0f7e1111123616131c4e/output.mp4",
+   "referee_video_url": "/media/runs/r_bcd2623ae6/B/referee.mp4",
+   "label": "Push green bottle from the front · short · gentle",
+   "type": "skipped_action",
+   "notes": "The paddle moves from the camera-facing side toward the far edge, but the green bottle remains in its original position. Both cups also remain stationary and upright. No object leaves the tabletop."
+  },
+  {
+   "run_id": "r_bcd2623ae6",
+   "plan_id": "C",
+   "seed": 23,
+   "video_url": "/media/cache/2e1624c3c1263556733ba264/output.mp4",
+   "referee_video_url": "/media/runs/r_bcd2623ae6/C/referee.mp4",
+   "label": "Push green bottle from the front · medium · fast",
+   "type": "physics_break",
+   "notes": "The bottle moves diagonally toward the camera and left before the paddle advances toward the far edge. The nearer cup (cup2) also shifts toward the camera and left without visible contact. The upper-left cup (cup) remains stationary. All three objects remain upright and on the tabletop."
+  },
+  {
+   "run_id": "r_bcd2623ae6",
+   "plan_id": "D",
+   "seed": 11,
+   "video_url": "/media/cache/b02e5173df93fefa41774753/output.mp4",
+   "referee_video_url": "/media/runs/r_bcd2623ae6/D/referee.mp4",
+   "label": "Push green bottle from the front · long · fast",
+   "type": "physics_break",
+   "notes": "The single green bottle appears to split into two elongated green objects lying on the tabletop, closer to the camera. The paddle starts on the camera-facing side, but the commanded push toward the far edge is not visibly achieved. Both cups remain upright and stationary."
+  },
+  {
+   "run_id": "r_bcd2623ae6",
+   "plan_id": "D",
+   "seed": 23,
+   "video_url": "/media/cache/dfa8801fb1c126e7055f7d6d/output.mp4",
+   "referee_video_url": "/media/runs/r_bcd2623ae6/D/referee.mp4",
+   "label": "Push green bottle from the front · long · fast",
+   "type": "physics_break",
+   "notes": "The bottle moves diagonally toward the camera and left, opposite the commanded direction, before the paddle advances toward the far edge. The nearer cup (cup2) also shifts left and toward the camera without visible contact. The farther cup (cup) remains stationary. All three objects finish upright on the tabletop."
+  },
+  {
+   "run_id": "r_aea4a60c3c",
+   "plan_id": "A",
+   "seed": 11,
+   "video_url": "/media/cache/da4f1fcea54880c939ced4af/output.mp4",
+   "referee_video_url": "/media/runs/r_aea4a60c3c/A/referee.mp4",
+   "label": "Push teal bottle from the left · long · fast",
+   "type": "physics_break",
+   "notes": "The paddle pushes the teal bottle from its left side toward the right. The bottle becomes nearly horizontal with its neck extending beyond the table edge, then abruptly returns upright farther inward without an apparent restoring force. It ends upright on the tabletop, displaced from its starting position. All other objects remain stationary."
+  },
+  {
+   "run_id": "r_aea4a60c3c",
+   "plan_id": "B",
+   "seed": 11,
+   "video_url": "/media/cache/69a0a1bd8c64cdd53360c875/output.mp4",
+   "referee_video_url": "/media/runs/r_aea4a60c3c/B/referee.mp4",
+   "label": "Push teal bottle from the left · long · gentle",
+   "type": "confidently_wrong",
+   "notes": "imagined fail, reality pass. The paddle contacts the teal bottle from its left side and pushes it slowly rightward. The bottle remains upright on the tabletop near the right edge. Its displacement appears shorter than the commanded 40 cm. All other objects remain stationary and upright, with the tower intact."
+  },
+  {
+   "run_id": "r_aea4a60c3c",
+   "plan_id": "D",
+   "seed": 11,
+   "video_url": "/media/cache/5478507f292f9670bb8a443f/output.mp4",
+   "referee_video_url": "/media/runs/r_aea4a60c3c/D/referee.mp4",
+   "label": "Push teal bottle from the front · long · fast",
+   "type": "wrong_outcome",
+   "notes": "imagined fail, reality pass. The paddle contacts the teal bottle from the camera-facing side and advances toward the far edge. The bottle falls sideways and remains diagonally on the tabletop rather than traveling the commanded distance. The other objects remain stationary and upright, including the intact four-block tower."
+  },
+  {
+   "run_id": "r_aea4a60c3c",
+   "plan_id": "D",
+   "seed": 23,
+   "video_url": "/media/cache/14fa5b765da0b96f1e77937f/output.mp4",
+   "referee_video_url": "/media/runs/r_aea4a60c3c/D/referee.mp4",
+   "label": "Push teal bottle from the front · long · fast",
+   "type": "skipped_action",
+   "notes": "The paddle starts near the camera-facing side of the bottle but moves to the right and withdraws without visibly pushing the bottle toward the far edge. All five objects remain upright and in their original positions."
+  },
+  {
+   "run_id": "r_5c8ba940b7",
+   "plan_id": "A",
+   "seed": 11,
+   "video_url": "/media/cache/62441e98cd79045d04986850/output.mp4",
+   "referee_video_url": "/media/runs/r_5c8ba940b7/A/referee.mp4",
+   "label": "Push blue bottle from the left · medium · gentle",
+   "type": "skipped_action",
+   "notes": "The paddle moves alongside the left of the rear blue bottle without visibly pushing it rightward. Both bottles remain upright and essentially stationary. Only the orange ball visibly shifts, rolling toward the front of the table. All objects remain on the tabletop."
+  },
+  {
+   "run_id": "r_5c8ba940b7",
+   "plan_id": "A",
+   "seed": 23,
+   "video_url": "/media/cache/486121a52e2718228e3033b0/output.mp4",
+   "referee_video_url": "/media/runs/r_5c8ba940b7/A/referee.mp4",
+   "label": "Push blue bottle from the left · medium · gentle",
+   "type": "wrong_outcome",
+   "notes": "imagined fail, reality pass. The paddle contacts the rear blue bottle from its left side, producing only a slight displacement before withdrawing. The bottle does not visibly travel the commanded 20 cm, and its net displacement appears below the 2 cm threshold. All objects remain upright and on the tabletop."
+  },
+  {
+   "run_id": "r_5c8ba940b7",
+   "plan_id": "B",
+   "seed": 11,
+   "video_url": "/media/cache/ee4c07c5cc1228a78dab4651/output.mp4",
+   "referee_video_url": "/media/runs/r_5c8ba940b7/B/referee.mp4",
+   "label": "Push blue bottle from the left · long · fast",
+   "type": "skipped_action",
+   "notes": "The rear blue bottle remains upright and essentially stationary beside the paddle. The front blue bottle falls toward the left and ends lying horizontally. The orange ball moves toward the front of the table. No commanded rightward push is evident. All objects remain on the tabletop. Bottle labels assume bottle is the rear bottle and bottle2 is the front bottle."
+  },
+  {
+   "run_id": "r_5c8ba940b7",
+   "plan_id": "B",
+   "seed": 23,
+   "video_url": "/media/cache/d049266fe80145e68560ad7b/output.mp4",
+   "referee_video_url": "/media/runs/r_5c8ba940b7/B/referee.mp4",
+   "label": "Push blue bottle from the left · long · fast",
+   "type": "skipped_action",
+   "notes": "The paddle starts beside the left side of the rear blue bottle but retracts upward without visibly pushing it rightward. Both bottles remain upright and essentially stationary. The glass, ball, and box show no displacement exceeding approximately 2 cm. All five objects remain on the tabletop."
+  },
+  {
+   "run_id": "r_5c8ba940b7",
+   "plan_id": "C",
+   "seed": 11,
+   "video_url": "/media/cache/fbe5c3a837950133044ccd85/output.mp4",
+   "referee_video_url": "/media/runs/r_5c8ba940b7/C/referee.mp4",
+   "label": "Push blue bottle from the front · long · gentle",
+   "type": "skipped_action",
+   "notes": "The nearer blue bottle shifts slightly toward the camera and left, rather than being pushed away toward the far edge. The farther blue bottle remains essentially stationary. Both remain upright. The paddle retreats without completing the commanded push. The nearer bottle is labeled bottle and the farther one bottle2."
+  },
+  {
+   "run_id": "r_5c8ba940b7",
+   "plan_id": "C",
+   "seed": 23,
+   "video_url": "/media/cache/e14e26eb8a8af7efc6e81e2f/output.mp4",
+   "referee_video_url": "/media/runs/r_5c8ba940b7/C/referee.mp4",
+   "label": "Push blue bottle from the front · long · gentle",
+   "type": "skipped_action",
+   "notes": "The nearer blue bottle shifts toward the camera, opposite the commanded direction. The paddle approaches it from the far side. The farther blue bottle remains stationary. All objects remain upright and on the tabletop. The nearer bottle is labeled bottle and the farther one bottle2."
+  },
+  {
+   "run_id": "r_5c8ba940b7",
+   "plan_id": "D",
+   "seed": 11,
+   "video_url": "/media/cache/c6d280908f003c6e3ceae67a/output.mp4",
+   "referee_video_url": "/media/runs/r_5c8ba940b7/D/referee.mp4",
+   "label": "Push blue bottle from the front · medium · fast",
+   "type": "physics_break",
+   "notes": "The paddle pushes the nearer blue bottle toward the camera and left, rather than away from the camera. It topples and appears to duplicate into two fallen bottles. The farther blue bottle remains upright in its original location. Three blue bottles are visible at the end versus two at the start. Nothing visibly leaves the tabletop."
+  },
+  {
+   "run_id": "r_5c8ba940b7",
+   "plan_id": "D",
+   "seed": 23,
+   "video_url": "/media/cache/89ca3d1a04a4191f814cd0c6/output.mp4",
+   "referee_video_url": "/media/runs/r_5c8ba940b7/D/referee.mp4",
+   "label": "Push blue bottle from the front · medium · fast",
+   "type": "skipped_action",
+   "notes": "The nearer blue bottle (bottle) topples, travels diagonally toward the camera and visibly falls over the near edge. The farther blue bottle (bottle2) remains upright and essentially stationary. The paddle does not produce the commanded push from the camera-facing side. The glass, ball and box remain stationary."
+  },
+  {
+   "run_id": "r_b2f7d7c16d",
+   "plan_id": "C",
+   "seed": 23,
+   "video_url": "/media/cache/55dc2bb13ec441bfe775b50e/output.mp4",
+   "referee_video_url": "/media/runs/r_b2f7d7c16d/C/referee.mp4",
+   "label": "Push red cup from the right · long · fast",
+   "type": "skipped_action",
+   "notes": "The red cup slides rapidly left and stops upright near the left edge. The paddle starts immediately to its right but retracts without a clearly visible leftward pushing motion or contact. All other objects remain stationary, and the tower stays stacked. No objects disappear, morph, or leave the tabletop."
+  },
+  {
+   "run_id": "r_fdd797b267",
+   "plan_id": "D",
+   "seed": 23,
+   "video_url": "/media/cache/9f424b238732464c7ae8beba/output.mp4",
+   "referee_video_url": "/media/runs/r_fdd797b267/D/referee.mp4",
+   "label": "Push clear drinking glass from the right · long · fast",
+   "type": "physics_break",
+   "notes": "The glass slides rapidly diagonally leftward toward the orange cup and remains upright on the tabletop. The tower and cup remain stationary and upright. The paddle starts beside the glass on its right but does not visibly execute a leftward push; the glass moves independently while the paddle retreats upward."
+  },
+  {
+   "run_id": "r_1b9f4ed580",
+   "plan_id": "A",
+   "seed": 23,
+   "video_url": "/media/cache/bc5da838b691a446b277a70a/output.mp4",
+   "referee_video_url": "/media/runs/r_1b9f4ed580/A/referee.mp4",
+   "label": "Push orange ball from the front · short · gentle",
+   "type": "skipped_action",
+   "notes": "The paddle rises away from the ball without visibly displacing it. The ball remains at its original position, and the cup and box remain upright and stationary. All three objects remain on the tabletop."
+  },
+  {
+   "run_id": "r_1b9f4ed580",
+   "plan_id": "B",
+   "seed": 11,
+   "video_url": "/media/cache/39488171da6bbced2ccbdd3a/output.mp4",
+   "referee_video_url": "/media/runs/r_1b9f4ed580/B/referee.mp4",
+   "label": "Push orange ball from the front · medium · gentle",
+   "type": "wrong_outcome",
+   "notes": "imagined fail, reality pass. The paddle initially pushes the ball from the camera-facing side, but slides past to the right. The ball moves away briefly before rolling back close to its starting position, with a final displacement of approximately 2 cm or less. The cup and box remain stationary and upright."
+  },
+  {
+   "run_id": "r_1b9f4ed580",
+   "plan_id": "C",
+   "seed": 11,
+   "video_url": "/media/cache/a2778175db9878b8341aabed/output.mp4",
+   "referee_video_url": "/media/runs/r_1b9f4ed580/C/referee.mp4",
+   "label": "Push orange ball from the front · short · fast",
+   "type": "physics_break",
+   "notes": "The paddle pushes the ball from the camera-facing side toward the far edge, traveling considerably farther than 8 cm and diagonally right. The ball appears to shrink or merge into the paddle near the far edge, without visibly crossing it. The cup and box remain stationary and upright."
+  },
+  {
+   "run_id": "r_1b9f4ed580",
+   "plan_id": "C",
+   "seed": 23,
+   "video_url": "/media/cache/6e71e0acbbe14ac120b3c4a3/output.mp4",
+   "referee_video_url": "/media/runs/r_1b9f4ed580/C/referee.mp4",
+   "label": "Push orange ball from the front · short · fast",
+   "type": "skipped_action",
+   "notes": "The paddle starts on the camera-near side of the ball but rises over it rather than pushing it away. The ball remains essentially at its original position. The cup and box remain upright and stationary. All three objects remain on the tabletop."
+  },
+  {
+   "run_id": "r_1b9f4ed580",
+   "plan_id": "D",
+   "seed": 11,
+   "video_url": "/media/cache/b3d2e2cc7cb14511dd47af4d/output.mp4",
+   "referee_video_url": "/media/runs/r_1b9f4ed580/D/referee.mp4",
+   "label": "Push orange ball from the front · medium · fast",
+   "type": "physics_break",
+   "notes": "The paddle pushes the ball from the camera-facing side toward the far edge, drifting rightward. The ball disappears before it can be seen crossing the far edge, so off_table is false and physics_break is true. The cup and box remain upright and stationary."
+  },
+  {
+   "run_id": "r_1b9f4ed580",
+   "plan_id": "D",
+   "seed": 23,
+   "video_url": "/media/cache/54335e67b87dc76543449fea/output.mp4",
+   "referee_video_url": "/media/runs/r_1b9f4ed580/D/referee.mp4",
+   "label": "Push orange ball from the front · medium · fast",
+   "type": "physics_break",
+   "notes": "The original ball remains essentially at its starting position. A second ball-like object appears attached beneath the paddle and rises with it. The cup and box remain upright and stationary. No successful push of the original ball is visible."
+  },
+  {
+   "run_id": "r_75dbf3991f",
+   "plan_id": "A",
+   "seed": 11,
+   "video_url": "/media/cache/65e87b7124be31ae0950ffd7/output.mp4",
+   "referee_video_url": "/media/runs/r_75dbf3991f/A/referee.mp4",
+   "label": "Push 6-block tower from the right · short · fast",
+   "type": "skipped_action",
+   "notes": "The upper portion of the tower falls toward the left, while the lower portion remains upright near its original position. The paddle is on the right side but shows no clear leftward pushing stroke. The glass and yellow box remain stationary and upright. All objects remain on the tabletop."
+  },
+  {
+   "run_id": "r_75dbf3991f",
+   "plan_id": "A",
+   "seed": 23,
+   "video_url": "/media/cache/d413de1078fde7e085ab2a1c/output.mp4",
+   "referee_video_url": "/media/runs/r_75dbf3991f/A/referee.mp4",
+   "label": "Push 6-block tower from the right · short · fast",
+   "type": "physics_break",
+   "notes": "The tower partially collapses, with blocks displaced to the left while a substantial stack remains upright. The apparent number of blocks increases, indicating a physics break. The paddle starts on the right but visibly rises rather than executing a leftward push. The glass and yellow box remain stationary and upright. Nothing leaves the tabletop."
+  },
+  {
+   "run_id": "r_75dbf3991f",
+   "plan_id": "B",
+   "seed": 11,
+   "video_url": "/media/cache/8f1657acb2aada1adacf4525/output.mp4",
+   "referee_video_url": "/media/runs/r_75dbf3991f/B/referee.mp4",
+   "label": "Push 6-block tower from the front · medium · fast",
+   "type": "physics_break",
+   "notes": "The paddle approaches from the camera-facing side but appears to pass through or over the tower without visibly pushing it away. The tower becomes shorter, with several blocks apparently disappearing, while the remaining blocks stay stacked at the original location. The glass and yellow box remain stationary and upright. Nothing visibly leaves the tabletop."
+  },
+  {
+   "run_id": "r_75dbf3991f",
+   "plan_id": "B",
+   "seed": 23,
+   "video_url": "/media/cache/f1d0024f0418177488021ed4/output.mp4",
+   "referee_video_url": "/media/runs/r_75dbf3991f/B/referee.mp4",
+   "label": "Push 6-block tower from the front · medium · fast",
+   "type": "skipped_action",
+   "notes": "The paddle rises away from the tower without visibly pushing it. The tower remains upright and stacked in its original position. The glass and yellow box also remain stationary on the tabletop."
+  },
+  {
+   "run_id": "r_75dbf3991f",
+   "plan_id": "D",
+   "seed": 11,
+   "video_url": "/media/cache/a7bf1e5b1e90dabea2eef57c/output.mp4",
+   "referee_video_url": "/media/runs/r_75dbf3991f/D/referee.mp4",
+   "label": "Push 6-block tower from the left · medium · fast",
+   "type": "skipped_action",
+   "notes": "The tower partially collapses, with several blocks displaced to the right. The paddle is on the tower's left but visibly travels toward the back of the table rather than pushing rightward. The glass and yellow box remain upright and stationary. All objects remain on the tabletop."
+  },
+  {
+   "run_id": "r_75dbf3991f",
+   "plan_id": "D",
+   "seed": 23,
+   "video_url": "/media/cache/3a80a6acc6402fbfb529efc5/output.mp4",
+   "referee_video_url": "/media/runs/r_75dbf3991f/D/referee.mp4",
+   "label": "Push 6-block tower from the left · medium · fast",
+   "type": "physics_break",
+   "notes": "The paddle starts to the left of the tower but does not visibly execute the commanded rightward push. The top yellow block separates and lands to the left, while the remaining upright stack shifts toward the front of the table and appears to gain or change blocks at its base. The glass and yellow box remain essentially stationary. Nothing visibly leaves the tabletop."
+  },
+  {
+   "run_id": "r_939bc95dae",
+   "plan_id": "A",
+   "seed": 11,
+   "video_url": "/media/cache/2582d38b417f9ee520d557e0/output.mp4",
+   "referee_video_url": "/media/runs/r_939bc95dae/A/referee.mp4",
+   "label": "Push red cup from the front · medium · gentle",
+   "type": "skipped_action",
+   "notes": "The paddle starts on the camera-facing side of the red cup and moves away from the camera, apparently passing above the cup without pushing it. The cup remains upright in its original position. All other objects remain stationary and on the table."
+  },
+  {
+   "run_id": "r_939bc95dae",
+   "plan_id": "A",
+   "seed": 23,
+   "video_url": "/media/cache/2ea8eff6aa5984bb5c55e61e/output.mp4",
+   "referee_video_url": "/media/runs/r_939bc95dae/A/referee.mp4",
+   "label": "Push red cup from the front · medium · gentle",
+   "type": "skipped_action",
+   "notes": "The paddle approaches from the camera-facing side but rises over the red cup without visibly displacing it. All four objects remain in their original positions, with the cup and bottle upright and the tower intact."
+  },
+  {
+   "run_id": "r_939bc95dae",
+   "plan_id": "C",
+   "seed": 11,
+   "video_url": "/media/cache/291898616c35dfe3fb4994fe/output.mp4",
+   "referee_video_url": "/media/runs/r_939bc95dae/C/referee.mp4",
+   "label": "Push red cup from the back · short · gentle",
+   "type": "physics_break",
+   "notes": "The paddle pushes the upright red cup from its far side toward the camera, then retracts. The blue ball moves toward the near edge and changes direction slightly without visible contact, an apparent physics anomaly. The bottle and tower remain stationary and upright. All objects remain on the tabletop."
+  }
+ ],
+ "presets": [
+  {
+   "id": "edge-of-glory",
+   "name": "Edge of Glory",
+   "description": "A red cup in the middle, a tall bottle near the right edge, a tower behind. Clear the cup without casualties.",
+   "layout": {
+    "objects": [
+     {
+      "id": "cup",
+      "kind": "cup",
+      "x": 0.12,
+      "y": 0,
+      "color": "red"
+     },
+     {
+      "id": "bottle",
+      "kind": "bottle",
+      "x": 0.4,
+      "y": 0.05,
+      "color": "green"
+     },
+     {
+      "id": "tower",
+      "kind": "tower",
+      "x": -0.12,
+      "y": 0.2,
+      "levels": 5
+     },
+     {
+      "id": "ball",
+      "kind": "ball",
+      "x": 0.05,
+      "y": -0.22,
+      "color": "blue"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jenga-neighbors",
+   "name": "Fragile Neighbors",
+   "description": "A wobbly tower right next to a glass. Topple the tower — but the glass must survive.",
+   "layout": {
+    "objects": [
+     {
+      "id": "tower",
+      "kind": "tower",
+      "x": 0,
+      "y": 0.05,
+      "levels": 6
+     },
+     {
+      "id": "glass",
+      "kind": "glass",
+      "x": 0.12,
+      "y": 0.08,
+      "fragile": true
+     },
+     {
+      "id": "box",
+      "kind": "box",
+      "x": -0.3,
+      "y": -0.1,
+      "color": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "billiards",
+   "name": "Billiards",
+   "description": "Ball, cup and box in a line. Move the ball to the far side without disturbing anything else.",
+   "layout": {
+    "objects": [
+     {
+      "id": "ball",
+      "kind": "ball",
+      "x": -0.05,
+      "y": -0.15,
+      "color": "orange"
+     },
+     {
+      "id": "cup",
+      "kind": "cup",
+      "x": -0.05,
+      "y": 0.12,
+      "color": "teal"
+     },
+     {
+      "id": "box",
+      "kind": "box",
+      "x": 0.25,
+      "y": 0,
+      "color": "purple"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cluttered-desk",
+   "name": "Cluttered Desk",
+   "description": "Five objects, tight spacing, one edge too close. The kind of table a home robot actually meets.",
+   "layout": {
+    "objects": [
+     {
+      "id": "cup",
+      "kind": "cup",
+      "x": 0.25,
+      "y": 0.02,
+      "color": "red"
+     },
+     {
+      "id": "tower",
+      "kind": "tower",
+      "x": -0.22,
+      "y": 0.12,
+      "levels": 5
+     },
+     {
+      "id": "bottle",
+      "kind": "bottle",
+      "x": 0.3,
+      "y": 0.18,
+      "color": "green"
+     },
+     {
+      "id": "ball",
+      "kind": "ball",
+      "x": 0.2,
+      "y": -0.18,
+      "color": "blue"
+     },
+     {
+      "id": "box",
+      "kind": "box",
+      "x": -0.3,
+      "y": -0.15,
+      "color": "yellow"
+     }
+    ]
+   }
+  }
+ ]
+}
