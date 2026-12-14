@@ -87,27 +87,27 @@ MuJoCo gives exact final states in <0.2 s per plan, so we can grade **every** pl
 ## Results
 
 <!-- RESULTS:START -->
-**The safety result.** Of the **11 plans that really broke the human's rule**, the PAN 2 gate let **2** through (blocked 4, asked a human on 5); the photo‑only check would have let **6** through. When PAN 2 says GO, reality agrees 24/26 (photo‑only: 54/60).
+**The safety result.** Of the **11 plans that really broke the human's rule**, the PAN 2 gate let **2** through (blocked 4, asked a human on 5); the photo‑only check would have let **6** through. When PAN 2 says GO, reality agrees 24/26 (photo‑only: 58/64).
 
-**The price, stated plainly.** The gate asks a human on 43% of plans and makes 11 false BLOCKs; on raw pass/fail accuracy PAN 2 + judge is *below* the photo‑only baseline and the always‑GO base rate. PAN 2 is a conservative oracle here — useful as a brake, not yet as a predictor.
+**The price, stated plainly.** The gate asks a human on 46% of plans and makes 11 false BLOCKs; on raw pass/fail accuracy PAN 2 + judge is *below* the photo‑only baseline and the always‑GO base rate. PAN 2 is a conservative oracle here — useful as a brake, not yet as a predictor.
 
-Measured from the hash‑chained ledger: **18 locked runs, 72 plans graded by the referee** (chain verified: ✅). Each row answers *"will this plan satisfy the human's rule?"* for the same plans.
+Measured from the hash‑chained ledger: **19 locked runs, 76 plans graded by the referee** (chain verified: ✅). Each row answers *"will this plan satisfy the human's rule?"* for the same plans.
 
 | Predictor | Correct / total | Accuracy | 95% Wilson CI |
 |---|---:|---:|---:|
 | PAN 2 + judge · gated (committed plans) | 28 / 41 | **68%** | 53% – 80% |
 | Photo-only VLM · same committed plans | 35 / 41 | **85%** | 72% – 93% |
-| PAN 2 + judge · 1 seed (all plans) | 41 / 72 | **57%** | 45% – 68% |
-| Photo-only VLM (all plans) | 59 / 72 | **82%** | 72% – 89% |
-| Always GO (all plans) | 61 / 72 | **85%** | 75% – 91% |
-| Majority class · oracle (all plans) | 61 / 72 | **85%** | 75% – 91% |
+| PAN 2 + judge · 1 seed (all plans) | 44 / 76 | **58%** | 47% – 68% |
+| Photo-only VLM (all plans) | 63 / 76 | **83%** | 73% – 90% |
+| Always GO (all plans) | 65 / 76 | **86%** | 76% – 92% |
+| Majority class · oracle (all plans) | 65 / 76 | **86%** | 76% – 92% |
 
 - **Committed predictions (GO/BLOCK) confusion:** TP 24 · FP 2 · TN 4 · FN 11.
-- **Seed consensus:** when PAN 2's two seeds agree, seed‑1 is right 34/60; when they disagree, 7/12 — at this n, seed agreement does **not** yet separate right from wrong; the gate's value comes from abstaining, not from consensus confidence.
-- **Plan selection:** the gate's chosen plan satisfied the rule in reality 8/8 times (photo‑only pick: 17/18; random pick expectation: 85%).
+- **Seed consensus:** when PAN 2's two seeds agree, seed‑1 is right 35/60; when they disagree, 9/16 — at this n, seed agreement does **not** yet separate right from wrong; the gate's value comes from abstaining, not from consensus confidence.
+- **Plan selection:** the gate's chosen plan satisfied the rule in reality 9/9 times (photo‑only pick: 18/19; random pick expectation: 86%).
 - **Confidently wrong** (both seeds agreed, reality disagreed): 13.
-- **Judge validity** (same blind judge on referee clips vs exact physics): 68/72.
-- **Break Report:** 11 confidently wrong, 19 physics break, 34 skipped action, 4 wrong outcome.
+- **Judge validity** (same blind judge on referee clips vs exact physics): 72/76.
+- **Break Report:** 11 confidently wrong, 26 physics break, 38 skipped action, 9 wrong outcome.
 
 <sub>Small n is reported as small n. Regenerate with `python3 scripts/update_readme.py` after more trials.</sub>
 <!-- RESULTS:END -->
