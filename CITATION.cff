@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use Measure Twice in research, please cite it."
+title: "Measure Twice: hash-locked rehearsal and physics-graded evaluation for the PAN 2 world model"
+authors:
+  - family-names: Narasingamoorthy
+    given-names: V.
+    alias: vnmoorthy
+repository-code: "https://github.com/vnmoorthy/measure-twice"
+url: "https://vnmoorthy.github.io/measure-twice/"
+license: Apache-2.0
+version: 1.0.0
+date-released: 2026-12-13
+keywords: [world models, PAN 2, FastPAN2, robotics, evaluation, MuJoCo, embodied AI]

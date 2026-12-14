@@ -1,20 +1,21 @@
 <div align="center">
 
-<img src="docs/hero.png" alt="Measure Twice — Simulate twice. Act once." width="100%"/>
+<img src="docs/brand/banner.png" alt="Measure Twice — a robot that imagines every move in PAN 2, hash-locks its predictions, and lets physics grade its imagination" width="100%"/>
 
-# Measure Twice
+<br/>
 
-### Simulate twice. Act once.
+[![Live demo](https://img.shields.io/badge/▶_live_demo-GitHub_Pages-FF5A1F?style=for-the-badge&labelColor=0b0d10)](https://vnmoorthy.github.io/measure-twice/)
+[![Deck](https://img.shields.io/badge/◆_10--slide_deck-motion_HTML-5CE1FF?style=for-the-badge&labelColor=0b0d10)](https://vnmoorthy.github.io/measure-twice/deck/)
+[![PAN 2](https://img.shields.io/badge/world_model-PAN_2_·_FastPAN2-eaf6ff?style=for-the-badge&labelColor=0b0d10)](https://ifm.ai/pan/)
+[![License](https://img.shields.io/badge/license-Apache_2.0-22C55E?style=for-the-badge&labelColor=0b0d10)](LICENSE)
 
-**A robot that rehearses every move in IFM's PAN 2 world model, hash‑locks its predictions before acting, and lets physics grade its imagination — misses included.**
+### Before a robot does something it can't undo, it should ask: *what happens if I do this?*
+**Measure Twice asks IFM's PAN 2 world model — then checks whether PAN 2 was right.**
 
-[![Live demo](https://img.shields.io/badge/live_demo-GitHub_Pages-FF5A1F?style=for-the-badge)](https://vnmoorthy.github.io/measure-twice/)
-[![PAN 2](https://img.shields.io/badge/world_model-PAN_2_·_FastPAN2-111?style=for-the-badge)](https://ifm.ai/pan/)
-[![License](https://img.shields.io/badge/license-Apache_2.0-22C55E?style=for-the-badge)](LICENSE)
+| 🔮 **8** imagined futures per decision | 🔒 **100%** of predictions hash‑locked before acting | 🛡️ **2 / 11** real failures let through *(photo‑only: 6 / 11)* | ⚖️ **98%** judge agreement with exact physics |
+|:---:|:---:|:---:|:---:|
 
-`FastPAN2 × 8 futures` · `Claude Opus 5.5 conceptual reasoner` · `GPT‑6.3‑astra blind judge` · `sha256 prediction ledger` · `MuJoCo referee` · `Blender twin`
-
-[**Live demo**](https://vnmoorthy.github.io/measure-twice/) · [**How it works**](#how-it-works) · [**Results**](#results) · [**Where PAN 2 breaks**](#where-pan-2-breaks) · [**Quickstart**](#quickstart) · [**Deck**](deck/)
+[**Live demo**](https://vnmoorthy.github.io/measure-twice/) · [**How it works**](#how-it-works) · [**Results**](#results) · [**Where PAN 2 breaks**](#where-pan-2-breaks) · [**Quickstart**](#quickstart) · [**Deck**](https://vnmoorthy.github.io/measure-twice/deck/) · [**Storyboard**](deck/STORYBOARD.md)
 
 </div>
 
@@ -215,6 +216,22 @@ docs/            architecture, API contract, media
 - Closed‑loop replanning: feed `last_frame.png` back as the next first frame.
 - Reactor real‑time serving for interactive "scrub the future" previews.
 - Publish the Break Report as an open PAN 2 evaluation set.
+
+## FAQ
+
+**Is the referee "reality"?** No — it's a calibrated instrument (MuJoCo rigid-body physics with exact state). It lets us grade *every* plan, including the ones we refused, hundreds of times. Real-world trials run through the webcam mode with a human actuator; disagreements between PAN 2, the referee and real life are the interesting data.
+
+**Doesn't the caption just tell PAN 2 what happens?** No. Captions describe only the action; a linter rejects outcome words across every field, and every caption is validated against PAN 2's schema.
+
+**Why two seeds?** Cheap uncertainty: if two imagined futures disagree, the gate abstains (ASK) instead of guessing.
+
+**Can I run it without API keys?** Yes — `pnpm dev:demo` (or the [live demo](https://vnmoorthy.github.io/measure-twice/)) replays real recorded runs through the full UI.
+
+**Why is PAN 2 below the photo-only baseline on raw accuracy?** Because its futures are systematically gentler than the rigid-body referee (see *Where PAN 2 breaks*). We report it instead of hiding it — that's the point of hash-locking predictions.
+
+## Contributing
+
+PRs welcome — read [CONTRIBUTING.md](CONTRIBUTING.md). Found a case where PAN 2's imagination diverges from physics? Open a [**break report**](https://github.com/vnmoorthy/measure-twice/issues/new?template=break_report.md). If this project made you think about world models differently, **⭐ star the repo** — it helps others find it.
 
 ## Acknowledgements
 

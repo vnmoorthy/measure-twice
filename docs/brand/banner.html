@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1600px;height:760px;overflow:hidden;background:#02040a;font-family:-apple-system,"SF Pro Display",Inter,Helvetica,Arial,sans-serif;color:#eaf6ff}
+  .bg{position:absolute;inset:0;background:url(bg.jpg) 62% 55%/cover no-repeat;filter:saturate(1.15) contrast(1.05)}
+  .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,4,10,.96) 0%,rgba(2,4,10,.82) 30%,rgba(2,4,10,.25) 58%,rgba(2,4,10,.1) 100%),linear-gradient(0deg,rgba(2,4,10,.85),transparent 35%)}
+  .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+  .frame{position:absolute;inset:26px;border:1px solid rgba(92,225,255,.18)}
+  .c{position:absolute;width:34px;height:34px;border-color:#5CE1FF;border-style:solid;filter:drop-shadow(0 0 6px rgba(92,225,255,.8))}
+  .tl{left:18px;top:18px;border-width:2px 0 0 2px}.tr{right:18px;top:18px;border-width:2px 2px 0 0}
+  .bl{left:18px;bottom:18px;border-width:0 0 2px 2px}.br{right:18px;bottom:18px;border-width:0 2px 2px 0}
+  .ticks{position:absolute;left:26px;right:26px;top:26px;height:10px;background:repeating-linear-gradient(90deg,rgba(92,225,255,.45) 0 1px,transparent 1px 16px)}
+  .ticks.b{top:auto;bottom:26px}
+  .hud{position:absolute;font:600 12px "SF Mono",Menlo,monospace;letter-spacing:3px;color:rgba(92,225,255,.75)}
+  .wrap{position:absolute;left:84px;top:96px;width:760px}
+  .kicker{font:700 13px "SF Mono",Menlo,monospace;letter-spacing:6px;color:#FF5A1F;text-shadow:0 0 14px rgba(255,90,31,.7)}
+  h1{margin-top:20px;font-size:104px;line-height:.92;font-weight:900;letter-spacing:-4px;text-transform:uppercase;background:linear-gradient(180deg,#ffffff,#bfe9ff 70%,#7fd3f5);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(92,225,255,.35))}
+  h1 span{background:linear-gradient(180deg,#ffb38f,#FF5A1F);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,90,31,.6))}
+  .tag{margin-top:26px;font-size:24px;line-height:1.45;color:#b8c7d6;max-width:640px}
+  .tag b{color:#fff;font-weight:700}
+  .row{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+  .chip{font:700 13px "SF Mono",Menlo,monospace;letter-spacing:1.5px;padding:9px 14px;border:1px solid rgba(92,225,255,.35);background:rgba(4,12,22,.6);color:#d7f4ff;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+  .chip.o{border-color:rgba(255,90,31,.55);color:#ffd2bf}
+  .legend{position:absolute;right:84px;bottom:70px;display:flex;gap:26px;font:700 12px "SF Mono",Menlo,monospace;letter-spacing:3px}
+  .legend i{display:inline-block;width:22px;height:3px;margin-right:10px;vertical-align:middle;box-shadow:0 0 10px currentColor}
+</style></head>
+<body>
+<div class="bg"></div><div class="shade"></div><div class="scan"></div>
+<div class="frame"></div><div class="ticks"></div><div class="ticks b"></div>
+<div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
+<div class="hud" style="left:84px;top:52px">PAN-2 // WORLD MODEL LINK ESTABLISHED</div>
+<div class="hud" style="right:84px;top:52px">SHA256 · LOCKED BEFORE ACT</div>
+<div class="wrap">
+  <div class="kicker">SIMULATE TWICE · ACT ONCE</div>
+  <h1>Measure<br><span>Twice</span></h1>
+  <div class="tag">A robot that <b>imagines every move</b> in IFM's PAN 2 world model, <b>hash‑locks its predictions</b>, then lets physics grade its imagination — misses included.</div>
+  <div class="row">
+    <div class="chip o">FASTPAN2 × 8 FUTURES</div><div class="chip">BLIND JUDGE</div><div class="chip">GO · BLOCK · ASK</div><div class="chip">MUJOCO REFEREE</div><div class="chip o">BLENDER TWIN</div>
+  </div>
+</div>
+<div class="legend"><span style="color:#FF5A1F"><i style="background:#FF5A1F"></i>IMAGINED FUTURES</span><span style="color:#5CE1FF"><i style="background:#5CE1FF"></i>MEASURED REALITY</span></div>
+</body></html>
