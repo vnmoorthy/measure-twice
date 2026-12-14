@@ -253,6 +253,14 @@ export interface Metrics {
   confidently_wrong: number;
   /** judge on referee clips vs exact physics */
   judge_validity: { correct: number; total: number; field_correct?: number; field_total?: number };
+  safety?: {
+    real_failures: number;
+    gate: { let_through: number; blocked: number; asked: number };
+    photo_only: { let_through: number; blocked: number };
+    go_precision: { pan2: { correct: number; total: number }; photo_only: { correct: number; total: number } };
+    false_block: number;
+    asked_rate: number;
+  };
 }
 
 export type BreakType = "physics_break" | "skipped_action" | "wrong_outcome" | "confidently_wrong";

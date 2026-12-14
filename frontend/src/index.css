@@ -1,20 +1,31 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   MEASURE TWICE · HUD design system
+   "mission control for a robot's imagination"
+   dream  = orange  (#FF5A1F)  — what PAN 2 imagines
+   real   = cyan    (#5CE1FF)  — what physics does
+   ========================================================================== */
+
 @theme {
-  --color-ink: #07080a;
-  --color-ink-2: #0b0c0f;
-  --color-panel: #0e1013;
-  --color-raised: #14171b;
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-line-strong: rgb(255 255 255 / 0.14);
-  --color-fg: #ececee;
-  --color-dim: #9a9ca3;
-  --color-faint: #5d6068;
+  --color-ink: #03050a;
+  --color-ink-2: #060912;
+  --color-panel: #070b14;
+  --color-raised: #0c1220;
+  --color-line: rgb(150 200 255 / 0.10);
+  --color-line-strong: rgb(150 200 255 / 0.20);
+  --color-fg: #e8eef7;
+  --color-dim: #a1acbd;
+  --color-faint: #7a8698;
   --color-accent: #ff5a1f;
   --color-accent-soft: #ff8a5c;
-  --color-go: #22c55e;
-  --color-block: #ef4444;
-  --color-ask: #f5a524;
+  --color-dream: #ff5a1f;
+  --color-dream-soft: #ffa077;
+  --color-real: #5ce1ff;
+  --color-real-soft: #a6efff;
+  --color-go: #3dff8f;
+  --color-block: #ff3d5a;
+  --color-ask: #ffb224;
 
   --font-sans: "Geist Variable", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -22,6 +33,7 @@
   --animate-shimmer: shimmer 1.8s linear infinite;
   --animate-scan: scan 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
   --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
+  --animate-blink: blink 1s steps(2, start) infinite;
 
   @keyframes shimmer {
     0% { transform: translateX(-100%); }
@@ -36,6 +48,9 @@
   @keyframes pulse-soft {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.45; }
+  }
+  @keyframes blink {
+    to { visibility: hidden; }
   }
 }
 
@@ -54,75 +69,151 @@
     font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
   }
-  /* faint lab-notebook grid */
-  body::before {
+  /* CRT scanlines + film grain — one fixed, non-interactive layer */
+  body::after {
     content: "";
     position: fixed;
     inset: 0;
     pointer-events: none;
-    z-index: 0;
-    background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.022) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.022) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 40%, transparent 100%);
-  }
-  /* film grain */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: -50%;
-    pointer-events: none;
     z-index: 100;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: 0.55;
+    background-image:
+      repeating-linear-gradient(to bottom, rgb(0 0 0 / 0) 0px, rgb(0 0 0 / 0) 2px, rgb(0 0 0 / 0.16) 3px),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
   ::selection {
-    background: rgb(255 90 31 / 0.35);
+    background: rgb(92 225 255 / 0.3);
   }
   *:focus-visible {
-    outline: 1.5px solid var(--color-accent);
+    outline: 1.5px solid var(--color-real);
     outline-offset: 2px;
-    border-radius: 6px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 4px rgb(92 225 255 / 0.15);
   }
   ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgb(255 255 255 / 0.08);
-    border-radius: 999px;
-    border: 3px solid transparent;
+    background: rgb(150 200 255 / 0.12);
+    border-radius: 0;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(92 225 255 / 0.3);
     background-clip: padding-box;
   }
   ::-webkit-scrollbar-track {
     background: transparent;
   }
+  select option {
+    background: #070b14;
+    color: var(--color-fg);
+  }
 }
 
 @layer components {
-  .glass {
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.015));
-    border: 1px solid var(--color-line);
+  /* ---------- HUD panel: glass + hairline + reticle corners ---------- */
+  .hud {
+    --hc: rgb(150 210 255 / 0.55); /* corner bracket colour */
+    --hl: 10px; /* corner bracket length */
+    position: relative;
+    border-radius: 3px;
+    border: 1px solid rgb(150 200 255 / 0.09);
+    background:
+      linear-gradient(var(--hc), var(--hc)) top left / var(--hl) 1px no-repeat,
+      linear-gradient(var(--hc), var(--hc)) top left / 1px var(--hl) no-repeat,
+      linear-gradient(var(--hc), var(--hc)) top right / var(--hl) 1px no-repeat,
+      linear-gradient(var(--hc), var(--hc)) top right / 1px var(--hl) no-repeat,
+      linear-gradient(var(--hc), var(--hc)) bottom left / var(--hl) 1px no-repeat,
+      linear-gradient(var(--hc), var(--hc)) bottom left / 1px var(--hl) no-repeat,
+      linear-gradient(var(--hc), var(--hc)) bottom right / var(--hl) 1px no-repeat,
+      linear-gradient(var(--hc), var(--hc)) bottom right / 1px var(--hl) no-repeat,
+      linear-gradient(180deg, rgb(20 34 58 / 0.55), rgb(6 10 20 / 0.72));
     box-shadow:
-      inset 0 1px 0 0 rgb(255 255 255 / 0.04),
-      0 1px 2px rgb(0 0 0 / 0.4),
-      0 12px 32px -12px rgb(0 0 0 / 0.6);
-    backdrop-filter: blur(12px);
+      inset 0 1px 0 0 rgb(170 220 255 / 0.05),
+      inset 0 0 40px -20px rgb(92 225 255 / 0.18),
+      0 18px 40px -18px rgb(0 0 0 / 0.8);
+    backdrop-filter: blur(14px) saturate(1.2);
   }
+  .hud-dream {
+    --hc: rgb(255 120 60 / 0.9);
+    border-color: rgb(255 90 31 / 0.22);
+    box-shadow:
+      inset 0 0 50px -24px rgb(255 90 31 / 0.35),
+      0 0 0 1px rgb(255 90 31 / 0.08),
+      0 18px 40px -18px rgb(0 0 0 / 0.8);
+  }
+  .hud-real {
+    --hc: rgb(92 225 255 / 0.9);
+    border-color: rgb(92 225 255 / 0.22);
+  }
+  .hud-flat {
+    backdrop-filter: none;
+  }
+
+  /* caliper ruler ticks along the top edge of a panel */
+  .ticks-top::before,
+  .ticks-bottom::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    height: 5px;
+    pointer-events: none;
+    z-index: 12;
+    background-image:
+      repeating-linear-gradient(90deg, rgb(150 210 255 / 0.32) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(90deg, rgb(150 210 255 / 0.16) 0 1px, transparent 1px 8px);
+    background-size: 100% 5px, 100% 3px;
+    background-repeat: no-repeat;
+    mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+  }
+  .ticks-top::before {
+    top: 0;
+  }
+  .ticks-bottom::after {
+    bottom: 0;
+    transform: scaleY(-1);
+  }
+  .ticks-left {
+    background-image:
+      repeating-linear-gradient(180deg, rgb(150 210 255 / 0.3) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(180deg, rgb(150 210 255 / 0.14) 0 1px, transparent 1px 8px);
+    background-size: 5px 100%, 3px 100%;
+    background-repeat: no-repeat;
+  }
+
   .hairline {
     border: 1px solid var(--color-line);
   }
   .kbd {
-    @apply inline-flex items-center justify-center rounded-[5px] border border-white/15 bg-white/5 px-1.5 font-mono text-[10px] leading-[16px] text-dim;
+    @apply inline-flex items-center justify-center rounded-[2px] border border-white/15 bg-white/5 px-1.5 font-mono text-[10px] leading-[16px] text-dim;
     min-width: 18px;
   }
   .label-xs {
-    @apply font-mono text-[10px] uppercase tracking-[0.14em] text-faint;
+    @apply font-mono text-[10px] uppercase text-faint;
+    letter-spacing: 0.2em;
   }
   .num {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
+  }
+  /* chromatic micro-glow on key readouts: orange/cyan fringes */
+  .chroma {
+    text-shadow:
+      -0.6px 0 0 rgb(255 90 31 / 0.65),
+      0.6px 0 0 rgb(92 225 255 / 0.65),
+      0 0 18px rgb(170 220 255 / 0.25);
+  }
+  .glow-dream {
+    color: var(--color-dream);
+    text-shadow: 0 0 14px rgb(255 90 31 / 0.55);
+  }
+  .glow-real {
+    color: var(--color-real);
+    text-shadow: 0 0 14px rgb(92 225 255 / 0.55);
   }
   .shimmer-sweep {
     position: absolute;
@@ -134,12 +225,88 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.10) 45%, rgb(255 138 92 / 0.16) 50%, rgb(255 255 255 / 0.10) 55%, transparent 80%);
+    background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.06) 45%, rgb(92 225 255 / 0.12) 50%, rgb(255 255 255 / 0.06) 55%, transparent 80%);
     animation: var(--animate-shimmer);
   }
-  .json-key { color: #9ecbff; }
-  .json-str { color: #c3e88d; }
-  .json-num { color: #f78c6c; }
+  .shimmer-sweep.dream::after {
+    background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.06) 45%, rgb(255 138 92 / 0.18) 50%, rgb(255 255 255 / 0.06) 55%, transparent 80%);
+  }
+
+  /* ---------- holographic "imagining" layers ---------- */
+  .holo-grid {
+    position: absolute;
+    inset: -40% -10% 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgb(255 120 60 / 0.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 120 60 / 0.35) 1px, transparent 1px);
+    background-size: 28px 28px;
+    transform: perspective(260px) rotateX(58deg);
+    transform-origin: 50% 100%;
+    mask-image: linear-gradient(to top, black 10%, transparent 75%);
+    animation: holo-grid 1.6s linear infinite;
+  }
+  @keyframes holo-grid {
+    from { background-position: 0 0; }
+    to { background-position: 0 28px; }
+  }
+  .holo-noise {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.22;
+    mix-blend-mode: screen;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 0.55  0 0 0 0 0.3  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    animation: holo-noise 0.5s steps(4) infinite;
+  }
+  @keyframes holo-noise {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-8px, 4px); }
+    50% { transform: translate(5px, -6px); }
+    75% { transform: translate(-3px, 7px); }
+    100% { transform: translate(0, 0); }
+  }
+  .holo-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgb(255 140 90 / 0.07) 0 1px, transparent 1px 4px);
+    animation: holo-lines 6s linear infinite;
+  }
+  @keyframes holo-lines {
+    from { background-position: 0 0; }
+    to { background-position: 0 120px; }
+  }
+  .holo-sweep {
+    position: absolute;
+    inset-inline: 0;
+    height: 38%;
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent, rgb(255 90 31 / 0.18) 70%, rgb(255 180 140 / 0.65) 99%, transparent 100%);
+    animation: var(--animate-scan);
+  }
+  .holo-sweep.real {
+    background: linear-gradient(to bottom, transparent, rgb(92 225 255 / 0.16) 70%, rgb(200 245 255 / 0.65) 99%, transparent 100%);
+  }
+
+  .json-key { color: #8fdcff; }
+  .json-str { color: #c3f08d; }
+  .json-num { color: #ffa077; }
   .json-bool { color: #ff5a1f; }
-  .json-punc { color: #5d6068; }
+  .json-punc { color: #6f7b8e; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .holo-noise,
+  .holo-sweep,
+  .holo-grid {
+    animation: none !important;
+  }
 }

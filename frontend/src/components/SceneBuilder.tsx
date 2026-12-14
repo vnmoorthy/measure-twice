@@ -39,7 +39,15 @@ function ObjGlyph({ o, selected }: { o: SceneObject; selected: boolean }) {
   const cy = toY(o.y);
   const r = RADIUS[o.kind] * S;
   const fill = OBJ_COLORS[o.color] ?? "#888";
-  const ring = selected ? <circle cx={cx_} cy={cy} r={r + 7} fill="none" stroke="#FF5A1F" strokeWidth={1.5} strokeDasharray="3 3" /> : null;
+  const ring = selected ? (
+    <g>
+      <circle cx={cx_} cy={cy} r={r + 7} fill="none" stroke="#5CE1FF" strokeWidth={1.5} strokeDasharray="3 3" />
+      <path d={`M${cx_ - r - 14} ${cy}h8M${cx_ + r + 6} ${cy}h8M${cx_} ${cy - r - 14}v8M${cx_} ${cy + r + 6}v8`} stroke="#5CE1FF" strokeWidth={1.2} />
+      <text x={cx_ + r + 10} y={cy - r - 6} className="fill-real font-mono" fontSize={8}>
+        {o.x.toFixed(2)}, {o.y.toFixed(2)} m
+      </text>
+    </g>
+  ) : null;
   const shadow = <ellipse cx={cx_ + 3} cy={cy + 4} rx={r * 1.05} ry={r * 0.95} fill="black" opacity={0.35} />;
   let body;
   switch (o.kind) {
@@ -204,7 +212,7 @@ export function SceneBuilder({
     <div className="flex flex-col gap-2.5 p-3">
       <div className="flex items-center gap-2">
         <select
-          className="h-8 min-w-0 flex-1 rounded-lg border border-white/10 bg-black/40 px-2 text-[12px] text-fg outline-none focus:border-accent/60"
+          className="h-8 min-w-0 flex-1 rounded-[2px] border border-[rgba(150,200,255,0.16)] bg-black/50 px-2 font-mono text-[11px] uppercase tracking-[0.08em] text-fg outline-none focus:border-real/60"
           value=""
           onChange={(e) => {
             const p = presets?.find((x) => x.id === e.target.value);
@@ -230,7 +238,7 @@ export function SceneBuilder({
         </Button>
       </div>
 
-      <div className="relative overflow-hidden rounded-xl border border-white/8 bg-[#0a0b0d]">
+      <div className="relative overflow-hidden rounded-[2px] border border-[rgba(150,200,255,0.14)] bg-[#040810]">
         <svg
           ref={svgRef}
           viewBox={`0 0 ${W} ${H}`}
@@ -252,8 +260,11 @@ export function SceneBuilder({
         >
           <defs>
             <pattern id="wood" width="60" height="8" patternUnits="userSpaceOnUse">
-              <rect width="60" height="8" fill="#6b4a2b" />
-              <path d="M0 4 Q15 2 30 4 T60 4" stroke="#7a5634" strokeWidth="1.2" fill="none" />
+              <rect width="60" height="8" fill="#3b2a1a" />
+              <path d="M0 4 Q15 2 30 4 T60 4" stroke="#47321f" strokeWidth="1.2" fill="none" />
+            </pattern>
+            <pattern id="bp-minor" width="10" height="10" patternUnits="userSpaceOnUse">
+              <path d="M10 0H0V10" fill="none" stroke="rgba(92,225,255,0.07)" strokeWidth="0.6" />
             </pattern>
             <linearGradient id="tableShade" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#000" stopOpacity="0.25" />
@@ -261,24 +272,32 @@ export function SceneBuilder({
             </linearGradient>
           </defs>
           {/* table */}
-          <rect x={PAD} y={PAD} width={1.2 * S} height={0.8 * S} rx={6} fill="url(#wood)" />
-          <rect x={PAD} y={PAD} width={1.2 * S} height={0.8 * S} rx={6} fill="url(#tableShade)" />
-          <rect x={PAD} y={PAD} width={1.2 * S} height={0.8 * S} rx={6} fill="none" stroke="rgba(255,255,255,0.12)" />
+          <rect x={PAD} y={PAD} width={1.2 * S} height={0.8 * S} rx={3} fill="url(#wood)" opacity={0.55} />
+          <rect x={PAD} y={PAD} width={1.2 * S} height={0.8 * S} rx={3} fill="url(#tableShade)" />
+          <rect x={PAD} y={PAD} width={1.2 * S} height={0.8 * S} rx={3} fill="url(#bp-minor)" />
+          <rect x={PAD} y={PAD} width={1.2 * S} height={0.8 * S} rx={3} fill="none" stroke="rgba(92,225,255,0.55)" style={{ filter: "drop-shadow(0 0 4px rgba(92,225,255,0.6))" }} />
           {ticks.map((x) => (
-            <line key={x} x1={toX(x)} x2={toX(x)} y1={PAD} y2={PAD + 0.8 * S} stroke="rgba(255,255,255,0.05)" />
+            <line key={x} x1={toX(x)} x2={toX(x)} y1={PAD} y2={PAD + 0.8 * S} stroke="rgba(92,225,255,0.10)" />
           ))}
           {[-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3].map((y) => (
-            <line key={y} y1={toY(y)} y2={toY(y)} x1={PAD} x2={PAD + 1.2 * S} stroke="rgba(255,255,255,0.05)" />
+            <line key={y} y1={toY(y)} y2={toY(y)} x1={PAD} x2={PAD + 1.2 * S} stroke="rgba(92,225,255,0.10)" />
           ))}
-          <text x={PAD + 6} y={PAD - 7} className="fill-white/35 font-mono" fontSize={9}>
+          {/* caliper rulers along the near and left edges (1 cm minor, 10 cm major) */}
+          {Array.from({ length: 121 }).map((_, i) => (
+            <line key={`rx${i}`} x1={PAD + i * S * 0.01} x2={PAD + i * S * 0.01} y1={PAD + 0.8 * S} y2={PAD + 0.8 * S + (i % 10 ? 3 : 7)} stroke="rgba(92,225,255,0.55)" strokeWidth={i % 10 ? 0.5 : 1} />
+          ))}
+          {Array.from({ length: 81 }).map((_, i) => (
+            <line key={`ry${i}`} y1={PAD + i * S * 0.01} y2={PAD + i * S * 0.01} x1={PAD} x2={PAD - (i % 10 ? 3 : 7)} stroke="rgba(92,225,255,0.55)" strokeWidth={i % 10 ? 0.5 : 1} />
+          ))}
+          <text x={PAD + 6} y={PAD - 7} className="fill-real/70 font-mono" fontSize={9}>
             FAR SIDE · +y
           </text>
-          <text x={PAD + 1.2 * S - 6} y={PAD - 7} textAnchor="end" className="fill-white/35 font-mono" fontSize={9}>
+          <text x={PAD + 1.2 * S - 6} y={PAD - 7} textAnchor="end" className="fill-real/70 font-mono" fontSize={9}>
             1.2 m × 0.8 m
           </text>
           {/* pusher home */}
           <g opacity={0.9}>
-            <rect x={toX(pusher[0]) - 4} y={toY(pusher[1]) - 12} width={8} height={24} rx={2} fill="#FF5A1F" />
+            <rect x={toX(pusher[0]) - 4} y={toY(pusher[1]) - 12} width={8} height={24} rx={2} fill="#FF5A1F" style={{ filter: "drop-shadow(0 0 5px rgba(255,90,31,0.9))" }} />
             <text x={toX(pusher[0]) + 9} y={toY(pusher[1]) + 3} className="fill-accent font-mono" fontSize={8}>
               paddle
             </text>
@@ -296,13 +315,13 @@ export function SceneBuilder({
             <rect x={-11} y={-6} width={22} height={14} rx={3} fill="#1b1e23" stroke="rgba(255,255,255,0.35)" />
             <circle cx={0} cy={1} r={4} fill="none" stroke="#FF5A1F" strokeWidth={1.5} />
             <rect x={-6} y={-9} width={7} height={3} rx={1} fill="rgba(255,255,255,0.35)" />
-            <text x={18} y={5} className="fill-white/40 font-mono" fontSize={9}>
+            <text x={18} y={5} className="fill-real/60 font-mono" fontSize={9}>
               CAMERA
             </text>
           </g>
         </svg>
         {!layout.objects.length && (
-          <div className="pointer-events-none absolute inset-0 grid place-items-center text-[12px] text-dim">Add objects from the palette below</div>
+          <div className="pointer-events-none absolute inset-0 grid place-items-center font-mono text-[11px] uppercase tracking-[0.14em] text-real/70">Add objects from the palette below</div>
         )}
         <AnimatePresence>{rendering && <RenderingOverlay />}</AnimatePresence>
       </div>
@@ -313,7 +332,7 @@ export function SceneBuilder({
           <button
             key={k.kind}
             onClick={() => add(k.kind)}
-            className="flex h-7 items-center justify-center gap-1 rounded-md border border-white/8 bg-white/[0.03] text-[11px] text-dim transition hover:border-white/20 hover:text-fg"
+            className="flex h-7 items-center justify-center gap-1 rounded-[2px] border border-[rgba(150,200,255,0.12)] bg-[rgba(150,200,255,0.03)] font-mono text-[10px] uppercase tracking-[0.12em] text-dim transition hover:border-real/50 hover:text-real hover:shadow-[0_0_12px_-4px_rgba(92,225,255,0.6)]"
             title={`Add ${k.label.toLowerCase()}`}
           >
             <Plus className="size-3" />
@@ -325,8 +344,8 @@ export function SceneBuilder({
       {/* inspector */}
       <div className="min-h-[34px]">
         {selected ? (
-          <div className="flex flex-wrap items-center gap-2 rounded-lg border border-white/8 bg-white/[0.02] px-2 py-1.5">
-            <span className="font-mono text-[11px] text-fg">{selected.id}</span>
+          <div className="flex flex-wrap items-center gap-2 rounded-[2px] border border-real/25 bg-real/[0.04] px-2 py-1.5">
+            <span className="font-mono text-[11px] text-real">{selected.id}</span>
             <div className="flex gap-1">
               {COLORS.map((c) => (
                 <button
@@ -348,7 +367,7 @@ export function SceneBuilder({
                   max={8}
                   value={selected.levels ?? 5}
                   onChange={(e) => update(selected.id, { levels: Math.max(2, Math.min(8, Number(e.target.value) || 5)) })}
-                  className="w-10 rounded border border-white/10 bg-black/40 px-1 text-fg"
+                  className="w-10 rounded-[2px] border border-white/10 bg-black/40 px-1 text-fg"
                 />
               </label>
             )}
@@ -361,7 +380,7 @@ export function SceneBuilder({
             </button>
           </div>
         ) : (
-          <div className="px-1 pt-1.5 text-[11px] text-faint">Drag to position · click to recolor or delete · camera sits at the near edge</div>
+          <div className="px-1 pt-1.5 font-mono text-[10.5px] text-faint">Drag to position · click to recolor or delete · camera at the near edge</div>
         )}
       </div>
 
@@ -384,14 +403,14 @@ function RenderingOverlay() {
   const progress = 1 - Math.exp(-t / 2.6);
   const stage = STAGES[Math.min(STAGES.length - 1, Math.floor(progress * STAGES.length))];
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 overflow-hidden bg-ink/55 backdrop-blur-[1px]">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 overflow-hidden bg-[#03050a]/60 backdrop-blur-[1px]">
       <div className="absolute inset-0 overflow-hidden">
-        <div className="animate-scan h-24 w-full bg-gradient-to-b from-transparent via-accent/25 to-transparent" />
+        <div className="animate-scan h-24 w-full bg-gradient-to-b from-transparent via-real/25 to-transparent" />
       </div>
       <div
         className="absolute inset-0 opacity-50"
         style={{
-          backgroundImage: "linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)",
+          backgroundImage: "linear-gradient(rgba(92,225,255,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(92,225,255,0.12) 1px, transparent 1px)",
           backgroundSize: "16px 16px",
           clipPath: `inset(0 ${100 - progress * 100}% 0 0)`,
         }}
@@ -403,8 +422,8 @@ function RenderingOverlay() {
           </motion.span>
           <span className="num text-dim">{t.toFixed(1)} s</span>
         </div>
-        <div className="h-1 overflow-hidden rounded-full bg-white/10">
-          <div className="h-full rounded-full bg-accent transition-[width] duration-200" style={{ width: `${progress * 100}%`, boxShadow: "0 0 12px #FF5A1F" }} />
+        <div className="h-1 overflow-hidden bg-white/10">
+          <div className="h-full bg-real transition-[width] duration-200" style={{ width: `${progress * 100}%`, boxShadow: "0 0 12px #5CE1FF" }} />
         </div>
       </div>
     </motion.div>

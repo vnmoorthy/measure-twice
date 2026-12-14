@@ -63,3 +63,45 @@ export function playChime(good: boolean) {
     o.stop(s + 0.4);
   });
 }
+
+/** Sound-design hooks for the HUD. All no-ops while muted (the default). */
+function tone(a: AudioContext, f0: number, f1: number, at: number, dur: number, gain: number, type: OscillatorType = "sine") {
+  const o = a.createOscillator();
+  const g = a.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(f0, at);
+  o.frequency.exponentialRampToValueAtTime(f1, at + dur);
+  g.gain.setValueAtTime(0.0001, at);
+  g.gain.exponentialRampToValueAtTime(gain, at + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+  o.connect(g).connect(a.destination);
+  o.start(at);
+  o.stop(at + dur + 0.02);
+}
+
+/** Boot: rising data chirps. */
+export function playBoot() {
+  const a = ac();
+  if (!a) return;
+  const t = a.currentTime;
+  [0, 0.12, 0.24, 0.5].forEach((d, i) => tone(a, 380 + i * 180, 520 + i * 260, t + d, 0.09, 0.06, "square"));
+  tone(a, 90, 180, t + 0.5, 0.6, 0.12);
+}
+
+/** Lock seal: stamp thump + rising shimmer. */
+export function playSeal() {
+  playStamp();
+  const a = ac();
+  if (!a) return;
+  const t = a.currentTime;
+  tone(a, 900, 2400, t + 0.05, 0.5, 0.05, "triangle");
+  tone(a, 1350, 3600, t + 0.12, 0.45, 0.03, "sine");
+}
+
+/** Reality reveal: soft cyan sweep. */
+export function playSweep() {
+  const a = ac();
+  if (!a) return;
+  const t = a.currentTime;
+  tone(a, 260, 1300, t, 0.42, 0.05, "sawtooth");
+}

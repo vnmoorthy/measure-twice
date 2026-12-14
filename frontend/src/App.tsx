@@ -1,7 +1,9 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { resolveApi, type ApiChoice } from "./api";
 import { ShortcutHelp, Toasts, TopNav, useHashRoute, type Route } from "./components/Chrome";
+import { Backdrop } from "./components/Backdrop";
+import { BootSequence } from "./components/BootSequence";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { LogoMark } from "./components/Logo";
 import Stage from "./pages/Stage";
@@ -16,24 +18,33 @@ export default function App() {
   useEffect(() => {
     void resolveApi().then(setChoice);
   }, []);
-  if (!choice) return <Boot />;
   return (
-    <ErrorBoundary>
-      <AppProvider api={choice.api} apiReason={choice.reason}>
-        <RunProvider>
-          <Shell />
-        </RunProvider>
-      </AppProvider>
-    </ErrorBoundary>
+    <MotionConfig reducedMotion="user">
+      <Backdrop />
+      <BootSequence mode={choice?.api.mode} />
+      {!choice ? (
+        <Boot />
+      ) : (
+        <ErrorBoundary>
+          <AppProvider api={choice.api} apiReason={choice.reason}>
+            <RunProvider>
+              <Shell />
+            </RunProvider>
+          </AppProvider>
+        </ErrorBoundary>
+      )}
+    </MotionConfig>
   );
 }
 
 function Boot() {
   return (
-    <div className="grid h-full place-items-center">
+    <div className="relative z-10 grid h-full place-items-center">
       <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center gap-3">
         <LogoMark size={40} />
-        <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-faint">connecting to the lab…</div>
+        <div className="label-xs text-real/80">
+          establishing link<span className="animate-blink">_</span>
+        </div>
       </motion.div>
     </div>
   );
@@ -48,18 +59,18 @@ function Shell() {
       toast({ kind: "info", title: "Backend unreachable — demo mode", body: "Replaying recorded runs. Start the backend on :8000 for live imagination." }, 6500);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <div className="relative flex h-full flex-col">
+    <div className="relative z-10 flex h-full flex-col">
       <TopNav route={route} nav={nav} />
       <AnimatePresence mode="wait">
         <motion.div
           key={route}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -4 }}
-          transition={{ duration: 0.22 }}
+          initial={{ opacity: 0, y: 6, filter: "blur(3px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          exit={{ opacity: 0, y: -4, filter: "blur(2px)" }}
+          transition={{ duration: 0.24 }}
           className="flex min-h-0 flex-1 flex-col"
         >
-          <Suspense fallback={<div className="p-8 font-mono text-[11px] text-faint">loading…</div>}>
+          <Suspense fallback={<div className="label-xs relative z-10 p-8 text-real/70">loading module<span className="animate-blink">_</span></div>}>
             {route === "/" ? <Stage /> : route === "/ledger" ? <Ledger /> : <HowItWorks />}
           </Suspense>
         </motion.div>

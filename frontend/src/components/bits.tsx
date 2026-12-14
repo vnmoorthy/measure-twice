@@ -6,26 +6,27 @@ import { clock, cx, shortHash } from "../lib/format";
 
 // ---------- verdict ----------
 const VERDICT_STYLE: Record<Verdict, { cls: string; dot: string; sub: string }> = {
-  GO: { cls: "border-go/40 bg-go/12 text-[#86efac]", dot: "#22c55e", sub: "seeds agree · rule holds" },
-  BLOCK: { cls: "border-block/40 bg-block/12 text-[#fca5a5]", dot: "#ef4444", sub: "seeds agree · rule breaks" },
-  ASK: { cls: "border-ask/40 bg-ask/12 text-[#fcd34d]", dot: "#f5a524", sub: "seeds disagree" },
+  GO: { cls: "border-go/50 bg-go/[0.12] text-go", dot: "#3dff8f", sub: "seeds agree · rule holds" },
+  BLOCK: { cls: "border-block/55 bg-block/[0.13] text-[#ff8a9b]", dot: "#ff3d5a", sub: "seeds agree · rule breaks" },
+  ASK: { cls: "border-ask/50 bg-ask/[0.12] text-ask", dot: "#ffb224", sub: "seeds disagree" },
 };
 
 export function VerdictChip({ verdict, size = "md", title }: { verdict: Verdict; size?: "sm" | "md" | "lg"; title?: string }) {
   const s = VERDICT_STYLE[verdict];
   return (
     <motion.span
-      initial={{ scale: 0.6, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
+      initial={{ scale: 0.6, opacity: 0, filter: "blur(4px)" }}
+      animate={{ scale: 1, opacity: 1, filter: "blur(0px)" }}
       transition={{ type: "spring", stiffness: 520, damping: 24 }}
       title={title ?? s.sub}
       className={cx(
-        "inline-flex items-center gap-1.5 rounded-md border font-mono font-bold tracking-[0.12em]",
+        "inline-flex items-center gap-1.5 rounded-[2px] border font-mono font-bold tracking-[0.18em]",
         s.cls,
         size === "sm" && "px-1.5 py-0.5 text-[10px]",
-        size === "md" && "px-2.5 py-1 text-[12px]",
+        size === "md" && "px-2.5 py-1 text-[13px]",
         size === "lg" && "px-3.5 py-1.5 text-[15px]",
       )}
+      style={{ boxShadow: `0 0 16px -4px ${s.dot}88, inset 0 0 12px -6px ${s.dot}`, textShadow: `0 0 10px ${s.dot}aa` }}
     >
       <span className="size-1.5 rounded-full" style={{ background: s.dot, boxShadow: `0 0 8px ${s.dot}` }} />
       {verdict}
@@ -34,7 +35,7 @@ export function VerdictChip({ verdict, size = "md", title }: { verdict: Verdict;
   );
 }
 
-export const verdictColor = (v?: Verdict | null) => (v === "GO" ? "#22c55e" : v === "BLOCK" ? "#ef4444" : v === "ASK" ? "#f5a524" : "#5d6068");
+export const verdictColor = (v?: Verdict | null) => (v === "GO" ? "#3dff8f" : v === "BLOCK" ? "#ff3d5a" : v === "ASK" ? "#ffb224" : "#4a5465");
 
 // ---------- approach ----------
 export const APPROACH_ICON: Record<Approach, typeof ArrowRight> = {
@@ -79,14 +80,14 @@ export function EffectChip({ e, muted }: { e: Effect; muted?: boolean }) {
   const Icon = e.kind === "off" ? ArrowDownToLine : e.kind === "topple" ? RotateCcw : Move;
   const cls =
     e.kind === "off"
-      ? "border-block/30 bg-block/10 text-[#fca5a5]"
+      ? "border-block/35 bg-block/10 text-[#ff9aa9]"
       : e.kind === "topple"
-        ? "border-ask/30 bg-ask/10 text-[#fcd34d]"
-        : "border-white/10 bg-white/[0.04] text-fg/85";
+        ? "border-ask/35 bg-ask/10 text-[#ffd27a]"
+        : "border-[rgba(150,200,255,0.16)] bg-[rgba(150,200,255,0.05)] text-fg/90";
   return (
     <span
       title={`${e.label}: ${e.kind === "off" ? "off the table" : e.kind === "topple" ? "toppled" : "moved"}${e.cm ? ` · ${e.cm.toFixed(0)} cm` : ""}`}
-      className={cx("inline-flex items-center gap-1 rounded-md border px-1.5 py-[2px] text-[11px] leading-4", cls, muted && "opacity-60")}
+      className={cx("inline-flex items-center gap-1 rounded-[2px] border px-1.5 py-[2px] text-[11px] leading-4", cls, muted && "opacity-60")}
     >
       <Icon className="size-3" strokeWidth={2.2} />
       <span className="max-w-[110px] truncate">{e.label}</span>
@@ -114,7 +115,8 @@ export const PassDot = ({ pass, size = 8 }: { pass?: boolean | null; size?: numb
     style={{
       width: size,
       height: size,
-      background: pass === true ? "#22c55e" : pass === false ? "#ef4444" : "rgba(255,255,255,0.18)",
+      background: pass === true ? "#3dff8f" : pass === false ? "#ff3d5a" : "rgba(255,255,255,0.18)",
+      boxShadow: pass === true ? "0 0 6px #3dff8f" : pass === false ? "0 0 6px #ff3d5a" : "none",
     }}
   />
 );
@@ -219,6 +221,7 @@ export function Clip({ src, register, className, poster }: { src?: string; regis
 }
 
 // ---------- stamps ----------
+/** Per-card seal shown after LOCK until reality arrives. */
 export function LockStamp({ lock, delay = 0, compact }: { lock: { hash: string; locked_at: number }; delay?: number; compact?: boolean }) {
   return (
     <motion.div
@@ -226,59 +229,85 @@ export function LockStamp({ lock, delay = 0, compact }: { lock: { hash: string; 
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.25 } }}
-      transition={{ delay }}
+      transition={{ delay: delay + 1.2 }}
     >
+      <div className="absolute inset-0 bg-[repeating-linear-gradient(135deg,rgba(255,90,31,0.06)_0_2px,transparent_2px_10px)]" />
       <motion.div
-        initial={{ scale: 2.6, rotate: -18, opacity: 0, filter: "blur(6px)" }}
-        animate={{ scale: 1, rotate: -9, opacity: 1, filter: "blur(0px)" }}
-        transition={{ delay, type: "spring", stiffness: 520, damping: 20, mass: 0.9 }}
-        className={cx(
-          "relative rounded-lg border-[3px] border-accent bg-ink/75 text-center text-accent backdrop-blur-[2px]",
-          compact ? "px-3 py-1.5" : "px-5 py-2.5",
-        )}
-        style={{ boxShadow: "0 0 0 1px rgba(255,90,31,0.25), 0 0 40px -6px rgba(255,90,31,0.55), inset 0 0 0 2px rgba(7,8,10,0.6)" }}
+        initial={{ scale: 1.8, opacity: 0, filter: "blur(8px)" }}
+        animate={{ scale: 1, opacity: 1, filter: "blur(0px)" }}
+        transition={{ delay: delay + 1.2, type: "spring", stiffness: 520, damping: 22 }}
+        className={cx("hud hud-dream relative bg-[#0a0603]/80 text-center text-dream", compact ? "px-3 py-1.5" : "px-5 py-2.5")}
+        style={{ ["--hl" as string]: "8px" }}
       >
-        <div className="absolute inset-[3px] rounded-[5px] border border-accent/40" />
-        <div className={cx("flex items-center justify-center gap-2 font-mono font-bold uppercase tracking-[0.2em]", compact ? "text-[11px]" : "text-[15px]")}>
+        <div className={cx("flex items-center justify-center gap-2 font-mono font-bold uppercase tracking-[0.26em]", compact ? "text-[10.5px]" : "text-[13px]")} style={{ textShadow: "0 0 12px rgba(255,90,31,0.8)" }}>
           <LockKeyhole className={compact ? "size-3.5" : "size-4"} strokeWidth={2.5} />
-          Predictions locked
+          Locked
         </div>
-        <div className={cx("mt-1 font-mono tracking-[0.12em] text-accent/80", compact ? "text-[9px]" : "text-[11px]")}>
-          {clock(lock.locked_at)} · sha256 {shortHash(lock.hash, 4)}
+        <div className={cx("mt-1 font-mono tracking-[0.12em] text-dream-soft/90", compact ? "text-[9px]" : "text-[10.5px]")}>
+          {clock(lock.locked_at)} · {shortHash(lock.hash, 4)}
         </div>
       </motion.div>
     </motion.div>
   );
 }
 
-export function RealityStamp({ correct, pass }: { correct: boolean | null | undefined; pass?: boolean }) {
+/** ✓ / ✗ seal: lands big in the middle after the reality wipe, then docks in the corner. */
+export function RealityStamp({ correct, pass, delay = 0.7 }: { correct: boolean | null | undefined; pass?: boolean; delay?: number }) {
   const decided = correct === true || correct === false;
-  const color = correct === true ? "#22c55e" : correct === false ? "#ef4444" : "#9a9ca3";
+  const color = correct === true ? "#3dff8f" : correct === false ? "#ff3d5a" : "#a1acbd";
   const text = correct === true ? "Predicted" : correct === false ? "Missed" : pass ? "Reality: pass" : "Reality: fail";
   const Icon = correct === true ? Check : correct === false ? X : null;
   return (
     <motion.div
       className="pointer-events-none absolute z-30"
-      initial={{ left: "50%", top: "50%", x: "-50%", y: "-50%", scale: 2.4, opacity: 0, rotate: 14 }}
+      initial={{ left: "50%", top: "50%", x: "-50%", y: "-50%", scale: 2.2, opacity: 0 }}
       animate={{
         left: ["50%", "50%", "50%", "100%"],
         top: ["50%", "50%", "50%", "100%"],
-        x: ["-50%", "-50%", "-50%", "-108%"],
-        y: ["-50%", "-50%", "-50%", "-118%"],
-        scale: [2.4, 1, 1, 0.62],
+        x: ["-50%", "-50%", "-50%", "-106%"],
+        y: ["-50%", "-50%", "-50%", "-114%"],
+        scale: [2.2, 1, 1, 0.66],
         opacity: [0, 1, 1, 1],
-        rotate: [14, 6, 6, 6],
       }}
-      transition={{ duration: 2.6, times: [0, 0.12, 0.72, 1], ease: ["backOut", "linear", "easeInOut"] }}
+      transition={{ duration: 2.6, delay, times: [0, 0.12, 0.72, 1], ease: ["backOut", "linear", "easeInOut"] }}
     >
-      <div
-        className="flex items-center gap-2 whitespace-nowrap rounded-lg border-[3px] bg-ink/70 px-4 py-2 font-mono text-[18px] font-bold uppercase tracking-[0.18em] backdrop-blur-[2px]"
-        style={{ borderColor: color, color, boxShadow: `0 0 36px -6px ${color}` }}
-      >
-        {Icon && <Icon className="size-5" strokeWidth={3} />}
-        {text}
+      <div className="relative flex items-center gap-2.5 whitespace-nowrap rounded-[3px] border bg-[#03050a]/80 py-1.5 pl-1.5 pr-4 backdrop-blur-[3px]" style={{ borderColor: color, boxShadow: `0 0 30px -4px ${color}, inset 0 0 16px -8px ${color}` }}>
+        <span className="relative grid size-9 place-items-center rounded-full border-2" style={{ borderColor: color, color, boxShadow: `0 0 14px ${color}` }}>
+          <svg viewBox="0 0 36 36" className="absolute -inset-[5px] size-[46px] animate-[spin_8s_linear_infinite]">
+            {Array.from({ length: 24 }).map((_, i) => (
+              <line key={i} x1="18" y1="0.5" x2="18" y2={i % 3 ? "2" : "3.5"} stroke={color} strokeOpacity="0.7" strokeWidth="0.8" transform={`rotate(${i * 15} 18 18)`} />
+            ))}
+          </svg>
+          {Icon ? <Icon className="size-5" strokeWidth={3.2} /> : <span className="font-mono text-[12px] font-bold">?</span>}
+        </span>
+        <span className="font-mono text-[17px] font-bold uppercase tracking-[0.22em]" style={{ color, textShadow: `0 0 14px ${color}` }}>
+          {text}
+        </span>
       </div>
       {!decided && <div className="mt-1 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-dim">gate asked · not scored</div>}
     </motion.div>
+  );
+}
+
+/** Cyan scan line that wipes left→right, uncovering whatever sits beneath (the referee clip). */
+export function RealityWipe({ duration = 0.9 }: { duration?: number }) {
+  return (
+    <div className="pointer-events-none absolute inset-0 z-[15] overflow-hidden">
+      <motion.div
+        className="absolute inset-0 bg-[#03050a]"
+        initial={{ clipPath: "inset(0 0 0 0%)" }}
+        animate={{ clipPath: "inset(0 0 0 100%)" }}
+        transition={{ duration, ease: [0.65, 0, 0.35, 1] }}
+      >
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(92,225,255,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(92,225,255,0.12)_1px,transparent_1px)] bg-[size:16px_16px]" />
+      </motion.div>
+      <motion.div
+        className="absolute inset-y-0 w-[3px] bg-real"
+        style={{ boxShadow: "0 0 18px 4px rgba(92,225,255,0.8), 0 0 60px 10px rgba(92,225,255,0.35)" }}
+        initial={{ left: "0%", opacity: 1 }}
+        animate={{ left: "100%", opacity: [1, 1, 0] }}
+        transition={{ duration, ease: [0.65, 0, 0.35, 1] }}
+      />
+    </div>
   );
 }

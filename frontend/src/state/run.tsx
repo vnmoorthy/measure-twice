@@ -3,7 +3,7 @@ import { ApiError } from "../api";
 import type { StreamState } from "../api/api";
 import { applyEvent, imaginationDone, scoreSummary } from "../api/reduce";
 import type { HumanTruthBody, Layout, Run, RunEvent, Scene } from "../api/types";
-import { playStamp } from "../lib/sound";
+import { playSeal } from "../lib/sound";
 import { useApp } from "./app";
 
 type Busy = null | "scene" | "photo" | "rehearse" | "lock" | "act" | "human";
@@ -258,7 +258,7 @@ export function RunProvider({ children }: { children: ReactNode }) {
       const l = await api.lock(r.id);
       setRun((cur) => (cur && cur.id === r.id ? { ...cur, lock: l, status: cur.status === "gated" ? "locked" : cur.status } : cur));
       setLockFlash(Date.now());
-      playStamp();
+      playSeal();
     } catch (e) {
       toast({ kind: "error", title: "Lock failed", body: errMsg(e) });
     } finally {
@@ -326,7 +326,13 @@ export function RunProvider({ children }: { children: ReactNode }) {
         setLogs([]);
         setActedIds(new Set());
         setFocus(null);
-        setImaginedAt(imaginationDone(r) ? Date.now() : null);
+        // reopened run: deliberation = when the last imagined future finished, not "now"
+        const ends = (r.plans ?? []).flatMap((p) => (p.rollouts ?? []).map((ro) => {
+          const x = ro as { started_at?: number; latency_s?: number };
+          return x.started_at && x.latency_s ? (x.started_at + x.latency_s) * 1000 : 0;
+        }));
+        const lastEnd = Math.max(0, ...ends);
+        setImaginedAt(imaginationDone(r) ? (lastEnd > 0 ? lastEnd : Date.now()) : null);
         setStartedAt(r.created_at ? r.created_at * 1000 : Date.now());
         setRun(r);
         if (r.scene) setSceneState(r.scene);
@@ -337,6 +343,13 @@ export function RunProvider({ children }: { children: ReactNode }) {
     },
     [api, toast],
   );
+
+  // deep link: ?run=<id> opens a recorded/live run directly (used for sharing and README screenshots)
+  useEffect(() => {
+    const rid = new URLSearchParams(window.location.search).get("run");
+    if (rid) void attach(rid);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [api]);
 
   const reset = useCallback(() => {
     setRun(null);
