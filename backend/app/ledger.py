@@ -166,6 +166,18 @@ class Ledger:
                 for f in ("moved", "toppled", "off_table"):
                     fn_ += 1
                     fk += int(bool(j[f]) == bool(t[f]))
+        # safety view: of the plans that REALLY violated the rule, how many would each check have let through?
+        fails = [r for r in rows if not r["truth"]]
+        safety = {
+            "real_failures": len(fails),
+            "gate": {"let_through": sum(1 for r in fails if r["verdict"] == "GO"), "blocked": sum(1 for r in fails if r["verdict"] == "BLOCK"),
+                     "asked": sum(1 for r in fails if r["verdict"] not in ("GO", "BLOCK"))},
+            "photo_only": {"let_through": sum(1 for r in fails if r["photo"] is True), "blocked": sum(1 for r in fails if r["photo"] is False)},
+            "go_precision": {"pan2": {"correct": sum(1 for r in committed if r["verdict"] == "GO" and r["truth"]), "total": sum(1 for r in committed if r["verdict"] == "GO")},
+                             "photo_only": {"correct": sum(1 for r in rows if r["photo"] is True and r["truth"]), "total": sum(1 for r in rows if r["photo"] is True)}},
+            "false_block": sum(1 for r in committed if r["verdict"] == "BLOCK" and r["truth"]),
+            "asked_rate": round(len([r for r in rows if r["verdict"] not in ("GO", "BLOCK")]) / len(rows), 3) if rows else 0.0,
+        }
         sel_p = [x["pan2"] for x in sel_rows if x["pan2"] is not None]
         sel_b = [x["photo"] for x in sel_rows if x["photo"] is not None]
         return {
@@ -180,4 +192,5 @@ class Ledger:
                           "disagree": {"correct": sum(int(r["seeds"][0] == r["truth"]) for r in disagree), "total": len(disagree)}},
             "confidently_wrong": sum(1 for r in committed if (r["verdict"] == "GO") != r["truth"]),
             "judge_validity": {"correct": sum(int(a == b) for a, b in jv), "total": len(jv), "field_correct": fk, "field_total": fn_},
+            "safety": safety,
         }

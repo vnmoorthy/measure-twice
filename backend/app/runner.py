@@ -30,6 +30,23 @@ def media_url(p: Path) -> str:
     return "/media/" + str(p.resolve().relative_to(DATA.resolve()))
 
 
+def _ckey(*parts) -> str:
+    return hashlib.sha256(json.dumps(parts, sort_keys=True, default=str).encode()).hexdigest()[:24]
+
+
+def cache_get(kind: str, key: str):
+    f = DATA / "llm_cache" / kind / f"{key}.json"
+    return json.loads(f.read_text()) if f.exists() else None
+
+
+def cache_put(kind: str, key: str, value) -> None:
+    d = DATA / "llm_cache" / kind
+    d.mkdir(parents=True, exist_ok=True)
+    tmp = d / f"{key}.tmp"
+    tmp.write_text(json.dumps(value))
+    tmp.rename(d / f"{key}.json")
+
+
 class Hub:
     """Per-run event fan-out for SSE + recorded timeline (used for exports / static demo)."""
 
@@ -165,7 +182,15 @@ class Engine:
             layout = Layout(**scene["layout"])
             ff = DATA / scene["first_frame_url"].removeprefix("/media/")
             self.emit(run, "log", {"message": f"Conceptual reasoner ({self.planner.available and 'Claude Opus 5.5' or 'template'}) planning…"})
-            out = await self.planner.plan(layout, run["objective"], n_plans, ff)
+            pkey = _ckey(scene["id"], run["objective"].strip().lower(), n_plans)
+            cached_plan = cache_get("plans", pkey)
+            if cached_plan:
+                out = {**cached_plan, "plans": [ActionSpec(**p) for p in cached_plan["plans"]]}
+                self.emit(run, "log", {"message": "Rehearsed scene + objective: reusing the locked-in plan set (cache)."})
+            else:
+                out = await self.planner.plan(layout, run["objective"], n_plans, ff)
+                if not out.get("planner_error"):
+                    cache_put("plans", pkey, {**out, "plans": [p.model_dump() for p in out["plans"]]})
             if out.get("planner_error"):
                 self.emit(run, "log", {"message": "Planner fell back to templates: " + out["planner_error"][:160]})
             labels = {o.id: o.label for o in layout.objects}
@@ -237,10 +262,16 @@ class Engine:
                     ro.update(status="judging", video_url=media_url(clip.video), latency_s=clip.latency_s, cached=clip.cached)
                     self.emit(run, "rollout", {"plan_id": plan["plan_id"], "rollout": ro})
                     frames = await sample_frames(clip.video, clip.video.parent / "frames", 8)
-                    try:
-                        oc = await self.judge.judge_clip(frames, objects, self._action_text(spec, layout))
-                    except Exception:  # noqa: BLE001
-                        oc = await self.judge.judge_clip(frames, objects, self._action_text(spec, layout))
+                    jkey = _ckey("judge", str(clip.video), objects, self._action_text(spec, layout))
+                    hit = cache_get("judge", jkey)
+                    if hit:
+                        oc = Outcome(**hit)
+                    else:
+                        try:
+                            oc = await self.judge.judge_clip(frames, objects, self._action_text(spec, layout))
+                        except Exception:  # noqa: BLE001
+                            oc = await self.judge.judge_clip(frames, objects, self._action_text(spec, layout))
+                        cache_put("judge", jkey, oc.model_dump())
                     ro["outcome"] = oc.model_dump()
                     ro["passes"] = P.evaluate(run["predicate"]["json"], oc)
                     ro["valid"] = oc.action_fidelity and not oc.physics_break
@@ -255,7 +286,13 @@ class Engine:
                 try:
                     spec = ActionSpec(**plan["spec"])
                     pf = DATA / plan["first_frame_url"].removeprefix("/media/")
-                    oc = await self.judge.predict_from_photo(pf, objects, self._action_text(spec, layout))
+                    bkey = _ckey("baseline", str(pf), objects, self._action_text(spec, layout))
+                    hit = cache_get("baseline", bkey)
+                    if hit:
+                        oc = Outcome(**hit)
+                    else:
+                        oc = await self.judge.predict_from_photo(pf, objects, self._action_text(spec, layout))
+                        cache_put("baseline", bkey, oc.model_dump())
                     plan["baseline"] = {"outcome": oc.model_dump(), "passes": P.evaluate(run["predicate"]["json"], oc)}
                     self.emit(run, "baseline", {"plan_id": plan["plan_id"], "baseline": plan["baseline"]})
                 except Exception as e:  # noqa: BLE001
@@ -396,16 +433,32 @@ class Engine:
 
         async def render(p, res, spec):
             try:
-                out_dir = DATA / "runs" / run["id"] / p["plan_id"]
                 along_x = spec.approach in ("left", "right")
-                mp4 = await render_clip(layout.model_dump(), res.poses, along_x, out_dir)
+                # deterministic physics => identical clip for identical (layout, action): render once, reuse forever
+                rkey = _ckey("referee-v1", layout.model_dump(), p["spec"]["target"], p["spec"]["approach"], p["spec"]["distance"], p["spec"]["speed"])
+                out_dir = DATA / "cache" / f"referee_{rkey}"
+                mp4 = out_dir / "referee.mp4"
+                if not mp4.exists():
+                    tmp = DATA / "cache" / f"referee_{rkey}.tmp-{uuid.uuid4().hex[:6]}"
+                    await render_clip(layout.model_dump(), res.poses, along_x, tmp)
+                    try:
+                        tmp.rename(out_dir)
+                    except OSError:
+                        import shutil
+                        shutil.rmtree(tmp, ignore_errors=True)
                 p["referee"]["video_url"] = media_url(mp4)
                 p["referee"]["status"] = "done"
                 self.emit(run, "referee", {"plan_id": p["plan_id"], "referee": p["referee"]})
                 # judge validity: run the same blind judge on the referee clip and compare with exact physics
                 try:
-                    frames = await sample_frames(mp4, out_dir / "frames", 8)
-                    jo = await self.judge.judge_clip(frames, objects, self._action_text(spec, layout))
+                    jk = _ckey("judge-referee", str(mp4), objects, self._action_text(spec, layout))
+                    hit = cache_get("judge", jk)
+                    if hit:
+                        jo = Outcome(**hit)
+                    else:
+                        frames = await sample_frames(mp4, out_dir / "frames", 8)
+                        jo = await self.judge.judge_clip(frames, objects, self._action_text(spec, layout))
+                        cache_put("judge", jk, jo.model_dump())
                     p["referee"]["judge_outcome"] = jo.model_dump()
                     p["referee"]["judge_passes"] = P.evaluate(run["predicate"]["json"], jo)
                     self.save(run)

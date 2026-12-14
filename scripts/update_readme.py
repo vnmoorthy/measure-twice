@@ -28,7 +28,20 @@ jv = m["judge_validity"]
 types = {}
 for b in br:
     types[b["type"]] = types.get(b["type"], 0) + 1
-lines = [
+sf = m.get("safety") or {}
+safety_lines = []
+if sf:
+    safety_lines = [
+        f"**The safety result.** Of the **{sf['real_failures']} plans that really broke the human's rule**, the PAN 2 gate let **{sf['gate']['let_through']}** through "
+        f"(blocked {sf['gate']['blocked']}, asked a human on {sf['gate']['asked']}); the photo‑only check would have let **{sf['photo_only']['let_through']}** through. "
+        f"When PAN 2 says GO, reality agrees {sf['go_precision']['pan2']['correct']}/{sf['go_precision']['pan2']['total']} "
+        f"(photo‑only: {sf['go_precision']['photo_only']['correct']}/{sf['go_precision']['photo_only']['total']}).",
+        "",
+        f"**The price, stated plainly.** The gate asks a human on {round(100 * sf['asked_rate'])}% of plans and makes {sf['false_block']} false BLOCKs; on raw pass/fail accuracy "
+        "PAN 2 + judge is *below* the photo‑only baseline and the always‑GO base rate. PAN 2 is a conservative oracle here — useful as a brake, not yet as a predictor.",
+        "",
+    ]
+lines = [*safety_lines,
     f"Measured from the hash‑chained ledger: **{m['n_runs']} locked runs, {m['n_plans_scored']} plans graded by the referee** "
     f"(chain verified: {'✅' if led['chain_valid'] else '❌'}). Each row answers *\"will this plan satisfy the human's rule?\"* for the same plans.",
     "",
@@ -36,7 +49,10 @@ lines = [
     "",
     f"- **Committed predictions (GO/BLOCK) confusion:** TP {c['tp']} · FP {c['fp']} · TN {c['tn']} · FN {c['fn']}.",
     f"- **Seed consensus:** when PAN 2's two seeds agree, seed‑1 is right {cons['agree']['correct']}/{cons['agree']['total']}; "
-    f"when they disagree, {cons['disagree']['correct']}/{cons['disagree']['total']} — disagreement is a usable uncertainty signal, which is why the gate says **ASK**.",
+    f"when they disagree, {cons['disagree']['correct']}/{cons['disagree']['total']}" + (
+        " — disagreement tracks error, which is why the gate says **ASK**."
+        if cons['agree']['total'] and cons['disagree']['total'] and cons['agree']['correct'] / cons['agree']['total'] - cons['disagree']['correct'] / cons['disagree']['total'] > 0.10
+        else " — at this n, seed agreement does **not** yet separate right from wrong; the gate's value comes from abstaining, not from consensus confidence."),
     f"- **Plan selection:** the gate's chosen plan satisfied the rule in reality {s['pan2']['success']}/{s['pan2']['total']} times "
     f"(photo‑only pick: {s['photo_only']['success']}/{s['photo_only']['total']}; random pick expectation: {pct(s['random_expected'])}).",
     f"- **Confidently wrong** (both seeds agreed, reality disagreed): {m['confidently_wrong']}.",

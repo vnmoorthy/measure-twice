@@ -23,6 +23,13 @@
 <p align="center"><img src="docs/media/dream_vs_reality_r_492862fa45.gif" alt="Four imagined futures from PAN 2 beside four physics-referee realities" width="100%"/></p>
 <p align="center"><sub>Real output, not a mock-up. Left of each pair: PAN 2's imagined future. Right: the MuJoCo referee executing the exact same action. Predictions were hash-locked before the referee ran. In plan D, PAN 2 imagined the cup clipping the blue ball — and in reality the ball rolled off the table.</sub></p>
 
+<table>
+<tr>
+<td width="50%"><img src="docs/screens/stage.png" alt="Stage: four plans, PAN 2 dream beside physics reality, verdicts and reality stamps"/><br/><sub><b>Stage</b> — 4 plans × 2 FastPAN2 futures, blind-judged and gated; after LOCK the referee runs all four and stamps each prediction.</sub></td>
+<td width="50%"><img src="docs/screens/ledger.png" alt="Ledger: predictor accuracy with Wilson intervals, coverage, consensus, judge validity"/><br/><sub><b>Ledger</b> — every predictor scored on the same plans, Wilson intervals, coverage, seed consensus, judge validity, hash-chain check.</sub></td>
+</tr>
+</table>
+
 ## Why
 
 IFM built PAN 2 on a thesis: **world models exist for purposeful reasoning — simulate, then act** — not for pretty video. Their own numbers show the gap that thesis has to cross: PAN 2 nails 75% of individual plan steps but only **34% of full multi-step plans**, and IFM explicitly asks builders to *"test PAN 2, understand its limits, and build on it."*
@@ -79,7 +86,29 @@ MuJoCo gives exact final states in <0.2 s per plan, so we can grade **every** pl
 ## Results
 
 <!-- RESULTS:START -->
-_Run `python3 scripts/batch_eval.py` and `python3 scripts/update_readme.py` to regenerate this section from the live ledger._
+**The safety result.** Of the **11 plans that really broke the human's rule**, the PAN 2 gate let **2** through (blocked 4, asked a human on 5); the photo‑only check would have let **6** through. When PAN 2 says GO, reality agrees 24/26 (photo‑only: 54/60).
+
+**The price, stated plainly.** The gate asks a human on 43% of plans and makes 11 false BLOCKs; on raw pass/fail accuracy PAN 2 + judge is *below* the photo‑only baseline and the always‑GO base rate. PAN 2 is a conservative oracle here — useful as a brake, not yet as a predictor.
+
+Measured from the hash‑chained ledger: **18 locked runs, 72 plans graded by the referee** (chain verified: ✅). Each row answers *"will this plan satisfy the human's rule?"* for the same plans.
+
+| Predictor | Correct / total | Accuracy | 95% Wilson CI |
+|---|---:|---:|---:|
+| PAN 2 + judge · gated (committed plans) | 28 / 41 | **68%** | 53% – 80% |
+| Photo-only VLM · same committed plans | 35 / 41 | **85%** | 72% – 93% |
+| PAN 2 + judge · 1 seed (all plans) | 41 / 72 | **57%** | 45% – 68% |
+| Photo-only VLM (all plans) | 59 / 72 | **82%** | 72% – 89% |
+| Always GO (all plans) | 61 / 72 | **85%** | 75% – 91% |
+| Majority class · oracle (all plans) | 61 / 72 | **85%** | 75% – 91% |
+
+- **Committed predictions (GO/BLOCK) confusion:** TP 24 · FP 2 · TN 4 · FN 11.
+- **Seed consensus:** when PAN 2's two seeds agree, seed‑1 is right 34/60; when they disagree, 7/12 — at this n, seed agreement does **not** yet separate right from wrong; the gate's value comes from abstaining, not from consensus confidence.
+- **Plan selection:** the gate's chosen plan satisfied the rule in reality 8/8 times (photo‑only pick: 17/18; random pick expectation: 85%).
+- **Confidently wrong** (both seeds agreed, reality disagreed): 13.
+- **Judge validity** (same blind judge on referee clips vs exact physics): 68/72.
+- **Break Report:** 11 confidently wrong, 19 physics break, 34 skipped action, 4 wrong outcome.
+
+<sub>Small n is reported as small n. Regenerate with `python3 scripts/update_readme.py` after more trials.</sub>
 <!-- RESULTS:END -->
 
 ## Where PAN 2 breaks
@@ -90,6 +119,8 @@ Measured on the scenes above, PAN 2 (via FastPAN2) is **impressively faithful to
 - **Block towers** — blocks appear, vanish or change colour during a collapse; the judge flags `physics_break` and the gate refuses to commit.
 - **Spontaneous motion** — occasionally the target moves with no visible contact.
 - **Contact chains** — a pushed object clipping a neighbour (cup → ball) is imagined surprisingly often; whether the neighbour then leaves the table is where predictions diverge.
+
+- **Systematic gentleness (measured).** Across 568 object‑field checks on 18 runs, PAN 2's futures *under*-imagine dramatic outcomes relative to the rigid‑body referee: the target leaving the table was missed 52×, toppling 37×, and 23× the target barely moved at all. 11 of 13 committed errors are false BLOCKs. Caveat: a rigid‑body engine can fling objects harder than reality — the webcam mode exists to settle which side is right.
 
 Every one of these is logged with its clip in the **Break Report** (`GET /api/breaks`) — a ready‑made evaluation set for IFM.
 
