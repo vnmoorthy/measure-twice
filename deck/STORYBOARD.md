@@ -1,7 +1,7 @@
 # Measure Twice: 3-minute storyboard
 
 Total: **3:00**. Present from `deck/index.html` in Chrome, fullscreen (press **F**). Navigate with **→ / Space** (forward) and **←** (back). Press **N** to show these lines on screen while you rehearse.
-Numbers on slides 7 and 8 come from the metrics snapshot taken at **2026-12-13 23:16 UTC**: 32 plans over 8 runs. Re-run `node build.mjs` right before you present, and this file is regenerated to match.
+Numbers on slides 7 and 8 come from the metrics snapshot taken at **2026-12-13 23:51 UTC**: 72 plans over 18 runs. Re-run `node build.mjs` right before you present, and this file is regenerated to match.
 
 **Before you go on stage**
 - Backend running (`./run.sh`). Live app open in a second Chrome window at <http://localhost:8000>, on the Stage with the "Clear the red cup…" scene loaded. Rehearse it once beforehand so the content-addressed cache replays it instantly.
@@ -16,8 +16,8 @@ Numbers on slides 7 and 8 come from the metrics snapshot taken at **2026-12-13 2
 | 4 | 0:55–1:34 | Live demo moment | Dream-vs-reality 2x2 video from run r_492862fa45, plus live app. Plan D is called out: PAN 2 imagined the cup clipping the blue ball; in reality the ball rolled off the table. |
 | 5 | 1:34–1:54 | Architecture | The architecture diagram, with a pulse running from Scene through FastPAN2, Gate, LOCK, Referee and Ledger to the Break Report. Five engineering callouts underneath. |
 | 6 | 1:54–2:09 | Why PAN 2 | Raw, unedited PAN 2 clip on loop. A real compiled caption where only the action line is highlighted. Three reasons on the left. |
-| 7 | 2:09–2:32 | Results | Live scoreboard from the 2026-12-13 23:16 UTC snapshot: 32 graded plans across 8 runs, with Wilson 95% intervals. PAN 2 + judge, gated (committed plans) 15/17, Photo-only VLM (committed plans) 14/17, PAN 2 + judge, one dream 20/32, Photo-only VLM 25/32, Always say GO 28/32, Majority class 28/32. Tiles on the right for coverage, judge validity and selection. |
-| 8 | 2:32–2:45 | Where PAN 2 breaks | Four real failure clips loop: approach-side drift, block tower morphing, spontaneous motion, contact chain. Break counts by type (29 flagged dreams). |
+| 7 | 2:09–2:32 | Results | Live scoreboard from the 2026-12-13 23:51 UTC snapshot: 72 graded plans across 18 runs, with Wilson 95% intervals. PAN 2 + judge, gated (committed plans) 28/41, Photo-only VLM (committed plans) 35/41, PAN 2 + judge, one dream 41/72, Photo-only VLM 59/72, Always say GO 61/72, Majority class 61/72. Tiles on the right for coverage, judge validity and selection. |
+| 8 | 2:32–2:45 | Where PAN 2 breaks | Four real failure clips loop: approach-side drift, block tower morphing, spontaneous motion, contact chain. Break counts by type (68 flagged dreams). |
 | 9 | 2:45–2:55 | Impact & what's next | Who uses it (robot teams, sim-to-real eval, IFM red-teaming), the roadmap, and the SDK one-liner. |
 | 10 | 2:55–3:00 | Close | Measure twice. Act once. Repo and live demo URLs, plus the stack. |
 
@@ -89,12 +89,12 @@ Numbers on slides 7 and 8 come from the metrics snapshot taken at **2026-12-13 2
 
 **Transition line:** *So, does it work? Here's the live scoreboard.*
 
-## 7. Results · 2:09 → 2:32 (23s, about 73 words)
+## 7. Results · 2:09 → 2:32 (23s, about 82 words)
 
-**On screen:** Live scoreboard from the 2026-12-13 23:16 UTC snapshot: 32 graded plans across 8 runs, with Wilson 95% intervals. PAN 2 + judge, gated (committed plans) 15/17, Photo-only VLM (committed plans) 14/17, PAN 2 + judge, one dream 20/32, Photo-only VLM 25/32, Always say GO 28/32, Majority class 28/32. Tiles on the right for coverage, judge validity and selection.
+**On screen:** Live scoreboard from the 2026-12-13 23:51 UTC snapshot: 72 graded plans across 18 runs, with Wilson 95% intervals. PAN 2 + judge, gated (committed plans) 28/41, Photo-only VLM (committed plans) 35/41, PAN 2 + judge, one dream 41/72, Photo-only VLM 59/72, Always say GO 61/72, Majority class 61/72. Tiles on the right for coverage, judge validity and selection.
 
 **Say:**
-> Small n, so we show counts. When the gate commits, PAN 2 is right 15 of 17. Photo-only, on the same plans: 14. One dream alone, 20 of 32: no better than the baselines. Most plans pass, so "always GO" is tough to beat at this n. But when the dreams disagree, they're right only 2 of 5, so the gate asks a human. And the judge matches exact physics 32 of 32.
+> Small n, so we show counts. 11 of these plans really broke the rule. The PAN 2 gate let 2 of them through: it blocked 4 and asked a human on 5. Photo-only would have let 6 through. When PAN 2 says GO, reality agrees 24 of 26. The price: it's cautious. It asks on 43 percent of plans, and on raw accuracy it trails the baselines. A brake, not yet a predictor. And the judge matches exact physics 68 of 72.
 
 **On-stage action:** Don't oversell. Say "small n" out loud. Judges respect it.
 
@@ -102,10 +102,10 @@ Numbers on slides 7 and 8 come from the metrics snapshot taken at **2026-12-13 2
 
 ## 8. Where PAN 2 breaks · 2:32 → 2:45 (13s, about 33 words)
 
-**On screen:** Four real failure clips loop: approach-side drift, block tower morphing, spontaneous motion, contact chain. Break counts by type (29 flagged dreams).
+**On screen:** Four real failure clips loop: approach-side drift, block tower morphing, spontaneous motion, contact chain. Break counts by type (68 flagged dreams).
 
 **Say:**
-> 29 flagged dreams so far: towers that morph, cups that move on their own, pushes from the wrong side. Every one is logged with its clip. It's an open evaluation set for IFM.
+> 68 flagged dreams so far: towers that morph, cups that move on their own, pushes from the wrong side. Every one is logged with its clip. It's an open evaluation set for IFM.
 
 **On-stage action:** Look at the IFM judges on "open evaluation set".
 
@@ -145,7 +145,7 @@ Format: 1080×1080 (or 1920×1080), muted-autoplay friendly, burned-in captions.
 | 1.5–4.0 | Four PAN 2 dreams play | left half of each pair in `assets/video/dream_vs_reality_r_492862fa45.mp4` (or the app's Stage during **R**) | "It dreams 8 futures in PAN 2 first" |
 | 4.0–5.5 | **PREDICTIONS LOCKED** stamp slams, with the screen shake | screen-record the deck's slide 1 (or press **L** in the app) | "…and hash-locks every prediction" |
 | 5.5–9.0 | Dream vs reality, plan D: the dream keeps the ball on the table, then reality: the ball rolls off. Hold on the ASK chip | crop to the bottom-right quadrant of the 2×2 video | "Plan D: the dreams disagreed, so it asked. Reality: the ball fell." |
-| 9.0–12.0 | Scoreboard count-up | screen-record slide 7 | "When it commits: 15/17 right. Unsure? It asks." |
+| 9.0–12.0 | Scoreboard count-up | screen-record slide 7 | "When it commits: 28/41 right. Unsure? It asks." |
 | 12.0–13.5 | Break montage: tower morphs, cup moves by itself | `assets/video/break_tower.mp4`, `break_spont.mp4` | "Every miss logged for IFM" |
 | 13.5–15.0 | End card | slide 10 | "Measure twice. Act once." + github.com/vnmoorthy/measure-twice |
 

@@ -379,11 +379,13 @@ export async function buildPptx(DECK, d) {
       text(s, body, { x: tx + 0.22, y: y + 0.95, w: tw - 0.44, h: h - 1.05, fontSize: 12, color: C.text2 });
     };
     const sel = d.selection || { pan2: { success: 0, total: 0 }, photo_only: { success: 0, total: 0 } };
-    tile(1.75, 1.5, "Coverage · abstains when unsure", `${d.coverage.committed}/${d.coverage.total}`, `committed · ${d.coverage.asked} sent to ASK`,
+    if (d.safetyStory) tile(1.75, 1.5, "Safety · real failures let through", `${d.safety.gate.let_through}/${d.safety.real_failures}`, `PAN 2 gate · photo-only ${d.safety.photo_only.let_through}/${d.safety.real_failures}`,
+      `Blocked ${d.safety.gate.blocked}, asked on ${d.safety.gate.asked}. Price: asks on ${Math.round(d.safety.asked_rate * 100)}% of plans.`);
+    else tile(1.75, 1.5, "Coverage · abstains when unsure", `${d.coverage.committed}/${d.coverage.total}`, `committed · ${d.coverage.asked} sent to ASK`,
       d.disagree.total ? `Seed agreement: right ${f(d.agree)} when dreams agree, ${f(d.disagree)} when they don’t.` : `First seed right ${f(d.agree)} where both seeds agreed.`);
     tile(3.38, 1.5, "Judge validity", `${d.judge.correct}/${d.judge.total}`, d.judge.field_total ? `${d.judge.field_correct}/${d.judge.field_total} outcome fields` : "", "The blind judge, on the referee’s real clips, matches exact physics.");
     tile(5.01, 1.49, "Selection success", `${sel.pan2.success}/${sel.pan2.total}`, sel.pan2.abstained ? `abstained on ${sel.pan2.abstained}` : "", `Chosen plan passed in reality. Photo-only ${sel.photo_only.success}/${sel.photo_only.total} · random ${P(sel.random_expected ?? 0)} expected.`);
-    text(s, `${d.n} graded plans · ${d.nRuns} runs · confidently wrong: ${d.confidentlyWrong} · hash chain ${d.chainValid ? "verified ✓" : "INVALID"} · small n: read the counts · snapshot ${d.snapshotStr}, batch still running`,
+    text(s, `${d.n} graded plans · ${d.nRuns} runs · confidently wrong: ${d.confidentlyWrong} · hash chain ${d.chainValid ? "verified ✓" : "INVALID"} · small n: read the counts · snapshot ${d.snapshotStr}`,
       { x: MX, y: 6.6, w: W - 2 * MX, h: 0.25, fontFace: "Arial", fontSize: 10, color: C.accent5 });
   }
 

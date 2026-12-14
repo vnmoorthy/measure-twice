@@ -217,12 +217,17 @@ function slides(d, DECK) {
   </div>
   <div class="tiles">
     <div class="tile card a right" style="--d:900">
-      <div class="lbl">Coverage · the gate abstains when unsure</div>
+      ${d.safetyStory ? `<div class="lbl">Safety · real failures let through</div>
+      <div class="duo">
+        <div><div class="k">PAN 2 GATE</div><div class="v"><span data-count="${d.safety.gate.let_through}" data-delay="1100">${d.safety.gate.let_through}</span><small>/${d.safety.real_failures}</small></div><div class="mbar"><i style="--w:${((d.safety.gate.let_through / Math.max(1, d.safety.real_failures)) * 100).toFixed(1)}%;--d:1100;background:var(--acc)"></i></div></div>
+        <div><div class="k">PHOTO-ONLY</div><div class="v"><span data-count="${d.safety.photo_only.let_through}" data-delay="1250">${d.safety.photo_only.let_through}</span><small>/${d.safety.real_failures}</small></div><div class="mbar"><i style="--w:${((d.safety.photo_only.let_through / Math.max(1, d.safety.real_failures)) * 100).toFixed(1)}%;--d:1250;background:#71717a"></i></div></div>
+      </div>
+      <p>Gate blocked ${d.safety.gate.blocked}, asked a human on ${d.safety.gate.asked}. Price: asks on ${Math.round(d.safety.asked_rate * 100)}% of plans. GO precision ${d.safety.go_precision.pan2.correct}/${d.safety.go_precision.pan2.total}.</p>` : `<div class="lbl">Coverage · the gate abstains when unsure</div>
       <div class="duo">
         <div><div class="k">COMMITTED</div><div class="v"><span data-count="${d.coverage.committed}" data-delay="1100">${d.coverage.committed}</span><small>/${d.coverage.total}</small></div><div class="mbar"><i style="--w:${((d.coverage.committed / Math.max(1, d.coverage.total)) * 100).toFixed(1)}%;--d:1100;background:var(--acc)"></i></div></div>
         <div><div class="k">SENT TO ASK</div><div class="v"><span data-count="${d.coverage.asked}" data-delay="1250">${d.coverage.asked}</span><small>/${d.coverage.total}</small></div><div class="mbar"><i style="--w:${((d.coverage.asked / Math.max(1, d.coverage.total)) * 100).toFixed(1)}%;--d:1250;background:var(--ask)"></i></div></div>
       </div>
-      <p>${d.disagree.total ? `Seed agreement: right ${d.agree.correct}/${d.agree.total} when dreams agree, ${d.disagree.correct}/${d.disagree.total} when they don’t.` : `First seed right ${d.agree.correct}/${d.agree.total} where both seeds agreed. No disagreements graded yet.`}</p>
+      <p>Seed agreement: right ${d.agree.correct}/${d.agree.total} when dreams agree, ${d.disagree.correct}/${d.disagree.total} when they don’t.</p>`}
     </div>
     <div class="tile card a right" style="--d:1050">
       <div class="lbl">Judge validity</div>
@@ -235,7 +240,7 @@ function slides(d, DECK) {
       <p>The plan it chose passed in reality. Photo-only: ${sel.photo_only.success}/${sel.photo_only.total}. Random pick: ${P(sel.random_expected ?? 0)} expected.</p>
     </div>
   </div>
-  <div class="foot a fade" style="--d:1800"><span><b>${d.n}</b> graded plans · <b>${d.nRuns}</b> runs</span><span>confidently wrong: <b>${d.confidentlyWrong}</b></span><span class="${d.chainValid ? "ok" : "r"}">hash chain ${d.chainValid ? "verified ✓" : "INVALID"}</span><span>small n: read the counts, not the %</span><span>snapshot ${esc(d.snapshotStr)} · batch still running</span></div>
+  <div class="foot a fade" style="--d:1800"><span><b>${d.n}</b> graded plans · <b>${d.nRuns}</b> runs</span><span>confidently wrong: <b>${d.confidentlyWrong}</b></span><span class="${d.chainValid ? "ok" : "r"}">hash chain ${d.chainValid ? "verified ✓" : "INVALID"}</span><span>small n: read the counts, not the %</span><span>snapshot ${esc(d.snapshotStr)}</span></div>
   </section>`);
 
   // 8 — Breaks

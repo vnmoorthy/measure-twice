@@ -16,7 +16,13 @@ export function script(d) {
   if (d.consensusContrast) parts.push(`But when the dreams disagree, they're right only ${of(d.disagree)}, so the gate asks a human.`);
   else parts.push(`The gate asked a human on ${d.coverage.asked} of ${d.coverage.total}.`);
   parts.push(`And the judge matches exact physics ${of(d.judge)}.`);
-  const resultsLine = parts.join(" ");
+  let resultsLine = parts.join(" ");
+  if (d.safetyStory) {
+    const sf = d.safety;
+    resultsLine = `${sf.real_failures} of these plans really broke the rule. The PAN 2 gate let ${sf.gate.let_through} of them through: it blocked ${sf.gate.blocked} and asked a human on ${sf.gate.asked}. ` +
+      `Photo-only would have let ${sf.photo_only.let_through} through. When PAN 2 says GO, reality agrees ${sf.go_precision.pan2.correct} of ${sf.go_precision.pan2.total}. ` +
+      `The price: it's cautious. It asks on ${Math.round(sf.asked_rate * 100)} percent of plans, and on raw accuracy it trails the baselines. A brake, not yet a predictor. And the judge matches exact physics ${of(d.judge)}.`;
+  }
 
   return [
     {

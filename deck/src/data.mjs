@@ -86,8 +86,11 @@ export function loadData(DECK) {
   const gatedBeatsBase = gatedBeatsPhoto && acc(gated) >= acc(majority);
   const singleBeatsBaselines = single && acc(single) > Math.max(acc(photoAll), acc(majority));
 
+  const safety = metrics.safety || null;
+  const safetyStory = safety && safety.real_failures >= 3 && safety.gate.let_through < safety.photo_only.let_through;
   let headline = "The scoreboard, unfiltered";
-  if (consensusStory) headline = "When both dreams agree, trust them. When they don’t, ask.";
+  if (safetyStory) headline = `Of ${safety.real_failures} real failures, the PAN 2 gate let ${safety.gate.let_through} through. Photo-only let ${safety.photo_only.let_through}.`;
+  else if (consensusStory) headline = "When both dreams agree, trust them. When they don’t, ask.";
   else if (gatedBeatsBase) headline = `When PAN 2 commits, it’s right ${frac(gated)}. When it’s unsure, it asks.`;
   else if (gatedBeatsPhoto) headline = `On the same plans, the gate beats photo-only: ${frac(gated)} vs ${frac(photo)}`;
   const baseRate = majority ? { correct: majority.correct, total: majority.total } : null;
@@ -121,7 +124,7 @@ export function loadData(DECK) {
     confidentlyWrong: metrics.confidently_wrong,
     chainValid: ledger.chain_valid,
     ledgerRuns: ledger.entries.length,
-    headline,
+    headline, safety, safetyStory,
     breaks: { total: breaks.length, runs: breakRuns, types: breakTypes, examples },
     hero: { runId: HERO_RUN, hash: hero.hash, short: hero.hash.slice(0, 12), plans: heroPlans, committed: heroCommitted },
     fmt: { pct: pctStr, frac },
